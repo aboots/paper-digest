@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T06:00:56-07:00",
+  "papers": [
+    {
+      "id": "pmid:43088230",
+      "title": "Does Learning from Unlabeled Data Help Cancer Diagnosis and Prognosis? Semi-Supervised and Self-Supervised Learning Versus Tabular Foundation Model.",
+      "authors": [
+        "Fatih Gurcan",
+        "Murat Kilinc",
+        "Ahmet Soylu"
+      ],
+      "affiliations": [
+        "Karadeniz Technical University",
+        "Kristiania University"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43088230/",
+      "source": "Cancers (Basel)",
+      "published": "2026-11-19",
+      "topics": [
+        "tabular_ssl"
+      ],
+      "tldr": "A carefully powered comparison on four breast cancer tables finds that self-training, label spreading and SCARF pretraining gave no reliable gain over matched supervised controls (3 significant results out of 96 comparisons), while TabPFN v2 had the best PR-AUC in all 16 settings.",
+      "summary": [
+        "Labels for cancer diagnosis and prognosis are expensive, so semi- and self-supervised methods that use unlabeled patient records are attractive. The authors note these methods are rarely compared against an equivalent supervised model trained on the same preprocessing, so it is unclear whether the unlabeled data itself is what helps or how these methods compare with a tabular foundation model.",
+        "They used four public breast cancer datasets (WDBC, Mammography, METABRIC, SEER) spanning diagnosis and prognosis tasks with different class balance, and kept 10%, 20% or 50% of training labels in five-fold cross-validation with five seeds. Self-training (random forest and XGBoost), label spreading and SCARF contrastive pretraining were each paired with a matched supervised control, with logistic regression and TabPFN v2 as references. Statistics used corrected resampled t-tests with Holm adjustment, Bayesian correlated and hierarchical tests, and a power analysis.",
+        "Only 3 of 96 matched comparisons on MCC and PR-AUC were significant, all involving SCARF: two losses on Mammography and one PR-AUC gain on METABRIC. Minimum detectable effects at 80% power had medians near 0.06 (PR-AUC) and 0.09 (MCC), far above the median observed differences of 0.008 and 0.015, so the study cannot claim equivalence. At 10% labels, label spreading cut sensitivity on SEER by 0.135, and TabPFN topped PR-AUC in every setting. For tabular SSL work, the takeaway is that claimed gains from unlabeled data should be shown against a matched supervised control and a TabPFN baseline with enough power; caveats are small, breast-cancer-only datasets and only one SSL pretraining method (SCARF)."
+      ],
+      "score": 4
+    },
+    {
+      "id": "pmid:43088913",
+      "title": "Exposing Patient-Level Data Leakage in Respiratory Sound Classification: A Leakage-Free Benchmark Leveraging Transformer-Based TabPFN-3 and Knowledge Distillation.",
+      "authors": [
+        "Okan Düzyel",
+        "Mehmet Kuntalp",
+        "Fevzi Yasin Kababulut",
+        "Damla Gürkan Kuntalp"
+      ],
+      "affiliations": [
+        "Izmir Institute of Technology",
+        "Dokuz Eylül University"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43088913/",
+      "source": "Diagnostics (Basel)",
+      "published": "2026-11-17",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "On ICBHI 2017 respiratory sounds, switching from a cycle-level to a patient-level split drops TabPFN-3's macro-F1 from 0.98 to 0.50, yet TabPFN-3 still beats eight classical baselines on MCC and can be distilled into a 276 KB transformer.",
+      "summary": [
+        "Many respiratory sound classifiers report near-perfect accuracy, but most split breathing cycles randomly, so cycles from the same patient land in both training and test sets. This patient-level leakage inflates results and hides how hard the task really is.",
+        "Using handcrafted acoustic features from the ICBHI 2017 dataset, the authors compare TabPFN-3, a pretrained tabular foundation model that predicts through in-context learning without task-specific gradient updates, against eight standard classifiers. They contrast a cycle-level split with a patient-level stratified five-fold split repeated three times (15 test folds), test differences with Nadeau-Bengio corrected t-tests and Holm adjustment, explain predictions with SHAP, and distill TabPFN-3 into small student models.",
+        "With the patient-level split, TabPFN-3 accuracy fell from 0.9943 to 0.8722, macro-F1 from 0.9807 to 0.5010 and MCC from 0.9805 to 0.5788, while still having significantly higher MCC than all eight baselines. The best distilled student, a 276.3 KB transformer, reached MCC 0.5140; its gap to the teacher was not significant, but equivalence was not shown and its macro-F1 was significantly lower. For tabular FM users, this is a clean example of TabPFN as a strong small-data baseline and of how much grouped splits matter in medical data; caveats are a single public dataset, handcrafted features, and poor performance on several minority diseases that the authors say rules out clinical use."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2611.32566",
+      "title": "Evaluating Latent Knowledge Stability in Multimodal Large Language Models",
+      "authors": [
+        "Chuancheng Shi",
+        "Shangze Li",
+        "Wenhua Wu",
+        "Zifeng Cheng",
+        "Pengyang Shao",
+        "Fei Shen",
+        "Tat-Seng Chua"
+      ],
+      "affiliations": [
+        "NUS",
+        "University of Sydney",
+        "NJUST"
+      ],
+      "url": "https://arxiv.org/abs/2611.32566",
+      "pdf_url": "https://arxiv.org/pdf/2611.32566",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-11-24",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Two gradient-based measures of how well an MLLM's internal support for a fact survives changes in image viewpoint, question wording and option order reveal instability across 15 models that plain accuracy misses.",
+      "summary": [
+        "Multimodal LLMs can give different answers or rely on different internal evidence when the same fact is asked with a new image viewpoint or a reworded question. Output accuracy and overall representation drift say little about whether the model's decision support is actually stable.",
+        "The authors propose the margin retention score (MRS), a first-order estimate of how much the original answer's logit margin over competing options degrades under a new condition, and knowledge support-structure stability (KSS), which compares internal support profiles built from the margin gradient across conditions. They build MMStableBench with 19,452 knowledge items, each queried under varied image viewpoints, equivalent question phrasings and answer-option permutations, and also test an MRS-inspired regularizer for knowledge editing.",
+        "Across 15 MLLMs, MRS and KSS expose latent knowledge instability that accuracy does not capture, and the MRS-based regularizer improves generalization of edited knowledge; the abstract gives no per-model numbers. For interpretability work, gradient-weighted margin attributions are a cheap way to check whether a model's internal evidence is consistent under input perturbations, beyond just output agreement. Caveats: the measures are first-order (gradient) approximations, and effect sizes must be read from the paper since the abstract reports none. Code is linked from the paper (github.com/LucasShi1101/MLLM_Stable_Valid)."
+      ],
+      "score": 3
+    }
+  ]
+}
