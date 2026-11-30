@@ -1,89 +1,311 @@
 {
-  "date": "2026-11-29",
-  "generated_at": "2026-11-29T06:00:56-07:00",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T06:06:59-07:00",
   "papers": [
     {
-      "id": "pmid:43088230",
-      "title": "Does Learning from Unlabeled Data Help Cancer Diagnosis and Prognosis? Semi-Supervised and Self-Supervised Learning Versus Tabular Foundation Model.",
+      "id": "arxiv:2611.36866",
+      "title": "Reducing Hallucinations in Multimodal LLMs with Modality-Aware Sparse Autoencoders",
       "authors": [
-        "Fatih Gurcan",
-        "Murat Kilinc",
-        "Ahmet Soylu"
+        "Zhongyuan Liang",
+        "Thomas Hartvigsen",
+        "Irene Y. Chen",
+        "Ahmed Alaa"
       ],
       "affiliations": [
-        "Karadeniz Technical University",
-        "Kristiania University"
+        "UC Berkeley",
+        "UCSF",
+        "University of Virginia"
       ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43088230/",
-      "source": "Cancers (Basel)",
-      "published": "2026-11-19",
+      "url": "https://arxiv.org/abs/2611.36866",
+      "pdf_url": "https://arxiv.org/pdf/2611.36866",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-11-27",
       "topics": [
-        "tabular_ssl"
+        "sae"
       ],
-      "tldr": "A carefully powered comparison on four breast cancer tables finds that self-training, label spreading and SCARF pretraining gave no reliable gain over matched supervised controls (3 significant results out of 96 comparisons), while TabPFN v2 had the best PR-AUC in all 16 settings.",
+      "tldr": "An SAE that splits MLLM activations into vision-only, text-only and cross-modal feature banks yields a grounding score that, used to label DPO preference pairs, cuts hallucinations more than LLM-as-judge labels across three backbones and three benchmarks.",
       "summary": [
-        "Labels for cancer diagnosis and prognosis are expensive, so semi- and self-supervised methods that use unlabeled patient records are attractive. The authors note these methods are rarely compared against an equivalent supervised model trained on the same preprocessing, so it is unclear whether the unlabeled data itself is what helps or how these methods compare with a tabular foundation model.",
-        "They used four public breast cancer datasets (WDBC, Mammography, METABRIC, SEER) spanning diagnosis and prognosis tasks with different class balance, and kept 10%, 20% or 50% of training labels in five-fold cross-validation with five seeds. Self-training (random forest and XGBoost), label spreading and SCARF contrastive pretraining were each paired with a matched supervised control, with logistic regression and TabPFN v2 as references. Statistics used corrected resampled t-tests with Holm adjustment, Bayesian correlated and hierarchical tests, and a power analysis.",
-        "Only 3 of 96 matched comparisons on MCC and PR-AUC were significant, all involving SCARF: two losses on Mammography and one PR-AUC gain on METABRIC. Minimum detectable effects at 80% power had medians near 0.06 (PR-AUC) and 0.09 (MCC), far above the median observed differences of 0.008 and 0.015, so the study cannot claim equivalence. At 10% labels, label spreading cut sensitivity on SEER by 0.135, and TabPFN topped PR-AUC in every setting. For tabular SSL work, the takeaway is that claimed gains from unlabeled data should be shown against a matched supervised control and a TabPFN baseline with enough power; caveats are small, breast-cancer-only datasets and only one SSL pretraining method (SCARF)."
+        "Preference optimization such as DPO is a common way to reduce visual hallucinations in multimodal LLMs, but the preference labels usually come from LLM judges. The authors show these judges reward linguistic style (for example hedging) rather than visual grounding: injecting stylistic language into 96 MMHal-Bench responses raised judge scores and lowered hallucination flags, and this bias propagates into the DPO-trained model.",
+        "They propose Modality-Aware Sparse Autoencoders (MA-SAE), which decompose MLLM representations into separate vision-specific, text-specific and cross-modal feature banks so that style-like patterns are isolated from grounded content. The cross-modal bank defines a grounding score for how well a response is supported by the image, which is then used to label preference pairs. Experiments use LLaVA-1.5-7B, LLaVA-1.5-13B and InternVL3-8B, evaluated on AMBER, Object HalBench and MSCOCO (CHAIR-style metrics).",
+        "Using the MA-SAE grounding score for preference labeling reduced hallucinations under DPO and consistently beat LLM-as-judge and other labeling methods on all three backbones and benchmarks, and the signal also transferred to mDPO and on-policy preference tuning. MA-SAE also scored best on all five feature-quality metrics against existing SAE baselines. Takeaway for SAE work: splitting the dictionary by modality is a concrete recipe for turning SAE features into a usable training signal rather than just an analysis tool, and the judge-bias experiment is a useful warning for anyone using LLM judges as labels. Caveats: preprint, LLaVA-1.5-era and 8B-scale models only, and the abstract gives no effect sizes."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2611.36832",
+      "title": "Token Tells: Prompt Tokens That Copy a Steering Vector Need Its Direction",
+      "authors": [
+        "Aniket Ghosh",
+        "Mohamed Amine Merzouk",
+        "Adam Oberman"
+      ],
+      "affiliations": [
+        "Mila",
+        "McGill University",
+        "Northeastern University"
+      ],
+      "url": "https://arxiv.org/abs/2611.36832",
+      "pdf_url": "https://arxiv.org/pdf/2611.36832",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-11-27",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "A search for three prompt tokens that make an unmodified LLM behave like a steered one, plus a test that ablates the steering direction, shows these token slots work only through the same direction (all 62 refusal slots drop to 0.004 or less when the refusal direction is removed).",
+      "summary": [
+        "Steering vectors change model behavior by editing activations, while prompts change it through text, and it is unclear whether the two act through the same internal mechanism. Knowing this matters for safety (can text alone reproduce a steering edit or a backdoor?) and for judging whether a direction is really causal.",
+        "The authors introduce token steering, a search for a few prompt tokens (a slot) that make an unchanged model mimic a modified one, and a route test that projects the modification direction out of the model and rescores the slot. They study gemma-2b-it, Llama-3-8B-Instruct and Yi-6B-Chat with a refusal direction, and also slots imitating a Spanish SAE feature, a Spanish steering vector, function vectors, a French backdoor and an evil persona vector. They also test transfer of slots across model families and to a model ten times larger.",
+        "Three searched tokens were enough to make the models refuse harmless requests, and removing the refusal direction brought all 62 judged slots to 0.004 or less on a harm-grounded judge, while removing a random direction did not. Plain instructions depended on the direction only partly; slots transferred across models via the receiver's own refusal direction, and shared words from independent searches were true triggers for 8 of 12 backdoors. They also found the harm-grounded judge read 0.806 on injected declines where hand labels gave 0.442. Takeaway for steering research: the route test is a cheap causal check that a steering direction is really what a behavior uses, and token search is a way to find text equivalents of steering vectors and backdoor triggers; be careful with automatic refusal judges. Caveats: small open models (2B to 8B) and a preprint."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2611.35179",
+      "title": "Steering to the Point: Cross-Modal Activation Steering for Few-Shot Adaptation of Promptable Segmentation Models",
+      "authors": [
+        "Nuren Zhaksylyk",
+        "Philipp Christmann",
+        "Mario Fritz"
+      ],
+      "affiliations": [
+        "CISPA Helmholtz Center"
+      ],
+      "url": "https://arxiv.org/abs/2611.35179",
+      "pdf_url": "https://arxiv.org/pdf/2611.35179",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-11-25",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Steering vectors taken from the activation difference between text-only and text-plus-click prompts let a text-prompted segmenter (e.g. Medical-SAM3) adapt from five labeled images, gaining up to 27.1 Dice points over text-only inference across six datasets with no weight updates.",
+      "summary": [
+        "Text-promptable segmentation models, including domain-adapted ones such as Medical-SAM3, still break under modest shifts like new imaging protocols or target structures. The authors find many of these errors are small calibration or prompt-interpretation mistakes that a single click would fix, but asking experts for clicks at inference time is costly.",
+        "Cross-Modal Activation Steering (CMAS) derives steering vectors from the activation change caused by adding a click to the text prompt, using only five annotated images per class, and then applies them during text-only inference. It includes prompt optimization and automatic selection of steering sites and strengths. Evaluation covers three medical datasets outside Medical-SAM3's training pool (RAOS abdominal CT, ToothFairy2 dental, MRISegmenter) and three natural-image shifts (MoCA-Mask, LVIS-92i, iSAID-5i).",
+        "With five annotated images, CMAS improved results by up to 27.1 Dice points over text-only inference across the six datasets; the vectors generalized across datasets and models, transferred in both directions between text and point prompts, and also supported test-time adaptation. Takeaway: activation steering is a parameter-free alternative to fine-tuning for adapting promptable medical segmenters, and the click-minus-text difference is a neat way to build steering vectors from a different modality; it is directly reusable as a test-time adaptation baseline for ultrasound segmentation. Caveats: \"up to\" is a best case, ultrasound is not among the datasets, and it is a preprint."
       ],
       "score": 4
     },
     {
-      "id": "pmid:43088913",
-      "title": "Exposing Patient-Level Data Leakage in Respiratory Sound Classification: A Leakage-Free Benchmark Leveraging Transformer-Based TabPFN-3 and Knowledge Distillation.",
+      "id": "arxiv:2611.36889",
+      "title": "On the Dissociation of Order and Identity in Number Manifold Representations",
       "authors": [
-        "Okan Düzyel",
-        "Mehmet Kuntalp",
-        "Fevzi Yasin Kababulut",
-        "Damla Gürkan Kuntalp"
+        "Sai Sumedh R. Hindupur",
+        "Thomas Fel",
+        "Demba Ba"
       ],
       "affiliations": [
-        "Izmir Institute of Technology",
-        "Dokuz Eylül University"
+        "Harvard SEAS",
+        "Kempner Institute",
+        "Goodfire AI"
       ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43088913/",
-      "source": "Diagnostics (Basel)",
-      "published": "2026-11-17",
+      "url": "https://arxiv.org/abs/2611.36889",
+      "pdf_url": "https://arxiv.org/pdf/2611.36889",
+      "source": "arXiv cs.LG, extended version of a poster at the NeurIPS 2026 NeurReps Workshop",
+      "published": "2026-11-27",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "In a small attention model computing running maxima, the number manifold splits into a linear order component used for comparison and an orthogonal component used for identity readout, and steering each one selectively changes only its operation.",
+      "summary": [
+        "Number representations in networks lie on low-dimensional, curved manifolds, and recent work on manifold steering suggests interventions must respect that geometry. Yet simple linear interventions that ignore the curvature often still work, and it is unclear how to reconcile the two views.",
+        "The authors propose a \"clay-like\" view in which different geometric components of one manifold serve different computations. They train a minimal attention model on running maxima (comparison plus identity readout), prove that the norm-minimizing representation for comparison is a positive rank-one ray from which a bias-free linear decoder cannot recover several identities, and derive sufficient conditions for an order component plus an orthogonal readout component. They then intervene on each component separately.",
+        "The trained models consistently realized this decomposition, and interventions on the order component and the readout component selectively steered comparison and identity readout respectively. The abstract reports no numeric metrics. Takeaway for steering geometry: a linear steering direction can be valid for one operation while the curved part of the manifold carries another, so check which computation a direction controls before concluding that linear steering is right or wrong. Caveats: a toy task and model, workshop-level venue; code is released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2611.36612",
+      "title": "Local-Global Sparse Autoencoders for Multiscale Interpretability in Vision Models",
+      "authors": [
+        "Itay Benou",
+        "Tammy Riklin Raviv"
+      ],
+      "affiliations": [
+        "Ben-Gurion University"
+      ],
+      "url": "https://arxiv.org/abs/2611.36612",
+      "pdf_url": "https://arxiv.org/pdf/2611.36612",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-11-26",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "LG-SAE trains an SAE jointly on patch and image embeddings with a learned bridge matrix that links global concepts to the local parts that make them up, supporting multiscale concept-bottleneck explanations and part-level steering.",
+      "summary": [
+        "Vision concepts are hierarchical (objects made of parts), but SAE and concept methods usually work at one scale, either patches or the whole image. Recovering how local and global concepts connect without supervision is hard because the correspondence varies across images.",
+        "Local-Global Sparse Autoencoders (LG-SAE) operate jointly on patch-level and image-level embeddings and learn a sparse bridge matrix that connects global features to a few spatially grounded local features. On top of this they build multiscale Concept Bottleneck Models (LG-CBM) and local concept edits for steering. The main setup uses CLIP ViT-B/16 trained on ImageNet (DINOv2 in the appendix), evaluated on Part-ImageNet, COCO-Stuff, ImageNet and Places365, plus a 32-person user study.",
+        "LG-SAE recovered local-global compositional structure on Part-ImageNet better than co-occurrence baselines, gave strong zero-shot spatial grounding while keeping classification accuracy competitive with existing CBMs, was preferred in the user study, and allowed local concept suppression that changed or corrected predictions. Takeaway: the bridge-matrix idea is a reusable way to get part-to-whole explanations from SAEs, which maps well onto prototype-style medical imaging where local tissue patterns should explain a global diagnosis. Caveats: natural images only, single backbone family in the main text, preprint; code is public."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2611.35273",
+      "title": "Creativity and Hallucinations Share Mechanisms in LLMs",
+      "authors": [
+        "Neta Glazer",
+        "Hadas Orgad",
+        "Lenny Aharon",
+        "Ethan Fetaya"
+      ],
+      "affiliations": [
+        "Bar-Ilan University",
+        "Kempner Institute, Harvard",
+        "Columbia University"
+      ],
+      "url": "https://arxiv.org/abs/2611.35273",
+      "pdf_url": "https://arxiv.org/pdf/2611.35273",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-11-25",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Mean-ablating a small set of creativity-linked attention heads and MLP sub-blocks lowers creativity scores but improves factual QA, and creativity steering directions align with hallucination directions, giving causal evidence for a shared internal axis.",
+      "summary": [
+        "People have suggested that LLM creativity and hallucination are linked, but the evidence so far is correlational. A causal, mechanistic account would show whether reducing hallucinations necessarily costs creativity.",
+        "The authors locate components (each attention head and quarter-MLP sub-blocks) that predict creativity scores on story-writing benchmarks including CS4, judged by GPT-4, then mean-ablate them and measure factual accuracy on open-domain QA such as TriviaQA under fixed decoding, averaged over five seeds. They also compare creativity steering directions with hallucination-associated directions. Models are Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct.",
+        "Weakening a small subset of creativity-linked components reduced creativity metrics while improving factual performance, and creativity steering directions aligned strongly with hallucination directions in both models. The abstract gives no effect sizes. Takeaway: steering or ablating for factuality can silently trade away creative behavior, so steering evaluations should track both; the component-localization plus ablation pipeline is a reusable template. Caveats: hallucination is defined narrowly as wrong answers on open-domain QA, creativity is scored by an LLM judge, and only two 7-8B models are studied."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2611.36483",
+      "title": "iLens: Decoding and Editing Large Language and Vision-Language Model Representations through Isolated Computation",
+      "authors": [
+        "Mohammadali Banayeeanzade",
+        "Hosein Hasani",
+        "Reihaneh Zohrabi",
+        "Mahdieh Soleymani Baghshah"
+      ],
+      "affiliations": [
+        "Sharif University of Technology",
+        "TU Darmstadt"
+      ],
+      "url": "https://arxiv.org/abs/2611.36483",
+      "pdf_url": "https://arxiv.org/pdf/2611.36483",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-11-26",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "iLens reads a concept out of one residual embedding by running the rest of the model with attention knockout so the readout cannot pull information from other tokens, beating logit-lens-style readouts across 18 LLMs and 12 LVLMs and enabling concept editing.",
+      "summary": [
+        "Readout tools like the Logit Lens map intermediate transformer states to vocabulary concepts, but linear readouts can miss concepts that need nonlinear decoding, while running the full model can leak information from other positions. A readout that is both nonlinear and position-isolated is missing.",
+        "iLens is training-free: it feeds the selected residual embedding through the remaining pretrained layers while knocking out attention to other tokens, so the decoded concept depends only on that embedding. For editing, it injects or suppresses a concept with a regularized gradient step based on a first-order Taylor approximation of concept log-odds. Evaluation covers five text and five visual concept-decoding tasks across 18 LLMs, 12 LVLMs (for example Qwen3-VL-8B, Gemma-3-12B, InternVL3.5-8B) and two unified vision models.",
+        "iLens improved Pass@10 and confidence over baseline readouts such as Logit Lens and Tuned Lens, often recovering target concepts at earlier layers, and gave more effective concept editing than baselines. The abstract does not give numbers. Takeaway: attention knockout is a simple way to get a cleaner per-token readout for probing image-token representations in VLMs, which could help check what medical image tokens encode; the Taylor-based edit is an alternative to adding fixed steering vectors. Caveats: preprint with no reported effect sizes in the abstract."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2611.37302",
+      "title": "TabDivER: A Diversity-Enhanced Retrieval Framework for Tabular Foundation Models",
+      "authors": [
+        "Haotian Gu",
+        "Hao Liu",
+        "Jiaying Ma",
+        "Jingjun Wang",
+        "Hanqing Zhang",
+        "Haolong Xiang",
+        "Wei Wang",
+        "Wenwen Gong"
+      ],
+      "affiliations": [
+        "China Agricultural University",
+        "Nankai University",
+        "NUIST"
+      ],
+      "url": "https://arxiv.org/abs/2611.37302",
+      "pdf_url": "https://arxiv.org/pdf/2611.37302",
+      "source": "arXiv cs.LG, accepted at KDD 2027 (Research Track)",
+      "published": "2026-11-27",
       "topics": [
         "tabular_fm"
       ],
-      "tldr": "On ICBHI 2017 respiratory sounds, switching from a cycle-level to a patient-level split drops TabPFN-3's macro-F1 from 0.98 to 0.50, yet TabPFN-3 still beats eight classical baselines on MCC and can be distilled into a 276 KB transformer.",
+      "tldr": "TabDivER is a plug-in context selector for in-context tabular foundation models that retrieves similar rows, then reranks them to balance similarity and diversity; it improved four TFMs on CC18 (72 tasks), CTR23 (30) and a 16-task regression suite.",
       "summary": [
-        "Many respiratory sound classifiers report near-perfect accuracy, but most split breathing cycles randomly, so cycles from the same patient land in both training and test sets. This patient-level leakage inflates results and hides how hard the task really is.",
-        "Using handcrafted acoustic features from the ICBHI 2017 dataset, the authors compare TabPFN-3, a pretrained tabular foundation model that predicts through in-context learning without task-specific gradient updates, against eight standard classifiers. They contrast a cycle-level split with a patient-level stratified five-fold split repeated three times (15 test folds), test differences with Nadeau-Bengio corrected t-tests and Holm adjustment, explain predictions with SHAP, and distill TabPFN-3 into small student models.",
-        "With the patient-level split, TabPFN-3 accuracy fell from 0.9943 to 0.8722, macro-F1 from 0.9807 to 0.5010 and MCC from 0.9805 to 0.5788, while still having significantly higher MCC than all eight baselines. The best distilled student, a 276.3 KB transformer, reached MCC 0.5140; its gap to the teacher was not significant, but equivalence was not shown and its macro-F1 was significantly lower. For tabular FM users, this is a clean example of TabPFN as a strong small-data baseline and of how much grouped splits matter in medical data; caveats are a single public dataset, handcrafted features, and poor performance on several minority diseases that the authors say rules out clinical use."
+        "In-context tabular foundation models are limited by the quality of their context. Models without retrieval (TabPFN v2, TabICL) use random or fixed context that adds noise and redundancy, while retrieval-based ones (TabDPT, LimiX) pick only the most similar rows, which makes the context too homogeneous.",
+        "TabDivER builds a geometry-preserving retrieval space with a fast index to get candidate rows, then reranks them with a tabular-specific, diversity-adaptive score that trades off similarity to the query against diversity within the context. It is plug-and-play and does not retrain the model. It was tested on four established TFMs on OpenML CC18 (72 classification tasks), CTR23 (30 regression tasks) and Reg_num (16 tasks).",
+        "The authors report consistent gains for all four TFMs on both classification and regression; the abstract gives no average improvement figures. Takeaway for tabular FM work: what goes into the context matters as much as how much, and a similarity-plus-diversity rerank is a cheap baseline to try before fine-tuning a TFM, including in few-label settings where the context is the only adaptation. Caveats: check the paper tables for effect sizes and runtime overhead."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2611.36830",
+      "title": "Scaling Context Down for On-Device Tabular Foundation Models",
+      "authors": [
+        "Shuting Luo",
+        "Henry Xiao",
+        "Luiz Pizzato",
+        "Ruth A. Oliver"
+      ],
+      "affiliations": [
+        "Commonwealth Bank of Australia"
+      ],
+      "url": "https://arxiv.org/abs/2611.36830",
+      "pdf_url": "https://arxiv.org/pdf/2611.36830",
+      "source": "arXiv cs.LG, accepted at ODI @ NeurIPS 2026 (workshop)",
+      "published": "2026-11-27",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "Cutting the in-context training set to 128 rows keeps most TabPFN v2.6, TabPFN v3 and TabICL v2 results within 5 AUC points of full context on 32 TabArena tasks, using under 2% of the context for the median task and fitting on a MacBook Air.",
+      "summary": [
+        "Tabular foundation models predict by conditioning on labeled examples at inference time, which is costly in memory and compute on edge devices. It is unclear how much of that context is actually needed.",
+        "An industry team evaluated three pretrained TFMs (TabPFN v2.6, TabPFN v3, TabICL v2) on 32 TabArena classification tasks while shrinking the context, and profiled 128-example runs on a MacBook Air M2 with 24 GB of memory.",
+        "With 128 context examples, most model-task pairs stayed within five AUC points of full context while using less than 2% of the full context for the median task, and the three models agreed on which tasks were most sensitive. All 128-example runs finished on the laptop, whereas 12 full-context runs hit memory or time limits; for TabICL v2, reduced context took a median 14.4% of the time and 32.1% of the peak memory. Takeaway: small, well-chosen contexts are a strong baseline for cheap TFM inference and for few-label studies, but a handful of tasks are context-sensitive, so check per task. Caveats: workshop paper, classification only, random rather than selected subsets."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2611.37203",
+      "title": "Can Semiconductor Virtual Metrology Work with an Off-the-Shelf Model? Evaluating In-Context Learning with TabPFN-3.5",
+      "authors": [
+        "Chi Li",
+        "Yu-Ming Hsieh",
+        "Fan-Tien Cheng"
+      ],
+      "affiliations": [
+        "National Cheng Kung University"
+      ],
+      "url": "https://arxiv.org/abs/2611.37203",
+      "pdf_url": "https://arxiv.org/pdf/2611.37203",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-11-27",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "Frozen TabPFN-3.5, given raw per-second sensor traces, had the lowest error of nine models in all six semiconductor process conditions, and hand-made features actually hurt it, at the cost of much slower prediction.",
+      "summary": [
+        "Semiconductor virtual metrology usually needs a separate model and feature pipeline per process condition. A single pretrained model that works across conditions without training would remove much of that work.",
+        "The authors used TabPFN-3.5 with frozen weights and in-context learning on full per-second sensor traces after basic preprocessing, with reference samples from the same process condition. They compared it with eight baseline models across six conditions from three process types, using both full traces and extracted features.",
+        "TabPFN-3.5 had the lowest mean absolute error of the nine models in all six conditions, with error between 34.60% and 68.72% of the standard deviation of measured quality. Switching to extracted features raised its error in all six conditions (while helping a feedforward network in four), and with full traces it beat every other model even when those used features. Takeaway: current TFMs can work on raw high-dimensional rows without feature engineering, which is relevant when deciding how much preprocessing to do before a TFM. Caveats: one industrial domain, small datasets, and TabPFN-3.5 is much slower per prediction than all baselines."
       ],
       "score": 3
     },
     {
-      "id": "arxiv:2611.32566",
-      "title": "Evaluating Latent Knowledge Stability in Multimodal Large Language Models",
+      "id": "arxiv:2611.35253",
+      "title": "Understanding Sparse Autoencoder Dictionary Size for Unlearning and Mechanistic Interpretability in LLMs",
       "authors": [
-        "Chuancheng Shi",
-        "Shangze Li",
-        "Wenhua Wu",
-        "Zifeng Cheng",
-        "Pengyang Shao",
-        "Fei Shen",
-        "Tat-Seng Chua"
+        "Amartya Hatua",
+        "Filip Cano",
+        "Badri Narayan Subudhi"
       ],
       "affiliations": [
-        "NUS",
-        "University of Sydney",
-        "NJUST"
+        "Fidelity Investments",
+        "IST Austria",
+        "IIT Jammu"
       ],
-      "url": "https://arxiv.org/abs/2611.32566",
-      "pdf_url": "https://arxiv.org/pdf/2611.32566",
-      "source": "arXiv cs.CL, preprint",
-      "published": "2026-11-24",
+      "url": "https://arxiv.org/abs/2611.35253",
+      "pdf_url": "https://arxiv.org/pdf/2611.35253",
+      "source": "arXiv cs.LG, Findings of EACL 2027",
+      "published": "2026-11-25",
       "topics": [
-        "interpretability"
+        "sae"
       ],
-      "tldr": "Two gradient-based measures of how well an MLLM's internal support for a fact survives changes in image viewpoint, question wording and option order reveal instability across 15 models that plain accuracy misses.",
+      "tldr": "On the TOFU unlearning benchmark, bigger SAE dictionaries (4K to 64K) make feature-suppression unlearning more selective in larger models but help little in small ones, matching lower feature overlap in larger models.",
       "summary": [
-        "Multimodal LLMs can give different answers or rely on different internal evidence when the same fact is asked with a new image viewpoint or a reworded question. Output accuracy and overall representation drift say little about whether the model's decision support is actually stable.",
-        "The authors propose the margin retention score (MRS), a first-order estimate of how much the original answer's logit margin over competing options degrades under a new condition, and knowledge support-structure stability (KSS), which compares internal support profiles built from the margin gradient across conditions. They build MMStableBench with 19,452 knowledge items, each queried under varied image viewpoints, equivalent question phrasings and answer-option permutations, and also test an MRS-inspired regularizer for knowledge editing.",
-        "Across 15 MLLMs, MRS and KSS expose latent knowledge instability that accuracy does not capture, and the MRS-based regularizer improves generalization of edited knowledge; the abstract gives no per-model numbers. For interpretability work, gradient-weighted margin attributions are a cheap way to check whether a model's internal evidence is consistent under input perturbations, beyond just output agreement. Caveats: the measures are first-order (gradient) approximations, and effect sizes must be read from the paper since the abstract reports none. Code is linked from the paper (github.com/LucasShi1101/MLLM_Stable_Valid)."
+        "SAE features can be suppressed at inference to remove targeted knowledge, but practitioners have little guidance on how dictionary size and layer choice affect this. These choices also shape what the features mean for interpretability.",
+        "The authors trained SAEs at several layers with dictionary sizes from 4K to 64K on GPT-2 Small, Medium and Large and Llama 3.2 1B, then suppressed the features most specific to the forget set during inference on TOFU (fictitious-author unlearning). They also measured feature overlap as an interpretability metric.",
+        "Dictionary size had a scale-dependent effect: larger dictionaries clearly improved forget-retain selectivity in larger models but gave little or no benefit in smaller ones, in line with reduced feature overlap in larger models. Layer choice mattered but showed no consistent pattern across models. Takeaway: do not assume a bigger SAE is better for interventions; tune width to model size and check feature overlap first. Caveats: only small models (up to 1B), one benchmark, and the abstract gives no numeric results."
       ],
       "score": 3
     }
