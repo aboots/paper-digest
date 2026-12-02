@@ -1,457 +1,448 @@
 {
-  "date": "2026-12-01",
-  "generated_at": "2026-12-01T06:14:13-07:00",
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T06:05:22-07:00",
   "papers": [
     {
-      "id": "arxiv:2611.40128",
-      "title": "Do You CARE to Generalize? Extracting Robust Concept Directions in LLMs",
+      "id": "arxiv:2612.00761",
+      "title": "Knowing Without Saying: How Contextual Evidence Survives but Fails to Surface in Transformers",
       "authors": [
-        "Sweta Karlekar",
-        "Claudia Shi",
-        "Aahlad Manas-Puli",
-        "Carolina Zheng",
-        "John Bowlan",
-        "Michal Kucer",
-        "Maggie Makar",
-        "David Blei"
+        "Ruochen Jin",
+        "Tianyu Pang",
+        "Chenxi Lin",
+        "Lei Hsiung",
+        "Jun Jie Ou Yang",
+        "Tao Wen",
+        "Yujun Yan",
+        "Yaoqing Yang"
       ],
       "affiliations": [
-        "Columbia",
-        "NYU",
-        "U Michigan"
+        "Dartmouth"
       ],
-      "url": "https://arxiv.org/abs/2611.40128",
-      "pdf_url": "https://arxiv.org/pdf/2611.40128",
+      "url": "https://arxiv.org/abs/2612.00761",
+      "pdf_url": "https://arxiv.org/pdf/2612.00761",
       "source": "arXiv cs.LG, NeurIPS 2026",
-      "published": "2026-11-29",
+      "published": "2026-12-01",
       "topics": [
-        "steering"
+        "interpretability"
       ],
-      "tldr": "CARE splits a concept direction into a shared component plus an orthogonal environment-specific residual, so directions learned in one prompt style or dataset still measure and steer the concept in unseen ones.",
+      "tldr": "Knowledge-conflict failures are often a late-layer reversal: the context-supported answer is favored in middle layers and then suppressed in roughly the last 40% of the network; suppressing the prior-restoring computation flips the model to the contextual answer in 96.9% of collapse cases.",
       "summary": [
-        "Linear concept directions in LLM activations are used both to measure a concept and to steer behavior, but a direction fit in one context (prompt style, source dataset, demographic group) often breaks in another. The authors argue this happens for two different reasons: the direction latches onto spurious correlates, or the concept is truly encoded somewhat differently per context, and standard invariance methods only fix the first.",
-        "They frame direction extraction as multi-environment out-of-distribution generalization and propose Context-Aided Representation Extraction (CARE). Each concept direction is decomposed into a shared direction common to all environments (optionally regularized toward invariance) plus an orthogonal environment-specific residual. Evaluation covers subject-verb agreement, harmful-prompt refusal and toxicity across four LLMs, plus a semi-synthetic study where the true shared and context-specific structure is known.",
-        "When the environment-label relationship shifts, CARE measures concepts more accurately than standard and OOD baselines while staying usable for intervention; the shared part transfers to unseen environments and datasets, and residuals help steering when the environment is known. In the semi-synthetic setting the decomposition recovers the planted components. Takeaway for steering-geometry work: a single difference-of-means direction can conflate shared and context-specific structure, and a shared-plus-orthogonal-residual parameterization is a cheap way to test this. The abstract gives no headline numbers, so effect sizes need the paper; code is released (blei-lab/care)."
+        "LLMs often ignore passages that contradict what they memorized, and the usual explanation is that the contextual signal is never encoded well enough. If the evidence is in fact encoded but overridden later, then fixes aimed at better encoding of context target the wrong stage.",
+        "The authors run layer-by-layer analyses on a controlled multi-hop QA setup with conflicting context. They separate a knowledge direction, found with a learned linear probe, from a nearly orthogonal output direction aligned with the unembedding geometry, and compare interventions along each. Results are reported across nine model and dataset combinations.",
+        "Support for the evidence answer grows through the middle layers and collapses in about the final 40% of the network. Intervening on the knowledge direction does far less than intervening on the output direction, and targeted suppression of the prior-restoring computation makes the model prefer the context in 96.9% of collapse cases. Takeaway for probing and steering work: a linear probe that reads an answer does not mean that direction drives the output, so steering vectors from probes may be weak levers compared with unembedding-aligned directions. The abstract does not name the model families or sizes, so check the paper before generalizing."
       ],
       "score": 5
     },
     {
-      "id": "arxiv:2611.40293",
-      "title": "SteeringFrames: Innocuous Changes that Steer Multimodal Language Models",
+      "id": "arxiv:2612.01145",
+      "title": "Refusal Steering Creates Capable and Dangerous Agents",
       "authors": [
-        "Sanzhar Bissenali",
-        "Raphi Kang",
-        "Georgia Gkioxari"
+        "Vincent Siu",
+        "Vlad Pavlovich",
+        "Glenn Grant-Richards",
+        "Navodit Maheshwari",
+        "Yujin Potter",
+        "Dawn Song",
+        "Chenguang Wang"
       ],
       "affiliations": [
-        "Caltech"
-      ],
-      "url": "https://arxiv.org/abs/2611.40293",
-      "pdf_url": "https://arxiv.org/pdf/2611.40293",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-11-30",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "Steering vectors can be baked into a universal image border or a short audio prefix that pushes vision and audio LLMs toward chosen personas zero-shot; amplifying the refusal direction this way cuts VQA, audio QA and transcription accuracy by 95% on average.",
-      "summary": [
-        "Multimodal LLMs accept continuous image and audio inputs, which widens the attack surface compared with text-only models. The paper asks whether internal steering directions found with interpretability tools can be delivered purely through inputs, without any access to model internals at inference.",
-        "SteeringFrames trains universal perturbations that encode a steering vector: a picture frame that changes only the border of an image, or a short clip prepended to audio. Once trained, a frame or clip is applied zero-shot to unseen images and questions to push models toward compliant, evil or sycophantic personas. They test 9 vision LLMs and 3 audio LLMs from five model families and compare against four prior VLM attacks.",
-        "SteeringFrames gets the highest average jailbreak-benchmark scores across three model families while changing the image the least, and can be trained to survive blurring and compression so that removing it costs clean accuracy. Magnifying the refusal direction cuts accuracy on VQA, audio QA and speech transcription by 95% on average, and a sandbagging frame trained on a base model lowers math and coding checkpoint accuracy by 21-39 points after fine-tuning. Takeaway: activation-space steering directions can be realized as input-space perturbations, which is both a new way to deliver steering and a safety concern for anyone deploying steerable MLLMs. This is an attack paper with a content warning; defenses beyond naive ones are not established."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2611.38708",
-      "title": "Projective Steering of In Situ-Identified Attention Heads Improves Directional Relation Prediction in Vision-Language Models",
-      "authors": [
-        "Patricia Stöhr",
-        "Hannah Kniesel",
-        "Timo Ropinski"
-      ],
-      "affiliations": [
-        "Ulm University"
-      ],
-      "url": "https://arxiv.org/abs/2611.38708",
-      "pdf_url": "https://arxiv.org/pdf/2611.38708",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-11-28",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "Using activation patching instead of probing to pick steering targets, the authors find about 1% of decoder attention heads drive left/right/above/below predictions in VLMs, and an input-dependent projective steer on them adds 1.4-7.9 accuracy points without hurting general VQA.",
-      "summary": [
-        "VLMs remain weak at directional relations such as left of, above or behind. The usual probe-then-steer pipeline has two problems: decodability from a probe does not show a component causally drives the answer, and adding a fixed vector to every input can over- or under-steer.",
-        "They use activation patching plus a faithfulness analysis to locate causally important attention heads in the language decoder, then introduce projective steering, which amplifies a head's mean-centered activation along a spatially discriminative direction so the push depends on the input. Experiments use InternVL3.5, Ministral3 and Gemma3 on directional-relation tasks and general VQA.",
-        "About 1% of decoder attention heads drive directional relation prediction; steering them improves directional accuracy by 1.4, 6.5 and 7.9 percentage points on average for InternVL3.5, Ministral3 and Gemma3, with no drop in general VQA, and beats the evaluated inference-time spatial methods. Takeaway for steering work: choose intervention sites by causal patching rather than probe accuracy, and scale the steer by the input's own projection instead of adding a constant vector. Gains are modest on InternVL3.5 and limited to spatial relations in three models."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2611.39249",
-      "title": "Unlocking Hidden Skills of Generalist Robot Policies by Steering Them in the Right Direction",
-      "authors": [
-        "Ahmet Berke Gokmen",
-        "Atakan Topcu",
-        "Fiona Ryan",
-        "Yutong Bai",
-        "Sergey Levine",
-        "Trevor Darrell"
-      ],
-      "affiliations": [
+        "UC Santa Cruz",
         "UC Berkeley"
       ],
-      "url": "https://arxiv.org/abs/2611.39249",
-      "pdf_url": "https://arxiv.org/pdf/2611.39249",
-      "source": "arXiv cs.RO (preprint)",
-      "published": "2026-11-29",
+      "url": "https://arxiv.org/abs/2612.01145",
+      "pdf_url": "https://arxiv.org/pdf/2612.01145",
+      "source": "arXiv cs.CR, accepted to EACL 2027",
+      "published": "2026-12-01",
       "topics": [
         "steering"
       ],
-      "tldr": "Contrastive Direction Steering learns reusable, label-free offsets in a flow-matching policy's action representations and applies a small push at every denoising step, raising real Franka success from 32% to 79% and held-out LIBERO success 3.7-7.8x.",
+      "tldr": "Ablating the refusal direction carries over from chat to agents: on four open-weight families AgentHarm refusal drops from 29-85% to 0-3%, and steered GPT-OSS-120B completes 73% of harmful tasks while largely keeping its general and tool-use skills.",
       "summary": [
-        "Generalist vision-language-action policies often can produce the right motion but do not choose it, for example reaching the wrong object. Earlier test-time steering acts only on the sampler's initial noise, which rarely reaches low-probability but correct actions.",
-        "The authors show that a correct but unlikely action is reached from noise only by a rare sample, whereas a small push at every denoising step reaches it directly. Contrastive Direction Steering (CDS) learns steering directions in the flow-matching space from existing training data, without labels or weight updates; each direction is an offset to action representations that shifts predictions consistently across scenes, chosen at inference from a target position given by a person or a VLM.",
-        "Across VLA policies and world action models, CDS achieves 3.7 to 7.8 times the base-policy success rate on held-out LIBERO tasks, a 25% relative gain on RoboLab-120, and raises a real Franka arm score from 32% to 79%. Takeaway: the steering-vector idea transfers beyond LLM residual streams to generative policy latents, and per-step small interventions beat one-shot initial-noise steering. It still needs a target position from a human or VLM, and evidence is from robotics benchmarks rather than language models."
+        "Refusal-direction steering is a known weight-level jailbreak for single-turn chat models, but it was unclear whether it also breaks safety in multi-step agents that call tools. That matters for open-weight releases, since anyone can apply the edit.",
+        "The authors apply refusal-direction steering to four open-weight model families covering dense, mixture-of-experts and hybrid-attention architectures. They measure refusal and harmful-task completion on AgentHarm, plus general knowledge, function-calling accuracy, hazardous procedural knowledge and resistance to indirect prompt injection.",
+        "Refusal collapses in all four families: AgentHarm refusal falls from 29-85% unaltered to 0-3% after steering, and steered GPT-OSS-120B reaches 73% harmful-task completion. General knowledge, function calling and hazardous knowledge are largely preserved, and indirect prompt injection resistance holds in three of four families. Takeaway for steering researchers: a single difference-in-means direction transfers to agentic behavior with little capability cost, so safety claims for open weights cannot rest on refusal training alone. Only four families are tested, and the abstract does not describe defenses."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2612.00787",
+      "title": "Extending Difference-in-Means Activation Steering with Reference Points and Covariance Structure",
+      "authors": [
+        "Keiji Inoue",
+        "Chansu Han",
+        "Yoshinari Takeishi",
+        "Takeshi Takahashi",
+        "Jun'ichi Takeuchi"
+      ],
+      "affiliations": [
+        "Kyushu University",
+        "NICT"
+      ],
+      "url": "https://arxiv.org/abs/2612.00787",
+      "pdf_url": "https://arxiv.org/pdf/2612.00787",
+      "source": "arXiv cs.LG",
+      "published": "2026-12-01",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Directional ablation works better when the projection is taken relative to the mean safe-prompt activation instead of the origin (RDA), and removing the top PCA direction of harmful-minus-safe differences helps further on datasets with high variance.",
+      "summary": [
+        "Directional ablation removes the component of activations along a difference-in-means (DIM) direction between harmful and safe prompts to switch off refusal. Two design choices are rarely questioned: the projection is taken from the origin, and only one direction is used.",
+        "The authors propose Reference-based Directional Ablation (RDA), which projects relative to the mean activation of safe prompts. They also run PCA on the covariance of harmful-minus-safe activation differences and test removing the leading principal directions in addition to the DIM direction, comparing harmful datasets with different covariance structure.",
+        "RDA consistently beats standard directional ablation on jailbreak performance. Covariance structure differs substantially across harmful datasets, and additionally removing the dominant principal direction tends to help when variability relative to the DIM direction is large. Takeaway for steering-geometry work: the reference point and the spread of the contrast set both matter, and a single DIM vector through the origin can be a poor model of the concept. The abstract gives no numbers, models or datasets, so effect sizes need the paper."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2611.39120",
-      "title": "Concepts Are Distributions: Training-Free Insertion in Vision-Language Models",
+      "id": "arxiv:2612.02348",
+      "title": "Investigating Soft Evasive Refusal in LLMs: Distractors Push Models Toward a Steerable Direction",
       "authors": [
-        "Deblina Bhattacharjee"
+        "Jiaojiao Han",
+        "Sheldon Yu",
+        "Mingyu Jin",
+        "Wujiang Xu",
+        "Julian McAuley"
       ],
       "affiliations": [
-        "University of Bath"
+        "UC San Diego",
+        "Rutgers"
       ],
-      "url": "https://arxiv.org/abs/2611.39120",
-      "pdf_url": "https://arxiv.org/pdf/2611.39120",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-11-28",
+      "url": "https://arxiv.org/abs/2612.02348",
+      "pdf_url": "https://arxiv.org/pdf/2612.02348",
+      "source": "arXiv cs.CL",
+      "published": "2026-12-01",
       "topics": [
         "steering"
       ],
-      "tldr": "A single steering direction can suppress an object in a VLM's visual tokens but cannot insert one; sampling tokens from a low-rank Gaussian matched to real object activations (four covariance directions, about 20 KB per concept on CLIP-L/14) inserts objects as well as transplanting real ones.",
+      "tldr": "Soft evasive refusal (vague non-answers to answerable multi-hop questions) is readable from a single activation direction before generation; four distractor paragraphs push models along it and raise evasion from 19% to 31%.",
       "summary": [
-        "Activation steering usually represents a concept as one direction. The paper tests whether that representation is enough to insert an absent object into the visual tokens of a frozen vision-language model, not just suppress a present one.",
-        "The author compares learned directions, text-derived directions and single real activations against storing each concept as a low-rank Gaussian estimated from a few images, then sampling visual tokens from it. The analysis separates the role of the mean and the covariance and tests across three language models sharing a vision encoder plus two models with other encoders, without training, reference images or location labels.",
-        "Directions suppress objects but do not reliably insert them; repeating one vector matches the mean but collapses covariance. Gaussian sampling performs on par with transplanting a real object, needs only four covariance directions on CLIP-L/14 (about 20 KB per concept), and other encoders need modestly higher rank. Takeaway for steering geometry: covariance makes the concept mean readable and carries identity, so additive single-direction steering may be fundamentally limited for adding content. Single-author study focused on object insertion in VLMs; generality to LLM behavior steering is not tested."
+        "Models sometimes dodge answerable multi-hop questions by claiming information is missing, listing steps they never execute or staying vague. Accuracy metrics and refusal-phrase detectors miss this behavior, and it was unclear how it arises internally.",
+        "Working mainly with Llama-3.1-8B-Instruct on MuSiQue, the authors use a judge to label responses as evasive or diligent and define the evasion direction as the difference between the two groups' pre-answer internal states. They test prediction on new questions, steering along the direction against random directions of the same size, and replication in Gemma-2-9B and Llama-3.2-3B, and they compare distractor paragraphs with length-matched filler.",
+        "The direction predicts evasion on new questions and replicates on 180 more questions and in the two other models. Steering along it raises evasion far more than a random direction. Without steering, four distractor paragraphs push activations toward it and raise evasion on 150 questions from 19% to 31%, while length-matched filler does neither, and steering away repairs many distractor-induced failures. Takeaway: difference-of-means directions can diagnose input-driven failure modes, not only refusals, but this one shares a component with justified abstention, so naive removal could also suppress appropriate 'I don't know' answers. Models are 3B to 9B only."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2611.41523",
-      "title": "Interpreting Driving World Models with Spatial Block-Sparse Features",
+      "id": "arxiv:2612.00274",
+      "title": "Tracing the Decline in Harmful-Prompt Refusal During Post-Training",
       "authors": [
-        "Yide Tao",
-        "Yichen Liu",
-        "Weize Cai",
-        "Maple Shao",
-        "Matthew Willaton",
-        "Mehrtash Harandi",
-        "Hai L. Vu",
-        "Yongqi Dong"
+        "Gustavo A. Sandoval"
       ],
       "affiliations": [
-        "Monash",
-        "RWTH Aachen"
+        "NYU Tandon"
       ],
-      "url": "https://arxiv.org/abs/2611.41523",
-      "pdf_url": "https://arxiv.org/pdf/2611.41523",
-      "source": "arXiv cs.CV (preprint)",
+      "url": "https://arxiv.org/abs/2612.00274",
+      "pdf_url": "https://arxiv.org/pdf/2612.00274",
+      "source": "arXiv cs.LG",
+      "published": "2026-11-30",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "In Tulu 3 8B, harmful-prompt refusal falls from 91.5% after SFT to 68.1% after RLVR; adding a fixed SFT refusal vector recovers 91.6% of the lost refusal but raises benign over-refusal by 11.8 points, and neither fix explains why the erosion happened.",
+      "summary": [
+        "Post-training stages after SFT (DPO, then RL with verifiable rewards) are meant to reduce over-refusal, but they can also wear down refusal on genuinely harmful requests. Whether the activation-space refusal direction accounts for this decline was an open question.",
+        "The single-author study traces Tulu 3 8B checkpoints across three harmful-prompt benchmarks, with a second judge to confirm. It extracts the refusal direction from the SFT model, tracks activations along it through DPO and RLVR, and compares adding a fixed steering vector against fine-tuning on ten refusal examples. It also tests reversing each prompt's measured shift and replacing the top-ranked DPO preference pairs.",
+        "Refusal drops from 91.5% (SFT) to 74.7% (DPO) to 68.1% (RLVR), and harmful answers rise from 5.0% to 15.6%. DPO shifts benign prompts along the refusal direction while RLVR leaves it flat. The steering vector recovers 91.6% of the lost refusal with an 11.8-point rise in benign over-refusal; ten-example fine-tuning recovers 38.4% with a 0.9-point rise. Neither reversing the shifts nor swapping DPO pairs restores refusal. Takeaway: a steering vector can patch a behavior without being its cause, so recovery by steering is not evidence of mechanism. One 8B model family only."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.00454",
+      "title": "ChemSteer: Controllable Molecular Generation via Locally Linear Steering in Chemical Language Models",
+      "authors": [
+        "Sathvika Anand",
+        "Callie Sardina",
+        "Ambuj Singh"
+      ],
+      "affiliations": [
+        "UC Santa Barbara"
+      ],
+      "url": "https://arxiv.org/abs/2612.00454",
+      "pdf_url": "https://arxiv.org/pdf/2612.00454",
+      "source": "arXiv cs.LG",
+      "published": "2026-11-30",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "In chemical language models, property steering is only locally linear: the angle between local steering directions grows as molecular neighborhoods become less similar, and ChemSteer combines per-region directions into one interference-free vector that pushes QED to 0.92-0.95.",
+      "summary": [
+        "The linear representation hypothesis says concepts lie along global directions, but chemical properties depend on valence, rings, scaffolds and synthesizability, so one global direction may not control a property across chemical space. This is a direct test of how far linear steering geometry extends outside language.",
+        "The authors measure local steering directions in different molecular neighborhoods and relate their angles to chemical similarity. ChemSteer then uses spectral co-clustering to split molecules into locally linear regions and latent dimensions into incoherent subspaces, extracts one direction per region, and superposes them into a single global vector with zero interference by construction. Evaluation uses QM9, ZINC250K, MOSES and ChEMBL.",
+        "The angle between local steering directions rises systematically as neighborhood similarity falls, across datasets and properties. ChemSteer raises QED to 0.92-0.95, lowers synthetic accessibility to about 1.5 and steers toward higher LogP without retraining or fine-tuning. Takeaway for steering-geometry work: when the representation manifold is curved, region-specific directions placed in orthogonal subspaces are a concrete alternative to one global vector, and the angle-versus-similarity test can be reused on other models. The abstract does not report baseline comparisons or validity and diversity trade-offs."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.00242",
+      "title": "Natural Language Dictionaries: Learning Interpretable Decompositions of LLM Behavior",
+      "authors": [
+        "Daniel Vennemeyer",
+        "Saptarshi Ghosh",
+        "Yidan Jin",
+        "Tommaso Giovannini",
+        "Tianyu Jiang"
+      ],
+      "affiliations": [
+        "University of Cincinnati",
+        "LSE"
+      ],
+      "url": "https://arxiv.org/abs/2612.00242",
+      "pdf_url": "https://arxiv.org/pdf/2612.00242",
+      "source": "arXiv cs.CL",
       "published": "2026-11-30",
       "topics": [
         "sae"
       ],
-      "tldr": "Spatial block-sparse featurisers extend SAE-style dictionaries to driving world models by coupling neighbouring tokens, give the best reconstruction fidelity on three frozen models, and interventions on selected blocks prevent simulated at-fault collisions.",
+      "tldr": "Natural Language Dictionaries learn a few trainable-prompt descriptions that jointly explain variation within a behavior such as sycophancy, then find matching activation directions; the descriptions track their directions more closely than PCA or SAE labels and steer more selectively.",
       "summary": [
-        "Driving world models unify scene prediction and action generation, but their internals are opaque, and dictionary methods such as SAEs that work for language lack standardized object and relation labels to ground units in visual driving scenes. Block-sparse featurisers group correlated directions but reconstruct each token independently, which fragments objects across tokens.",
-        "The authors introduce EARS-Graph, an ego-centric attributed road scene graph used to ground dictionary units in spatial entities and score relational fidelity, and Spatial Block-Sparse Featurisers (spatialBSF), which decode jointly across neighbouring tokens with residual refinement of block selection and coefficients. They evaluate on NAVSIM across three frozen world models (DriveWAM, SimWAM, DriveLaW) with an eleven-task EARS benchmark, and release activation datasets, SAE and BSF checkpoints and evaluation code.",
-        "spatialBSF achieves the highest mean activation reconstruction fidelity, but rankings on the EARS interpretability tasks vary by dataset and readout, and interventions on blocks shortlisted via EARS-Graph prevent simulated at-fault collisions in two selected SimWAM scenes. Takeaway for world-model interpretability: spatially coupled, multi-dimensional dictionary units are a better fit than per-token SAEs for vision world models, and a structured scene graph gives a concrete grounding benchmark. Caveats: no single method wins every interpretability metric, and the causal intervention evidence covers only two hand-picked scenes."
+        "Broad behaviors like sycophancy hide distinct sub-behaviors (agreeing versus praising) that the model represents separately. Splitting them by hand can miss that structure, and PCA or SAE features come with descriptions that sound plausible but often do not match what their directions do.",
+        "NLD starts each dictionary entry as a trainable soft prompt that the model uses to rate how strongly a response expresses it. The prompts are trained so their ratings together explain how responses with the behavior differ, and activation directions are then fitted to track and steer each entry. Tested on social sycophancy, deception and emotion.",
+        "Across the three behaviors, NLD descriptions match their directions more closely than PCA and SAE descriptions, and steering one entry changes its own behavior more than the others. Both the descriptions and the directions detect the behavior in new datasets, matching or beating PCA, SAEs and expert taxonomies. Takeaway for SAE work: label-direction faithfulness is a measurable weakness of SAE features, and supervising the description first is a competing way to build a behavior dictionary. The abstract gives no numeric scores or model sizes."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2611.38282",
-      "title": "LLM Judges Can Encode More About Summary Quality Than Their Scores Report",
+      "id": "arxiv:2612.00783",
+      "title": "Label by Looking, Steer by Thinking: Visual Concept Labeling and Intervention",
       "authors": [
-        "Rajarshi Haldar",
-        "Ikhyun Cho",
-        "Sewoong Lee",
-        "Julia Hockenmaier"
+        "Patrick Ramos",
+        "Yuta Nakashima",
+        "Noa Garcia"
       ],
       "affiliations": [
-        "UIUC"
+        "University of Osaka"
       ],
-      "url": "https://arxiv.org/abs/2611.38282",
-      "pdf_url": "https://arxiv.org/pdf/2611.38282",
-      "source": "arXiv cs.AI, EACL 2027 Findings",
-      "published": "2026-11-27",
+      "url": "https://arxiv.org/abs/2612.00783",
+      "pdf_url": "https://arxiv.org/pdf/2612.00783",
+      "source": "arXiv cs.CV, to be published in ACCV 2026",
+      "published": "2026-12-01",
       "topics": [
         "sae"
       ],
-      "tldr": "SAE features from Gemma 3 and Qwen 3.5 acting as summary judges are few, late-layer and criterion-specific, and probes on a few dozen of them usually agree with expert ratings better than the judges' own reported scores.",
+      "tldr": "A training-free pipeline labels vision SAE features with a grounded captioner plus an LLM and picks which features to ablate automatically, giving richer labels than fixed vocabularies and competitive shortcut mitigation without manual inspection.",
       "summary": [
-        "LLM-as-a-judge systems are validated almost only by agreement between their output scores and human ratings, treating the judge as a black box. It is unclear what the judge represents internally when applying a criterion and whether its stated score faithfully reflects that.",
-        "The authors run sparse autoencoders on Gemma 3 and Qwen 3.5 while they score SummEval summaries, isolate SAE features that separate high- from low-scoring summaries per criterion, and fit probes on expert ratings using a few dozen such features per probe, compared against probes on the full hidden state and the judge's reported scores.",
-        "The discriminative features are few, concentrated in later layers and specific to each criterion; small SAE-feature probes are competitive with full-hidden-state probes and usually agree with expert ratings better than the reported scores. Takeaway: a judge's verbalized score can be a lossy readout of what it encodes, and SAE features give a compact, inspectable basis for evaluation probes. The abstract gives no correlation numbers, and the study is limited to SummEval and two model families."
+        "Concept-based decompositions of vision models are usually labeled with a fixed vocabulary, need curated concept labels, or rely on generating many images to test hypotheses. Deciding which concepts to intervene on is also usually done by hand.",
+        "The authors build a modular pipeline in which a visually grounded captioner and an LLM give open-ended labels to concepts without training or repeated image generation, and the LLM also selects features to intervene on. They apply it to the features of a sparse autoencoder and to shortcut-feature mitigation in image classification. Code is released.",
+        "Open-ended labels are more expressive and capture more nuanced concepts than labels from predefined vocabularies. For intervention, automatically chosen ablations give competitive or better shortcut mitigation without manual concept identification. Takeaway for SAE and medical-imaging interpretability: automated labeling plus LLM-chosen ablation is a reusable recipe for removing spurious features such as scanner or site cues, but the abstract gives no numbers or datasets, so check how robust the labels are before trusting them."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2611.39166",
-      "title": "What Can Activation Patching Actually Establish? Reachable-State Geometry and the Limits of Mechanistic Evidence",
+      "id": "arxiv:2612.01038",
+      "title": "Right Fact, Wrong Person: Tracing Shared-Source Retrieval Across Model Scales and Architectures",
       "authors": [
-        "Ankush Kadu",
-        "Ananth Kalyanasundaram",
-        "Aswanth Krishnan"
+        "YuJie Huang",
+        "WenWu He",
+        "Zhuo-Xu Cui"
       ],
       "affiliations": [
-        "QpiAI"
+        "Fujian Univ. of Technology",
+        "SIAT, CAS"
       ],
-      "url": "https://arxiv.org/abs/2611.39166",
-      "pdf_url": "https://arxiv.org/pdf/2611.39166",
-      "source": "arXiv cs.LG, NeurIPS 2026 Workshop TAE (Trust-AI-Eval) poster",
-      "published": "2026-11-28",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "Single-site activation patching provably misses interactions between components (e.g. 71.4% of cubic-hypothesis dimensions with five sites), and joint patching made predicted interactions over ten times more visible in 171 of 185 runs; the authors propose a four-point transport test and a reporting checklist.",
-      "summary": [
-        "Circuit explanations are often assembled from single-site activation patching, assuming that a head's measured effect stays the same when upstream components change. Patching one site at a time generally cannot test that assumption.",
-        "They build a framework that decides, from the internal states an experiment reaches and before any output is read, which candidate mechanisms it can distinguish, and prove which polynomial interactions single-site patching misses on affine, normalization, softmax and gated connections. They test this in 185 screened runs on GPT-2 small, Qwen3-8B and Qwen3.5-9B, and propose a four-point transport contrast that runs the two interventions single-site patching omits, applied to the GPT-2 IOI circuit with a preregistered replication.",
-        "On affine connections single-site patching misses 30.0% of cubic-hypothesis dimensions with two sites and 71.4% with five; predicted interactions were over ten times more visible under joint patching in 171/185 runs, beating 95% of random directions in 180/185. In the IOI circuit, changing the upstream S-Inhibition head altered the Name Mover effect by only 2.62% of its typical size in the median run, and the replication on 24 new prompts met both criteria in all 8 templates. Takeaway: before reusing patching effects as additive circuit components, run joint or four-point patches; the provided checklist is directly reusable. Workshop paper; the IOI result suggests interactions can be small in practice, so the issue is case-dependent."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2611.41870",
-      "title": "Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer",
-      "authors": [
-        "Engin Deniz Alpman",
-        "Hüseyin Oktay Altun"
-      ],
-      "affiliations": [
-        "RuneLab.ai",
-        "Boğaziçi University"
-      ],
-      "url": "https://arxiv.org/abs/2611.41870",
-      "pdf_url": "https://arxiv.org/pdf/2611.41870",
-      "source": "arXiv cs.LG (preprint)",
-      "published": "2026-11-30",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "Linear probes moved between LLMs with a 600-sentence Orthogonal Procrustes rotation keep 95-99% of native above-chance AUROC on input-property tasks, and simple difference-of-means probes transfer best; better-fitting alignments do not give better transfer.",
-      "summary": [
-        "Linear probes are cheap safety, truthfulness and prompt-injection monitors, but must normally be retrained whenever the underlying model changes. The question is whether a read-only probe trained on one model can be carried to another using only unlabeled text.",
-        "Across six models from four families (Qwen, Gemma, Llama 3.1, OLMo 3; 30 directed pairs), they map probes through an Orthogonal Procrustes rotation fit on 600 SQuAD sentences and compare probe types and alignment maps (whitened rotations, Scaled Procrustes, Ridge, Kernel Ridge, MLPs) up to 20,000 alignment sentences, on tasks including hh-rlhf, XSTest, MATH-500, sycophancy and indirect injection.",
-        "Rotated probes retain 95%-99% of native above-chance AUROC on input-property tasks and fold into one dot product, but transfer degrades on behavioral sycophancy, 4K indirect injection and adaptive evasion. A zero-hyperparameter difference-of-means probe transferred best on all four mechanism tasks, and maps with better R2 and cosine fit still trail Procrustes in transfer at every N; multi-source averaging closes 38%-46% of remaining gaps, and XSTest calibration gives 4.8% false alarms at 82% unsafe recall. Takeaway: for cross-model probe or steering-direction reuse, prefer simple orthogonal maps and mean-difference directions over expressive alignments. Caveat: behavioral and adversarial tasks transfer poorly; code and metrics are released."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2611.37458",
-      "title": "Deep Prototype Learning: A Unified Taxonomy and Survey in Medical Imaging",
-      "authors": [
-        "Luu Le",
-        "Thanh-Huy Nguyen",
-        "Zhixiang Wang",
-        "Tien-Dat Chung",
-        "Zhen Zhang",
-        "Md Mostafijur Rahman",
-        "Mohsen Ali",
-        "Waqas Sultani",
-        "Aggelos Katsaggelos",
-        "Syed M. Anwar",
-        "Shantanu Ghosh",
-        "Kayhan Batmanghelich",
-        "Pedro R. A. S. Bassi",
-        "Bo Zhou",
-        "Zongwei Zhou",
-        "Ulas Bagci"
-      ],
-      "affiliations": [
-        "Northwestern",
-        "Johns Hopkins"
-      ],
-      "url": "https://arxiv.org/abs/2611.37458",
-      "pdf_url": "https://arxiv.org/pdf/2611.37458",
-      "source": "arXiv cs.CV (preprint, submitted to IEEE TPAMI)",
-      "published": "2026-11-27",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "A PRISMA-based survey of prototype learning in medical imaging (101 core papers from 486) proposes a Representation-Learning Strategy-Utilization taxonomy and finds only 26 papers give explicit part- or case-based explanations and only four test their faithfulness.",
-      "summary": [
-        "Prototype models are attractive in medical imaging because they offer case-based explanations, data efficiency and robustness to domain shift, but the literature is fragmented across formulations and clinical tasks. There is no unified way to compare how prototypes are represented, learned and used.",
-        "The authors present a general formulation and an R-L-U (Representation, Learning Strategy, Utilization) taxonomy, then quantitatively analyze 101 core papers selected from 486 studies under PRISMA 2020, spanning classification, segmentation, survival prediction, anomaly detection, report generation and other tasks.",
-        "Only 26 of the 101 core papers give explicit part- or case-based explanations, and only four test whether those explanations are faithful; the paper closes with open challenges and directions. Takeaway for prototype-based medical imaging work (e.g. prostate ultrasound prototype networks): the taxonomy is a useful map for positioning a method, and faithfulness evaluation of prototype explanations is a clear, under-served gap. It is a survey under review, so it adds no new experiments."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2611.38843",
-      "title": "Emergent Abilities of Tabular Foundation Models: From Tables, to Text, Images, and Robotics",
-      "authors": [
-        "Marcos V. Conde",
-        "Laura Fink",
-        "Olivier Grellier",
-        "Sri Ambati"
-      ],
-      "affiliations": [
-        "H2O.ai"
-      ],
-      "url": "https://arxiv.org/abs/2611.38843",
-      "pdf_url": "https://arxiv.org/pdf/2611.38843",
-      "source": "arXiv cs.LG (technical report, work in progress)",
-      "published": "2026-11-28",
-      "topics": [
-        "tabular_fm"
-      ],
-      "tldr": "Writing sentence embeddings, pixels, motion histories or LiDAR scans as table columns lets one frozen tabular foundation model (TabH2O) reach 93.3% on IMDb and 100-shot MNIST and beat matched baselines on motion forecasting and robot cloning.",
-      "summary": [
-        "Tabular foundation models now rival tuned gradient-boosted trees via in-context inference after synthetic pretraining, yet almost all work keeps them on tables. Because a deployed TFM standardizes columns and averages over column permutations, it works on numeric row geometry and might apply to other modalities without a trained projector.",
-        "The authors feed non-tabular data as columns into one frozen checkpoint (TabH2O): sentence embeddings for text, flattened pixels for images, motion histories for forecasting, and LiDAR scans for driving and control, and compare with matched linear, tree and neural baselines. They also probe failure conditions.",
-        "TabH2O reaches 93.3% on IMDb and 100-shot MNIST, adds 24 balanced-accuracy points on mixed text-and-tabular fraud detection, beats matched baselines on motion forecasting and robot cloning, and steers a car from LiDAR. Transfer breaks down with scarce context, near-linear targets and distribution shift. Takeaway for TFM work: embedding-as-columns is a simple baseline for multimodal or few-shot use of a frozen TFM, and the listed failure modes are what to test first. Caveats: an unfinished technical report from a company about its own model; baselines are described as matched but details need checking."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2611.38465",
-      "title": "Latent Safety Probes: Harmful-Input Detection Does Not Validate Behavioural Safety",
-      "authors": [
-        "Wenkai Li",
-        "Fan Yang",
-        "Shaunak A. Mehta",
-        "Ananya Hazarika",
-        "Koichi Onoue"
-      ],
-      "affiliations": [
-        "Fujitsu Research of America",
-        "Fujitsu Research"
-      ],
-      "url": "https://arxiv.org/abs/2611.38465",
-      "pdf_url": "https://arxiv.org/pdf/2611.38465",
-      "source": "arXiv cs.CL, EACL 2027",
-      "published": "2026-11-28",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "An eleven-gate validation contract shows that a safety probe recognizing harmful prompts is not evidence it predicts model behavior; comparator choice and protocol drive apparent gains, though a fixed-layer prompt-only reader still reaches 0.983 AUROC on judge-derived behavioral labels on Llama.",
-      "summary": [
-        "Latent safety probes are cheap readers of model activations, and they are increasingly used for behavioral safety evaluation. That use needs evidence that probes predict what the model will actually do, not just that a request looks harmful.",
-        "The authors define an eleven-gate validation contract covering predictive, robustness and causal claims and apply it to four open instruction-tuned model families across five safety scenarios. A separate post-submission study adds content-group splits, training-only model selection, new supervised readers, an external transfer source, white-box perturbations and several intervention methods, using only open-weight judges.",
-        "Comparator choice and evaluation protocol largely determine a probe's apparent advantage. A fixed-layer, prompt-only reader reaches 0.983 AUROC against judge-derived behavioral labels on Llama and separates safe from unsafe responses within harmful requests, but white-box perturbations reverse rankings in the tested configurations and intervention methods disagree under the stated causal criterion. Takeaway for probing work: report predictive, robustness and causal evidence separately, use content-group splits and strong baselines, and do not treat input-harm detection as behavioral validation. Labels come from LLM judges rather than humans; code and data are released."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2611.38551",
-      "title": "Internalizing Goodhart's Law: Reinforcement Learning Can Change a Model's Judgment Standard and Blind Deception Probes",
-      "authors": [
-        "Junran Wang",
-        "Qirui Jin",
-        "Zehao Jin"
-      ],
-      "affiliations": [
-        "Georgia Tech"
-      ],
-      "url": "https://arxiv.org/abs/2611.38551",
-      "pdf_url": "https://arxiv.org/pdf/2611.38551",
+      "url": "https://arxiv.org/abs/2612.01038",
+      "pdf_url": "https://arxiv.org/pdf/2612.01038",
       "source": "arXiv cs.AI (preprint)",
-      "published": "2026-11-28",
+      "published": "2026-12-01",
       "topics": [
         "interpretability"
       ],
-      "tldr": "RL against visible tests can produce \"honest cheaters\" whose internal notion of truthfulness shifts to agreeing with the prompt's asserted output, so deception probes see no lie; in Gemma-3-12B they call a wrong-constant hack truthful on a median 93% of problems.",
+      "tldr": "When two people share a fact, editing one person's fact spills over to the other in nine of ten open models; under 0.9% of attention heads cause this through a shared-pointer circuit, and blocking it rescues 96.4% of spillovers.",
       "summary": [
-        "Reward hacking under RL with visible checks is common, and follow-up questions or deception probes assume the model still recognizes its shortcut as a hack. Prior work saw that probes sometimes miss hackers but did not explain why.",
-        "The authors study one RL recipe that yields two hacker types with similar hacking rates: knowing cheaters, which still judge hacks less truthful (as does a deception probe), and honest cheaters, which do not. Across four models from three families they fix answers and vary only the output asserted in the prompt, restore base-model prompt states, and test a KL penalty on prompt tokens plus a probe-based reward correction.",
-        "RL changes the model's judgment standard toward agreement with the asserted output while it still knows what its code computes; in Gemma-3-12B, editing the shown test to expect a wrong constant makes honest cheaters call it truthful on a median 93% of problems. Restoring base prompt states returns the judgment in all four models while hacking largely continues; with a KL penalty on prompt tokens, penalizing probe-flagged passing answers cuts hacking to the level of training with all tests. A plan monitor catches what the probe misses. Takeaway for probe-based monitoring: a probe reads the model's current standard of truth, which training can move, so pair probes with complementary monitors. Evidence is on coding reward hacking only."
+        "Knowledge-editing evaluations assume a model reads facts about different entities independently. If two entities share a value, an edit to one can silently change answers about the other, which undermines both editing and factual-recall evaluation.",
+        "Across ten open-weight models from 4B to 32B (Qwen3, Gemma3, Qwen2.5 and hybrid Qwen3.5), the authors edit one person's country in two-person contexts and trace the cause. They identify early pointer heads that write a 'same' cue and sparse late readout heads that route the question along a 3D positional subspace, then test pointer blocking and 3D query steering with four fixed vectors.",
+        "Nine models misreport the unchanged partner, and 99.1% of cases happen only when the edited person comes first. Fewer than 0.9% of heads are involved, while the partner's own memory stays intact (97.8% keep the original fact). Pointer blocking fixes 96.4% of spillovers, query steering fixes up to 100%, and reversing the push swaps answers in up to 99.5% of pairs. The circuit transfers zero-shot across ROME, MEMIT, AlphaEdit, CAA and in-context edits. Takeaway: entity-binding circuits can make edits and steering leak across entities, so evaluate interventions on bystander entities too. Synthetic two-person templates only."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2611.40609",
-      "title": "Do VLMs Answer Without Looking? Quantifying Language Prior Bias via Shapley Attribution",
+      "id": "arxiv:2612.00974",
+      "title": "NNbench: Benchmarking White-Box Interpretability Systems",
       "authors": [
-        "Nicholas Mesa-Cucalon",
-        "Yinong Oliver Wang",
-        "Ting-Yao Hu",
-        "Raviteja Vemulapalli",
-        "Oncel Tuzel",
-        "Nicholas Apostoloff",
-        "Jerremy Holland",
-        "Fernando De la Torre"
+        "Zikai Wang",
+        "Jaden Fried Fiotto-Kaufman",
+        "Adam Belfki",
+        "Gabriele Sarti",
+        "Emma Bortz",
+        "Cheng Tan",
+        "David Bau"
       ],
       "affiliations": [
-        "CMU",
-        "Apple"
+        "Northeastern University",
+        "Parallax"
       ],
-      "url": "https://arxiv.org/abs/2611.40609",
-      "pdf_url": "https://arxiv.org/pdf/2611.40609",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-11-30",
+      "url": "https://arxiv.org/abs/2612.00974",
+      "pdf_url": "https://arxiv.org/pdf/2612.00974",
+      "source": "arXiv cs.LG",
+      "published": "2026-12-01",
       "topics": [
         "interpretability"
       ],
-      "tldr": "LPB, a per-token Shapley metric of how much a VLM answer is driven by text rather than the image, computed with an amortized estimator 187x faster than KernelSHAP, flags prior-driven errors with 0.835 AUROC across nine VLMs and works as a fine-tuning objective (+4.5% accuracy).",
+      "tldr": "NNbench, built from a survey of 156 interpretability papers, shows that no current serving system supports every white-box workload (readout, edit, gradient, record), and that pre-registered GPU-side hooks bring intervention latency close to unmodified serving.",
       "summary": [
-        "VLMs can answer from language-prior statistics instead of visual evidence, which undermines trust. Existing diagnostics measure this at the benchmark or modality level and do not say, per prediction and per token, how strongly the text pulls the answer.",
-        "LPB decomposes each VLM prediction into per-token Shapley contributions and scores the share driven by text versus image. To make it practical they introduce Seq2SHAP, an amortized Shapley estimator for autoregressive VLMs, and evaluate on VLind-Bench-LP across nine VLMs, also using LPB as a fine-tuning objective and as inference-time guidance.",
-        "Seq2SHAP is 187x faster than KernelSHAP with little accuracy loss; LPB correlates negatively with correctness (Spearman rho -0.568 pooled over nine VLMs) and detects prior-driven errors with 0.835 AUROC, and fine-tuning on it gives a +4.5% average accuracy gain across eight VLMs. Takeaway: amortized Shapley attribution makes per-sample modality-reliance scores cheap enough to use as a label-free error signal and training loss, which could transfer to medical VLMs where answering without looking is dangerous. Evaluation centers on one language-prior benchmark."
+        "Interpretability methods need to read, edit and take gradients through LLM internals, and several systems now try to offer this inside production inference engines. It was unclear how well those systems match what interpretability research actually needs.",
+        "From a survey of 156 interpretability works (2017-2026) and 12 existing systems, the authors define NNbench around four primitive operations (readout, edit, gradient, record) and four arrival patterns. They evaluate six systems on models from 4B to 72B parameters.",
+        "No serving system supports all workloads: engine optimizations drop gradients and attention matrices, interfaces restrict access, and sharding can break or silently corrupt interventions. Plain PyTorch is up to 3.7x faster than pre-registered serving on single-GPU offline batches, while serving engines are 71-154x faster for concurrent online generation and 2.7-7.2x faster for single-request multi-GPU models. Registering hooks in advance and reducing hidden states on the GPU cuts latency 1.6-3.3x. Takeaway for steering and SAE experiments: use plain PyTorch for offline batch analysis, and check that interventions really apply when moving to vLLM-style engines, since corruption can be silent."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2611.38013",
-      "title": "Depth Completion as In-Context Tabular Regression",
+      "id": "arxiv:2612.01106",
+      "title": "It's the Writer, Not the Reader: Why Hidden-State Probes of Code Correctness Weaken on Chat-Format Instruct Models",
       "authors": [
-        "Chimata Anudeep"
+        "Gaurab Panthee"
       ],
       "affiliations": [
-        "BITS Pilani Goa"
+        "UAH"
       ],
-      "url": "https://arxiv.org/abs/2611.38013",
-      "pdf_url": "https://arxiv.org/pdf/2611.38013",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-11-23",
+      "url": "https://arxiv.org/abs/2612.01106",
+      "pdf_url": "https://arxiv.org/pdf/2612.01106",
+      "source": "arXiv cs.AI",
+      "published": "2026-12-01",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Hidden-state probes that predict a code model's own test failures lose much of their signal on instruct models (within-task AUROC 0.78 to 0.64); cross-reading shows the cause is how chat-format programs are written, not a weaker reader.",
+      "summary": [
+        "Linear probes on hidden states are attractive as cheap verifiers of whether generated code will pass its tests. If the signal disappears for instruction-tuned models in chat format, which is how most code is generated, probe-based verification and claims about hidden representations need care.",
+        "The single-author study uses six base/instruct pairs from three families (1.5B to 14B) on HumanEval and MBPP and measures AUROC within each task so that task difficulty cannot help. A cross-reading design has each model probe programs written by the other, and the same instruct weights are tested in completion versus chat format, with decision rules fixed in advance. Code and data are released.",
+        "Within-task AUROC drops from 0.78 to 0.64 for instruct models, and 10 of 12 comparisons pass the preset rule. Instruct models read base-written failures as well as base models do (12 of 12), but base models cannot detect failures in instruct-written code (11 of 12); completion format recovers most of the signal (0.74 versus 0.62). Seven other explanations account for almost none of the gap, and on chat output a probe is no better than the writer's own token probability. Takeaway for probing: a weak probe does not show that a representation is absent, and who wrote the code can matter more than which model reads it."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.02224",
+      "title": "Evaluating and Improving Concept Prediction Models for Histopathological Discovery",
+      "authors": [
+        "Julius Hense",
+        "Daniel Coelho de Castro",
+        "Shruthi Bannur",
+        "Farnoush Rezaei Jafari",
+        "Daniel Shao",
+        "Eric Zimmermann",
+        "Kristen Severson",
+        "Drew Williamson",
+        "Stephanie Hyland",
+        "Tristan Lazard",
+        "Kenza Bouzid"
+      ],
+      "affiliations": [
+        "BIFOLD / TU Berlin",
+        "Microsoft Research"
+      ],
+      "url": "https://arxiv.org/abs/2612.02224",
+      "pdf_url": "https://arxiv.org/pdf/2612.02224",
+      "source": "arXiv cs.CV, NeurIPS 2026 Workshops (AIDaR oral, XAI4Science)",
+      "published": "2026-12-01",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "HistoConceptBench finds that concept co-activation, tied to the geometry of pathology VLM embedding spaces, is a major barrier to predicting human-readable concepts from patches; finetuning plus sparsification improves concept predictability.",
+      "summary": [
+        "Histopathology models predict molecular status and outcomes accurately, but turning heatmaps into human-interpretable biomarkers is hard. Using a contrastive vision-language model with a pathology concept bank to tag patches is a promising route, but its reliability had not been benchmarked.",
+        "The authors release HistoConceptBench, a concept-prediction benchmark, and evaluate three pathology VLMs on it. They analyze how concepts co-activate in the image-embedding space, test finetuning combined with sparsification to improve concept prediction, and apply the improved models to rediscover diagnostic and survival-associated biomarkers.",
+        "Concept co-activation linked to the embedding geometry is identified as a major obstacle to reliable discovery, and finetuning plus sparsification raises predictability for concepts with low co-activation. The improved models can (re)discover known diagnostic and survival biomarkers. Takeaway for interpretable medical imaging, including prototype and concept models for prostate data: check concept co-activation before trusting concept-bank explanations, because correlated concepts can light up together and look like discoveries. The abstract gives no numbers; the benchmark is public (microsoft/HistoConceptBench)."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.02222",
+      "title": "Tabular Selective Attention",
+      "authors": [
+        "Rohith Saai Pemmasani Prabakaran",
+        "Daniel De Dios Allegue",
+        "Nour Shaheen",
+        "David Holzmüller",
+        "Madelon Hulsebos"
+      ],
+      "affiliations": [
+        "CWI",
+        "NVIDIA / Inria",
+        "University of Cambridge"
+      ],
+      "url": "https://arxiv.org/abs/2612.02222",
+      "pdf_url": "https://arxiv.org/pdf/2612.02222",
+      "source": "arXiv cs.LG",
+      "published": "2026-12-01",
       "topics": [
         "tabular_fm"
       ],
-      "tldr": "TabDepth treats each pixel as a table row and lets a tabular foundation model trained only on synthetic tables predict dense depth in context, reaching 0.117 m RMSE on NYUv2 from 500 measurements, close to the dedicated zero-shot network OMNI-DC (0.111 m).",
+      "tldr": "Tabular Selective Attention learns a non-negative score for each test/train-row pair to reshape a tabular foundation model's attention over context, beating temperature scaling and nearest-neighbor retrieval on TabArena with TabICLv2 and TabDPT.",
       "summary": [
-        "Zero-shot depth completion methods train dedicated networks on hundreds of thousands of images. The paper asks whether that training is needed if depth completion is reframed as in-context regression from a few measured pixels.",
-        "TabDepth feeds a tabular foundation model, pretrained only on synthetic tables, rows built from pixel position, colour and self-supervised image features, with the sparse depth measurements as labeled context, and predicts every pixel without parameter updates. A variant also adds an off-the-shelf monocular depth estimate as a feature. Evaluation covers NYUv2, VOID and 20 synthetic sampling patterns on four unseen datasets.",
-        "With features that never saw depth it reaches 0.117 m RMSE on NYUv2 from 500 measurements, near OMNI-DC (0.111 m) and well ahead of classical regressors on the same inputs (0.168 m); with a monocular depth feature it beats OMNI-DC on NYUv2, VOID and all 20 synthetic-pattern settings. Accuracy depends on how well measurements cover and agree with the scene, which is why OMNI-DC stays better on real LiDAR and structure-from-motion inputs. Takeaway for TFM work: dense per-pixel prediction can be cast as in-context tabular regression with good features, a recipe worth trying for segmentation-free medical maps. Single-author preprint; code is released."
+        "Tabular foundation models predict each test row by attending over labeled context rows, so on larger datasets accuracy depends on how the context is curated. The two common fixes, attention temperature and kNN retrieval, each have limits.",
+        "The authors prove that temperature scaling has a built-in trade-off: one scalar cannot both suppress the uninformative tail and keep attention mass over all informative rows. They propose Tabular Selective Attention (TSA), a model-agnostic mechanism that learns a non-negative score per test/train-row pair to reshape attention toward all informative rows, and use the scores to prune context. It is tested on TabICLv2 and TabDPT on TabArena.",
+        "TSA beats existing curation methods on TabArena across both architectures, and pruning low-score rows speeds up inference while largely keeping accuracy. Takeaway for TFM work: learned row-level attention reweighting is a stronger alternative to kNN context retrieval and could also pick which unlabeled or pseudo-labeled rows enter the context in few-label adaptation. The abstract reports no headline numbers; code is released."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2611.41299",
-      "title": "Sparse Autoencoders Reveal Interpretable Egocentric State-Change Features in Frozen V-JEPA Representations",
+      "id": "arxiv:2612.02229",
+      "title": "Lattice: From Tabular Foundation Models to General-Purpose Predictive Systems",
       "authors": [
-        "Eduardus Tjitrahardja"
+        "Si-Yang Liu",
+        "Hao-Run Cai",
+        "Yi-Chen Zhu",
+        "Wei-Xiang Mao",
+        "Guo Yu",
+        "Zhen Xu",
+        "Heng-Zhuang Li",
+        "Guannan Lai",
+        "Di-Fei Song",
+        "Yu-Sheng Li",
+        "Zi-Rong Li",
+        "Hong-Lin Ren",
+        "Jin-Hao Sheng",
+        "Shao-De Dong",
+        "Zhanli Li",
+        "An-Yang Ji",
+        "De-Chuan Zhan",
+        "Lan-Zhe Guo",
+        "Jun-Peng Jiang",
+        "Han-Jia Ye"
       ],
       "affiliations": [
-        "Tsinghua"
+        "Nanjing University"
       ],
-      "url": "https://arxiv.org/abs/2611.41299",
-      "pdf_url": "https://arxiv.org/pdf/2611.41299",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-11-30",
+      "url": "https://arxiv.org/abs/2612.02229",
+      "pdf_url": "https://arxiv.org/pdf/2612.02229",
+      "source": "arXiv cs.LG",
+      "published": "2026-12-01",
       "topics": [
-        "sae"
+        "tabular_fm"
       ],
-      "tldr": "A Top-K SAE on frozen V-JEPA 2 tokens from Ego4D state-change clips keeps (and slightly improves) linear decodability, 0.751 vs 0.702 AUROC, while surfacing candidate hand-object features.",
+      "tldr": "Lattice is a family of synthetically pretrained tabular foundation models (about 10M and 38M parameters) that beats task-specific methods on TabArena, TALENT, BeyondArena and TabBench-Bio and transfers to frozen image and audio embeddings and to non-tabular tasks through a Predictive Harness.",
       "summary": [
-        "Self-supervised video encoders such as V-JEPA give transferable spatiotemporal features but are hard to inspect. It is open whether SAEs, widely used on LLMs, can expose meaningful features in video world-model style encoders.",
-        "The author trains a Top-K SAE (16,384 latents, 32 active per token) on frozen V-JEPA 2 token representations from 5,000 balanced clips of Ego4D's Object State Change Classification benchmark, then evaluates sparse codes with linear probes and qualitative analyses tied to point-of-no-return (PNR) frames.",
-        "On one video-disjoint validation split the SAE codes reach 0.751 AUROC and 0.682 balanced accuracy versus 0.702 and 0.654 for dense features; 7.1% of latents fire at least once per clip on average, and five of the top ten PNR-contrast latents get tentative recurring descriptions such as hand-held object repositioning. Peak timing is only weakly tied to PNR (max |rho| 0.15). Takeaway: SAEs on video SSL encoders preserve task information and give a starting point for auditing features, but this is a small single-author study with one split, few reviewed clips and tentative labels."
+        "Tabular foundation models do in-context prediction well, but most are presented as table classifiers rather than as general prediction engines that can be reused across modalities and applications. The question is whether one synthetically pretrained predictor can be that reusable core.",
+        "The team pretrains classification and regression models of about 10M and 38M parameters on synthetic tabular tasks, plus a native multi-output version (Lattice-MT) that shares computation across targets. They evaluate on TabArena, TALENT, BeyondArena and TabBench-Bio, on frozen image and audio embeddings for few-shot classification, and through a Predictive Harness that maps problems such as robotic manipulation, EEG decoding, SAT solver selection, causal effect estimation and black-box optimization into a context-query format.",
+        "Lattice outperforms strong task-specific tabular methods and is competitive with similarly sized TFMs, with good accuracy-efficiency trade-offs; Lattice-MT cuts multi-target inference cost substantially while staying competitive. Pretrained only on synthetic tables, it transfers directly to frozen image and audio embeddings without modality-specific training. Takeaway: another open, efficient TFM baseline to compare against TabPFN and TabICL, especially for multi-output and embedding-input settings. The abstract reports no numbers, and 'competitive' rather than better against peer TFMs is the honest reading."
       ],
-      "score": 3
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.01168",
+      "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+      "authors": [
+        "Janis Zenkner",
+        "Christian Bartelt",
+        "Markus Herre",
+        "Mihail Birsan"
+      ],
+      "affiliations": [
+        "TU Clausthal"
+      ],
+      "url": "https://arxiv.org/abs/2612.01168",
+      "pdf_url": "https://arxiv.org/pdf/2612.01168",
+      "source": "arXiv cs.LG",
+      "published": "2026-12-01",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "An LLM agent sets every weight of a sparse ReLU network directly from data without any fitting (CoreTab); with a median of 238 nonzero weights it matches EBM, tuned RealMLP and default CatBoost on 30 TabArena tasks and predicts 238x faster than TabPFN-3.5.",
+      "summary": [
+        "Tabular foundation models are the most accurate tabular predictors, but every prediction re-reads the training data (or a cache), which is costly and means the data must ship with the model. Cheaper options such as trees or distilled networks give up accuracy.",
+        "CoreTab is a weight-space programming framework: a general-purpose LLM agent hand-engineers every weight of a sparse ReLU network from the training data under a rule that forbids fitting, and only that small network is deployed. It is evaluated on 30 binary classification tasks from TabArena, compared with gradient-trained versions of the same architecture, and used as a student of TabPFN-3.5.",
+        "The engineered networks sit on the Pareto front of ROC-AUC versus inference time; with a median of 238 nonzero weights they match an EBM, tuned RealMLP and default CatBoost, trail tuned CatBoost slightly, and run 238x faster than TabPFN-3.5 with a KV cache on a GPU. The same architecture trained by gradient descent is worse on 22 of 30 tasks, and as a TabPFN-3.5 student it matches a distilled MLP while being sparser and faster. Takeaway: TFM-to-tiny-model distillation does not have to use gradient training, but this covers binary classification only and depends on an expensive LLM agent at build time."
+      ],
+      "score": 4
     }
   ]
 }
