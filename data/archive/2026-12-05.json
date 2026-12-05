@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T06:09:40-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.04585",
+      "title": "Probing Pretrained Image Generators for Universal Vision Tasks",
+      "authors": [
+        "Tiange Xiang",
+        "Kristine Lu",
+        "Ehsan Adeli",
+        "Li Fei-Fei"
+      ],
+      "affiliations": [
+        "Stanford",
+        "MIT"
+      ],
+      "url": "https://arxiv.org/abs/2612.04585",
+      "pdf_url": "https://arxiv.org/pdf/2612.04585",
+      "source": "arXiv cs.CV, preprint",
+      "published": "2026-12-02",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Learning tiny identity-initialized per-channel shifts, scales and gates on the block features of a frozen image generator from a few demonstration pairs steers it onto exact-format vision tasks. With 16 demonstrations, average score across six generators rises from 20% to 55% (validation) and 23% to 57% (test) on a 13-task benchmark.",
+      "summary": [
+        "Instruction-tuned image generators and editors likely hold a lot of visual knowledge, but text prompts are too vague to ask for outputs with exact pixel layouts and formats, such as instance segmentation masks or depth maps. So it is unclear whether failures on such tasks reflect missing knowledge or just an ambiguous instruction, and weight-updating methods such as LoRA make it hard to tell reading out existing knowledge apart from learning a new skill.",
+        "The authors keep all generator weights and the text instruction frozen and insert identity-initialized per-channel shifts, scales and gates into every block. These are fitted for a few hundred steps on one to a few input/output demonstration pairs using the model's own editing loss, then shared across all queries and timesteps, with no demonstrations needed at inference. They build Generalist Vision Bench (13 tasks covering appearance, semantics, geometry and keypoints, scored from 0% = copying the input to 100% = ground truth) and test six generators from diffusion and autoregressive families.",
+        "With 16 random demonstration pairs, the average score of the six generators goes from 20% to 55% on validation and from 23% to 57% on test (17,511 queries). In an ablation measured against a task-specific LoRA reference, additive per-channel feature shifts alone close 90.2% of the gap for depth and 69.5% for segmentation using 0.06M parameters, and adding scales and gates raises this to 99.2% and 92.7% with 0.18M. Optimizing continuous prompt vectors instead closes 98.2% (depth) but only 58.9% (segmentation). Takeaway for steering work: learned additive offsets on intermediate activations, essentially fitted steering vectors per block, can unlock most of a frozen model's task ability, and comparing shifts against scales and gates is a clean way to ask how much of a behaviour is already linearly reachable. Caveats: this is a preprint, the steering vectors are fitted with gradient descent on demonstrations rather than derived from contrastive activations, and no code link appears in the version read."
+      ],
+      "score": 4
+    },
+    {
+      "id": "pmid:43134322",
+      "title": "interpreTFM: an interpretable framework for decoding transcriptomic foundation models",
+      "authors": [
+        "Yunfei Hu",
+        "Zihang Wen",
+        "Yichen Henry Liu",
+        "Weiman Yuan",
+        "Haoran Qin",
+        "Zhenhan Lin",
+        "David Klindt",
+        "Haichun Yang",
+        "Oana Carja",
+        "Xin Maizie Zhou"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43134322/",
+      "source": "bioRxiv preprint (indexed in PubMed/PMC Dec 4, 2026)",
+      "published": "2026-11-25",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "SAEs trained on frozen transcriptomic foundation models (scGPT, Geneformer) produce concept-labeled features that behave like gene detectors: SAEs on re-initialized models label concepts just as well, and on held-out genes concept F1 is only 0.01 to 0.12. A strong case for checking SAE concept labels against random-init controls and held-out inputs.",
+      "summary": [
+        "Sparse autoencoders are increasingly used to name what biological foundation models have learned, but a feature tagged with a concept might only be detecting the specific genes that carry that concept. It is also unclear how well such features describe cells and tissue niches in targeted spatial transcriptomics panels, where only a limited gene set is measured.",
+        "interpreTFM trains SAEs on frozen activations of transcriptomic foundation models and labels the sparse features with concepts. The authors apply it to a CosMx lung-cancer section, four further CosMx donors and a Xenium renal-cell-carcinoma section. They test concept labels on held-out tokens of known genes and on entirely held-out genes, compare against SAEs trained on re-initialized scGPT and Geneformer, and compare with linear probes on the hidden states.",
+        "On held-out tokens of known genes, sparse features marked 262 to 593 concepts per layer, but SAEs on re-initialized models did just as well. On held-out genes, concept F1 was 0.01 to 0.12 for every representation and lowest for the sparse features, while a linear probe on hidden states could predict concepts of unseen genes, but only in trained models. Per cell, sparse features reached 66 to 98% of single-gene population specificity, and sparse-feature niches matched author cell types at ARI 0.34 to 0.42 versus 0.30 for expression-only niches; niche composition did not carry over across donors. Takeaway for SAE work: concept labels can look convincing purely from input-token identity, so always include a random-init SAE baseline and a held-out-input test, and expect learned concept information to be spread across dimensions rather than sitting in single SAE features. Caveats: preprint, limited to a few spatial panels, and affiliations were not shown on the pages accessible to this run."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.05029",
+      "title": "Conserving Relevance in Explaining Transformers with Layer-Wise Relevance Propagation",
+      "authors": [
+        "Ukyo Hayashi",
+        "Yoshimasa Tsuruoka"
+      ],
+      "affiliations": [
+        "University of Tokyo"
+      ],
+      "url": "https://arxiv.org/abs/2612.05029",
+      "pdf_url": "https://arxiv.org/pdf/2612.05029",
+      "source": "arXiv cs.CV, preprint",
+      "published": "2026-12-03",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Two new propagation rules for AttnLRP (an Integrated-Gradients-based softmax rule and redirecting softmax-bias relevance to the values) make LRP on Transformers conserve total relevance through attention while staying stable. Across ten ViTs, conservation holds as integration points grow and segmentation-test scores improve for most models.",
+      "summary": [
+        "Layer-wise Relevance Propagation explains predictions by passing relevance back to the input while keeping the total constant, but extending it to Transformers is hard. No existing extension is at once numerically stable, gives relevance to queries and keys, and conserves relevance through attention; AttnLRP, the strongest current variant, leaks relevance because of linearization error and the structural bias of softmax.",
+        "The authors add two rules to AttnLRP. Softmax-IG propagates through the softmax using Integrated Gradients, so its linearization error goes to zero as the number of integration points grows, and its discretized form includes AttnLRP's softmax rule as a special case. Bias-to-V sends the relevance that would otherwise be absorbed by the softmax's structural bias to the value path. They evaluate on ten Vision Transformer models with segmentation and perturbation tests, measure relevance loss and computation time, and include LLM experiments in the appendix.",
+        "With both rules, relevance is distributed stably to queries and keys and total relevance is conserved in attention, and therefore across the whole Transformer, as integration points increase. For most of the ten models, adding one or both rules improves the segmentation-test score, though the abstract gives no exact numbers, and the authors note that more background relevance can lower scores on standard tests even when the explanation may be faithful. Takeaway: anyone producing LRP heatmaps for ViT-based medical image classifiers can use these rules to get conservative, query/key-aware maps, but should expect extra cost from integration points. Caveat: the gains are model-dependent rather than universal."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.03091",
+      "title": "Distilling Model-Inherent Reasoning Circuit for Large Language Models",
+      "authors": [
+        "Wenshui Luo",
+        "Jialiang Tang",
+        "Jie Yang",
+        "Chen Gong"
+      ],
+      "affiliations": [
+        "Shanghai Jiao Tong University",
+        "Nanyang Technological University",
+        "Nanjing University of Science and Technology"
+      ],
+      "url": "https://arxiv.org/abs/2612.03091",
+      "pdf_url": "https://arxiv.org/pdf/2612.03091",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-02",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Reasoning Circuit Distillation finds a separate EAP-IG circuit in the teacher and in the student, then trains the student so that ablating its circuit changes its logits the way ablating the teacher's circuit changes the teacher's. It beats state-of-the-art KD methods on math reasoning and code generation, and comes with circuit-recovery guarantees.",
+      "summary": [
+        "Knowledge distillation for LLMs usually matches output distributions, which says nothing about the internal computation behind the teacher's reasoning. Directly aligning paired internal components, as earlier circuit-distillation work does, assumes teacher and student compute the same way and can disrupt the student's own reasoning pattern.",
+        "RCD discovers a model-specific reasoning circuit, a sparse set of edges between attention and MLP blocks, separately for the teacher and the student using Edge Attribution Patching with Integrated Gradients. Instead of matching activations, it aligns the predictive effects of the two circuits by matching the logit changes caused by attenuating each circuit. The authors prove that EAP-IG recovers ground-truth circuits under their assumptions and that the RCD loss bounds the effect discrepancy between the two models' circuits. Experiments distill Qwen2- and Qwen2.5-Math 7B teachers into 1.5B students (GSM8K, MATH) and also cover Qwen2.5-Coder models for code generation.",
+        "The abstract reports that RCD consistently outperforms state-of-the-art KD methods on math and code but gives no numbers, and the tables in the HTML version were hard to parse reliably, so no figures are quoted here. An ablation shows that using the full circuit beats using edges from any single reasoning mode alone. Takeaway: circuit discovery can be used as a training signal, not just an analysis tool, and matching causal effects instead of representations is a reusable pattern when two models are wired differently (for example, aligning a small model's behaviour under ablation to a larger one's). Caveats: preprint, Qwen-family models only, and the theory depends on assumptions about faithful circuits."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.03331",
+      "title": "How, Not What: Attributing Downstream Predictions to Named Concepts in Geospatial Foundation Model Embeddings",
+      "authors": [
+        "Yuya Kawakami",
+        "Kwan-Liu Ma"
+      ],
+      "affiliations": [
+        "UC Davis"
+      ],
+      "url": "https://arxiv.org/abs/2612.03331",
+      "pdf_url": "https://arxiv.org/pdf/2612.03331",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-02",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Geospatial Concept Attribution projects expected-gradient attributions onto a small, orthonormalized set of named concept directions fitted in a frozen embedding space, giving additive concept contributions plus an explicit residual. Across five geospatial foundation models, a median of four to nine concepts explains 78 to 95% of attribution variance for regression targets.",
+      "summary": [
+        "Foundation-model embeddings are often used frozen as inputs to downstream predictors, but their dimensions have no physical meaning, so standard feature attributions over embedding dimensions are hard to read. Most interpretability work asks what an embedding encodes, not how a trained downstream model actually uses it.",
+        "GCA fits concept vectors in embedding space from labeled covariates (named properties of the Earth's surface) and re-expresses expected-gradient attributions along those directions. It greedily selects a compact subset of concepts and orthonormalizes them with symmetric Löwdin orthonormalization, so the concept contributions sum exactly to the attribution within the chosen span and the leftover is reported as an explicit residual. It gives local explanations, regional summaries and attribution regimes, and is tested on AlphaEarth, TESSERA, TerraMind, Prithvi and Clay over California and Texas, with comparisons to post-hoc concept bottlenecks and SAE dictionaries.",
+        "A median of four to nine concepts captures 78 to 95% of attribution variance for 17 regression targets and 71 to 88% for 19 classification targets. The explanations are checked by deletion, perturbation, recovery of planted concepts and redrawn baselines. Takeaway: the recipe (fit concept directions in a frozen embedding, orthonormalize them symmetrically so the order does not matter, attribute along them, and report the residual) carries over directly to medical or tabular foundation-model embeddings with labeled clinical covariates. Caveats: explanations are limited to the chosen concept vocabulary, and the residual can be large for some targets."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.01593",
+      "title": "A Time Series is Worth 24 Features: Reading Time Series Shapes with Sparse Autoencoders",
+      "authors": [
+        "Ilya Kuleshov",
+        "Artyom Sabitov",
+        "Alexey Zaytsev"
+      ],
+      "affiliations": [
+        "Applied AI Institute"
+      ],
+      "url": "https://arxiv.org/abs/2612.01593",
+      "pdf_url": "https://arxiv.org/pdf/2612.01593",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-01",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "A grouped SAE trained with palette-swap augmentations on Qwen3.5-4B's vision tokens splits time-series plot features into a content bank and a style bank. Zeroing the content bank drops correct answers on 496 TimeSeriesExam questions from 258 to 196, while zeroing the style bank only drops them to 251.",
+      "summary": [
+        "Vision-language models can answer questions about time series by reading plots, but their visual features mix the signal's shape with incidental rendering choices such as color. The same features that respond to a change in the signal often respond to recoloring, which makes it hard to see what the model actually reads.",
+        "The authors train a grouped SAE on residual vision tokens from the frozen Qwen3.5-4B vision tower, with two sparse codes and dictionaries per token: a content bank and a style bank. Palette augmentations of the same series provide the grouping signal, enforced through agreement and swapped reconstruction. They then zero out each bank and test the downstream model on TimeSeriesExam questions, and check content features against synthetic edits such as halving the period, reversing a trend or adding a spike.",
+        "On 496 pinned TimeSeriesExam questions, raw tokens and the full SAE reconstruction both give 258 correct; zeroing the style bank gives 251 and zeroing the content bank gives 196 (193 after restoring token norms), against a roughly 170 to 212 range for uniform guessing. Content features respond to properties like cycle period, trend direction, curvature, waveform and spikes. Takeaway: grouping augmentations (same content, different nuisance) are a cheap way to make SAE features disentangle a nuisance factor, which could be reused for scanner or center style in medical imaging. Caveats: one VLM, one benchmark, a short abstract with no numbers (numbers above are from the paper body), and no code link in the version read."
+      ],
+      "score": 3
+    },
+    {
+      "id": "pmid:43126824",
+      "title": "An application of TabPFN on psychotherapeutic routine data: Comparing new developments with existing solutions.",
+      "authors": [
+        "Niklas Jacobs",
+        "Charlotte Meinke",
+        "Stefanie L Kunas",
+        "Lydia Fehm",
+        "Kevin Hilbert"
+      ],
+      "affiliations": [
+        "Humboldt-Universität zu Berlin",
+        "HMU Erfurt",
+        "Charité Berlin"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43126824/",
+      "source": "Psychotherapy Research (journal article)",
+      "published": "2026-12-02",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "On 1,851 routine CBT outpatients, TabPFN (NormMCC 0.570) and a Deep Super Learner (0.555) beat Random Forest (0.554) only descriptively, not significantly, and TabICL did worse than TabPFN. A sober reminder that on small, noisy clinical tables, better features matter more than a newer model.",
+      "summary": [
+        "Precision psychotherapy tries to predict individual outcomes from routine clinical data, which is tabular, where neural networks have traditionally lagged tree ensembles. Tabular foundation models and related methods claim to close that gap, but evidence on real clinical routine data is limited.",
+        "The authors compare TabPFN, TabICL and a Deep Super Learner (DSL) with established algorithms on a routine outpatient dataset of 1,851 cognitive behavioural therapy patients. They use Monte Carlo cross-validation with several preprocessing variants and compare models by normalized Matthews correlation coefficient (NormMCC), and they discuss which variables the models mainly relied on.",
+        "TabPFN reached NormMCC 0.570 and DSL 0.555, compared with 0.554 for the best established method, Random Forest; the differences were descriptive and not statistically significant. Contrary to expectations, TabICL performed worse than TabPFN. Takeaway for tabular FM work: on modest-size clinical tables with weak signal, TabPFN is a safe default but not a step change, and differences between TFMs (TabPFN vs TabICL) can flip by dataset, so report significance tests rather than leaderboard gaps. Caveats: a single dataset from one setting, and the authors stress that more informative features are needed."
+      ],
+      "score": 3
+    }
+  ]
+}

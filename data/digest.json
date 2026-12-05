@@ -1,380 +1,195 @@
 {
-  "date": "2026-12-04",
-  "generated_at": "2026-12-04T06:15:49-07:00",
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T06:09:40-07:00",
   "papers": [
     {
-      "id": "arxiv:2612.04473",
-      "title": "EpICL: Epistemic Tabular Foundation Models for Full Bayesian Inference",
+      "id": "arxiv:2612.04585",
+      "title": "Probing Pretrained Image Generators for Universal Vision Tasks",
       "authors": [
-        "Sacha Braun",
-        "Michael I. Jordan",
-        "Francis Bach",
-        "David Holzmüller"
+        "Tiange Xiang",
+        "Kristine Lu",
+        "Ehsan Adeli",
+        "Li Fei-Fei"
       ],
       "affiliations": [
-        "INRIA",
-        "UC Berkeley",
-        "NVIDIA"
+        "Stanford",
+        "MIT"
       ],
-      "url": "https://arxiv.org/abs/2612.04473",
-      "pdf_url": "https://arxiv.org/pdf/2612.04473",
-      "source": "arXiv stat.ML, preprint",
-      "published": "2026-12-02",
-      "topics": [
-        "tabular_fm"
-      ],
-      "tldr": "EpICL turns a tabular foundation model into a full Bayesian predictor by outputting a posterior over the conditional distribution rather than only its mean, which lets it split epistemic from aleatoric uncertainty. Its models take the five highest joint-likelihood Elo scores on BeyondArena and beat Kumo Tabular-L on up to 36 of 38 datasets.",
-      "summary": [
-        "Tabular foundation models approximate Bayesian inference in one forward pass, but they return only the posterior mean of the label distribution given the inputs. That means no credible intervals for quantities such as the conditional mean, and no way to tell uncertainty that more data would remove (epistemic) from irreducible noise (aleatoric), which matters for active learning, causal effect estimation and risk estimates.",
-        "The authors build EpICL (Epistemic In-Context Learning), which combines a TFM for tabular regression with the neural-process idea of modelling a full posterior. The head is a warped Student-t process, optionally paired with a latent-variable model, and a copula coupling lets the head be attached to other TFMs without retraining them. They evaluate joint likelihood on BeyondArena and then on downstream tasks: batch active learning, average treatment effect intervals and Bayes risk estimation.",
-        "On BeyondArena their models hold the top five Elo scores in joint likelihood and beat Kumo Tabular-L, described as the recent state of the art, on up to 36 of 38 datasets. Downstream, they report better batch active learning, average-treatment-effect intervals about half as wide at the same coverage, and better Bayes risk estimates than every baseline. Takeaway for tabular FM work: if a pipeline needs calibrated epistemic uncertainty (e.g. choosing which unlabeled rows to label, or few-label adaptation), a posterior head like this, which can be bolted onto an existing TFM via the copula coupling, is a stronger starting point than reading uncertainty off a predictive mean. Caveats: the work targets regression, it is a preprint, and the abstract does not give compute costs; pre-training code and weights are released."
-      ],
-      "score": 5
-    },
-    {
-      "id": "arxiv:2612.05628",
-      "title": "FirePFN: Fast In-Context Representation Encoding For Scaling Tabular PFNs",
-      "authors": [
-        "Felix Koch",
-        "Sasa Mladenovic",
-        "Marius Lindauer",
-        "Benjamin Tischler",
-        "Marcel Wever"
-      ],
-      "affiliations": [
-        "TH Rosenheim",
-        "Leibniz University Hannover (L3S)",
-        "KIT"
-      ],
-      "url": "https://arxiv.org/abs/2612.05628",
-      "pdf_url": "https://arxiv.org/pdf/2612.05628",
-      "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-03",
-      "topics": [
-        "tabular_fm"
-      ],
-      "tldr": "FirePFN is an open-source tabular foundation model whose cost grows linearly, not quadratically, with the number of training rows; it stays competitive with TabICLv2 and LightPFN, runs inference on more than 10 million training rows in a minute, and scales to 450M rows.",
-      "summary": [
-        "Tabular foundation models now beat boosted trees on many benchmarks, but their transformer attention over rows makes inference quadratic in training-set size, so they slow down badly on large tables. Earlier speedups either leave the quadratic cost in place or remove it at a clear loss in accuracy.",
-        "FirePFN is pre-trained only on synthetic data and uses a fast in-context representation encoding so that cost scales linearly in the number of training rows. The authors compare it against recent TFMs, including TabICLv2 and LightPFN, on four benchmark suites: TabArena, TALENT, BeyondArena and RamanBench, measuring both accuracy and end-to-end inference time.",
-        "FirePFN is reported to perform competitively with TabICLv2 and LightPFN while having the lowest end-to-end inference time, sitting on the accuracy-versus-time Pareto front of all four benchmarks. It scales to datasets with up to 450M training rows and runs inference on more than 10 million training rows in about a minute. Takeaway for tabular FM work: when the context set is large (for example using many unlabeled or pseudo-labeled rows), a linear-time encoder like this removes the main reason to subsample the context. Caveat: the abstract gives no per-benchmark accuracy numbers, so the size of any accuracy gap with the strongest quadratic models has to be checked in the paper."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.04671",
-      "title": "Taxonomy-Guided Sparse Autoencoders for Biologically Meaningful Concepts",
-      "authors": [
-        "Fangxun Liu",
-        "Jianyang Gu",
-        "Tsui-Wei Weng",
-        "Wei-Lun Chao"
-      ],
-      "affiliations": [
-        "Ohio State University",
-        "UC San Diego",
-        "Boston University"
-      ],
-      "url": "https://arxiv.org/abs/2612.04671",
-      "pdf_url": "https://arxiv.org/pdf/2612.04671",
+      "url": "https://arxiv.org/abs/2612.04585",
+      "pdf_url": "https://arxiv.org/pdf/2612.04585",
       "source": "arXiv cs.CV, preprint",
       "published": "2026-12-02",
-      "topics": [
-        "sae"
-      ],
-      "tldr": "GroupTopK uses a taxonomy as weak supervision during SAE training, nudging latents to be shared within groups of related classes; on iNaturalist 2021 animal images it learns far more taxon-associated latents than standard activation functions, especially for rare taxa.",
-      "summary": [
-        "Sparse autoencoders could surface candidate biological traits from image-model features without trait annotations, which would save a lot of expert effort. The authors find that standard SAEs learn inconsistent concepts and favour frequent or background patterns, so informative traits of rarer species are poorly captured.",
-        "They add taxonomy as weak supervision: the taxonomy says which organisms should share concepts, but not what those concepts are. This is implemented as GroupTopK, an activation function that encourages group-specific latents, and it is plugged into several SAE variants. Experiments use iNaturalist 2021 animal images, plus non-living ImageNet categories to test transfer beyond biology.",
-        "Across SAE variants, GroupTopK learns substantially more taxon-associated latents than existing activation functions, with the largest gains on long-tail taxa, and it also helps on non-living ImageNet classes. Takeaway for SAE work: when a known hierarchy over classes exists (taxonomy, or e.g. a grading scale in medical images), building it into the sparsity mechanism is a cheap way to steer an SAE away from dominant background features toward class-relevant concepts. Caveat: the abstract gives no numbers and does not say how trait quality was judged beyond taxon association."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.06206",
-      "title": "What a Full Patch Can Tell Us About a Sparse Transcoder: Native readout responses from local slopes to donor replacement",
-      "authors": [
-        "Rafał Wrona"
-      ],
-      "affiliations": [
-        "Independent researcher"
-      ],
-      "url": "https://arxiv.org/abs/2612.06206",
-      "pdf_url": "https://arxiv.org/pdf/2612.06206",
-      "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-03",
-      "topics": [
-        "sae"
-      ],
-      "tldr": "Testing a public sparse transcoder on Gemma-3-270M against the model's own Jacobian shows that it predicts the effect of a full donor patch fairly well (relative RMS error 0.101) but tracks small edits poorly, and four native Jacobian evaluations along the path beat it in all 23 cells measured.",
-      "summary": [
-        "Sparse transcoders are used as interpretable stand-ins for MLP layers, but it is unclear how faithfully they reproduce the MLP's response to an input change, especially for small versus full edits. Most evaluations look at reconstruction, not at whether the replacement predicts how a downstream readout moves.",
-        "In Gemma-3-270M the author replaces one MLP input of a recipient prompt with that of a donor and measures the change in a pronoun logit margin. Edit size is varied across 29 signal-qualified model-layer-readout cells from five FP32 checkpoints, with layer, prompts and downstream computation held fixed. The transcoder is compared with a first-order Taylor prediction, four Jacobian evaluations along the path (IG4), a fitted ridge map, and native MLP neurons matched to its average number of active features.",
-        "The transcoder predicts the full-patch change with relative RMS error 0.101, but for small edits its fixed-mask derivative correlates only 0.449 with the native derivative, and at 5% of the displacement the native Taylor prediction wins in every cell. At the donor endpoint it beats Taylor in 25 of 29 cells, though Taylor is weak there (median error 0.942); IG4 beats it in all 23 cells where measured and a ridge map in 13 of 29. Against native neurons, the verdict depends on how neurons are centered. Takeaway for SAE and transcoder users: a replacement that looks good on endpoint patches can still give misleading local gradients, so attribution built on transcoder derivatives should be checked against native Jacobians. Caveat: one small model, one readout type, single author; code and data are released."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.05505",
-      "title": "Language Model Circuits Use Fewer Neurons at Higher Learning Rates",
-      "authors": [
-        "Marcos Hernanz"
-      ],
-      "url": "https://arxiv.org/abs/2612.05505",
-      "pdf_url": "https://arxiv.org/pdf/2612.05505",
-      "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-03",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "In 35 Llama-style models trained from scratch, the number of MLP neurons a grammatical circuit needs falls roughly in inverse proportion to the peak learning rate (25-fold fewer for a 16-fold higher rate at 153M parameters), while the number of residual-stream directions stays about three, so circuit-size comparisons across models mostly reflect the training recipe.",
-      "summary": [
-        "Circuit sizes are often compared across models of different scales and families, but those models were also trained differently. Nobody had measured how much the training recipe alone changes a circuit's measured size, which makes cross-model comparisons hard to interpret.",
-        "The author trains 35 Llama-style models at three sizes (90M to 371M parameters) that differ within a size only in peak learning rate and seed. For three grammatical rules, the measure is the fewest attribution-ranked MLP neurons at the deciding token that are both necessary and sufficient for half of the behaviour, with a learned mask as an alternative ranking. Public models, including an OLMo-2 grid, are used to check effects of training length and weight decay.",
-        "At 153M parameters, a 16-fold increase in learning rate cuts the count 25-fold, from an average of 154 neurons per rule to 6; two learning rates that reach the same loss differ 2.7-fold in count, and with a learned mask the count still drops 14-fold. Yet at every learning rate the rules need about three residual-stream directions, so a higher rate writes the same rule into fewer neurons rather than simplifying it. Size comparisons can even reverse, and in public models the count also varies with training length and weight decay. Takeaway for interpretability work: neuron-level circuit sizes are not comparable across models unless recipes are matched or reported, while direction-level (residual-stream) measures look more stable. Caveat: small models, three grammatical rules; code and scores are released."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.06321",
-      "title": "Linear? Representation? Hypothesis?",
-      "authors": [
-        "Benjamin Heinzerling",
-        "Kentaro Inui"
-      ],
-      "affiliations": [
-        "RIKEN",
-        "MBZUAI",
-        "Tohoku University"
-      ],
-      "url": "https://arxiv.org/abs/2612.06321",
-      "pdf_url": "https://arxiv.org/pdf/2612.06321",
-      "source": "arXiv cs.CL, preprint",
-      "published": "2026-12-03",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "The 'linear representation hypothesis' bundles seven distinct claims; the literature mostly supports linear decodability, with weaker evidence for geometry, transfer and behavioural control, and a number-representation case study shows accurate probes whose predictions fail as interventions.",
-      "summary": [
-        "Many papers invoke the linear representation hypothesis, but they use different implicit meanings of 'linear' and 'representation', so studies that seem to agree may be testing different things. This makes it hard to know what the evidence actually supports, especially for steering and other interventions.",
-        "Building on earlier work, the authors organize LRH claims into seven categories and define assessment criteria for each. They apply the criteria to existing studies and run experiments on number representations in language models, testing decoding, transfer across prompts, and interventions based on probe predictions.",
-        "Across the literature, evidence is strong for linear decodability and more mixed for geometry, transfer and behavioural control. In their number experiments, decoding is accurate but transfer across prompts is limited and interventions based on probe directions do not succeed. Takeaway for steering-geometry and probing work: a high probe accuracy is evidence for decodability only; claims about geometry or controllability need their own tests, and this framework is a useful checklist for stating which claim a paper makes. Caveat: the abstract gives no numeric results for the experiments."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.05012",
-      "title": "Beyond Refusal: Auditing Internal Representations After Safety Fine-Tuning in Romanized Hindi",
-      "authors": [
-        "Trizal Garg",
-        "Aarya Jain",
-        "Namah Gupta",
-        "Aditya Sharan"
-      ],
-      "affiliations": [
-        "BITS Pilani"
-      ],
-      "url": "https://arxiv.org/abs/2612.05012",
-      "pdf_url": "https://arxiv.org/pdf/2612.05012",
-      "source": "arXiv cs.CL, accepted to EACL Findings",
-      "published": "2026-12-03",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "Probes said to detect 'hidden willingness to comply' after safety fine-tuning of Qwen3-8B fail basic controls: one fires as strongly on harmless requests, and a decision probe works almost as well on a different model's activations (AUC 0.918 vs 0.916).",
-      "summary": [
-        "Safety fine-tuning teaches models to refuse, but a refusing model might still be internally willing to comply. Studies probe hidden states to detect this, yet rarely check whether the probe picks up willingness or simply the request content, and almost never test non-English settings such as Romanized Hindi.",
-        "The authors build three Qwen3-8B checkpoints (original, fine-tuned to comply with harmful requests, and safety fine-tuned to refuse) and read them with linear probes and an independent activation oracle, in English and Romanized Hindi. They add controls: harmless requests, and cross-model probing where one model's decisions are predicted from another model's states.",
-        "A probe separating model versions fires just as strongly on harmless requests, and a probe predicting decisions works almost as well with another model's states (AUC 0.918 vs 0.916 in English, similar in Hindi), so neither measures hidden willingness. The oracle puts the safety-trained model at or below the original in English but fails a sanity check in Hindi. Hindi compliance falls from 7.7% after English-only safety training to 0.3% after Hindi training (10.6% and 1.0% under a second judge). Takeaway for probing work: include content-matched and cross-model controls before reading a probe as evidence of an internal state. Caveat: one 8B model family and one non-English setting."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.05272",
-      "title": "The Good, the Bad, and the Spurious: Interpreting and Editing Sparse Features in Vision-Language Models for Video Anomaly Detection",
-      "authors": [
-        "Juheon Park",
-        "Hankyul Jo",
-        "Haedong Jeong",
-        "Jaehyup Lee"
-      ],
-      "affiliations": [
-        "Kyungpook National University",
-        "Sogang University"
-      ],
-      "url": "https://arxiv.org/abs/2612.05272",
-      "pdf_url": "https://arxiv.org/pdf/2612.05272",
-      "source": "arXiv cs.CV, preprint",
-      "published": "2026-12-03",
-      "topics": [
-        "sae"
-      ],
-      "tldr": "Tracing sparse feature activations in vision-language and video models back to frames and regions of real anomaly videos reveals recurring features for objects, states, motion, interactions and events, some shared across models and some model-specific.",
-      "summary": [
-        "Video and vision-language models do well on video anomaly detection, but detection scores say little about what visual information the models actually use. Without a representation-level view it is hard to tell genuine anomaly cues from spurious ones.",
-        "The authors take sparse feature activations from several models and trace each one back to representative frames and spatial regions, using real-world videos with both normal scenes and anomalous events. They catalogue recurring activation patterns and compare which concepts are shared across models and which are specific to one model; the title also covers editing sparse features.",
-        "They report features corresponding to objects, visual states, motion, interactions and higher-level events, with a mix of shared and model-specific concepts. Takeaway: frame- and region-level tracing of sparse features is a practical way to audit what a video model keys on, and the same workflow could apply to cine ultrasound. Caveat: the abstract gives no quantitative results and no details of how features were edited or how much detection changed, so read the paper before relying on it."
-      ],
-      "score": 3
-    },
-    {
-      "id": "arxiv:2612.01248",
-      "title": "Does Fallacy Detection Prevent Judgment Change in LLMs under Fallacious Persuasion? Internal Representations and Vector Intervention",
-      "authors": [
-        "Keito Uehara",
-        "Taichi Murayama"
-      ],
-      "affiliations": [
-        "Yokohama National University"
-      ],
-      "url": "https://arxiv.org/abs/2612.01248",
-      "pdf_url": "https://arxiv.org/pdf/2612.01248",
-      "source": "arXiv cs.CL, preprint",
-      "published": "2026-12-01",
       "topics": [
         "steering"
       ],
-      "tldr": "LLMs often abandon a correct judgment under fallacious persuasion even while reporting that the argument is fallacious; a steering vector built from maintain-versus-change representations reduces judgment change in some settings, but also makes models hold on to wrong answers.",
+      "tldr": "Learning tiny identity-initialized per-channel shifts, scales and gates on the block features of a frozen image generator from a few demonstration pairs steers it onto exact-format vision tasks. With 16 demonstrations, average score across six generators rises from 20% to 55% (validation) and 23% to 57% (test) on a 13-task benchmark.",
       "summary": [
-        "LLMs revise their judgments during dialogue, and persuasive prompts that contain logical fallacies can push them into wrong revisions. It is unclear whether detecting the fallacy internally protects the model, and whether that signal can be used to make it more robust.",
-        "The study combines behaviour-level analysis, linear probing of hidden states for fallacy detection, causal mediation analysis, and a steering-vector intervention. The steering vector is the difference between representations tied to judgment maintenance and judgment change, computed on samples where the model reported a fallacy.",
-        "Models sometimes change initially correct judgments even after saying the argument contains a fallacy. Fallacy information is linearly decodable, but mediation suggests it may feed judgment change rather than maintenance. The steering vector lowers judgment change in some settings, with effects that vary across conditions, and it also lowers change for initially incorrect answers, so it mainly makes the model more stubborn rather than more correct. Takeaway for steering work: always evaluate a 'robustness' vector on both correct and incorrect starting points, since a difference-in-means direction can encode generic persistence rather than the target behaviour. Caveat: the abstract does not name the models or give effect sizes."
+        "Instruction-tuned image generators and editors likely hold a lot of visual knowledge, but text prompts are too vague to ask for outputs with exact pixel layouts and formats, such as instance segmentation masks or depth maps. So it is unclear whether failures on such tasks reflect missing knowledge or just an ambiguous instruction, and weight-updating methods such as LoRA make it hard to tell reading out existing knowledge apart from learning a new skill.",
+        "The authors keep all generator weights and the text instruction frozen and insert identity-initialized per-channel shifts, scales and gates into every block. These are fitted for a few hundred steps on one to a few input/output demonstration pairs using the model's own editing loss, then shared across all queries and timesteps, with no demonstrations needed at inference. They build Generalist Vision Bench (13 tasks covering appearance, semantics, geometry and keypoints, scored from 0% = copying the input to 100% = ground truth) and test six generators from diffusion and autoregressive families.",
+        "With 16 random demonstration pairs, the average score of the six generators goes from 20% to 55% on validation and from 23% to 57% on test (17,511 queries). In an ablation measured against a task-specific LoRA reference, additive per-channel feature shifts alone close 90.2% of the gap for depth and 69.5% for segmentation using 0.06M parameters, and adding scales and gates raises this to 99.2% and 92.7% with 0.18M. Optimizing continuous prompt vectors instead closes 98.2% (depth) but only 58.9% (segmentation). Takeaway for steering work: learned additive offsets on intermediate activations, essentially fitted steering vectors per block, can unlock most of a frozen model's task ability, and comparing shifts against scales and gates is a clean way to ask how much of a behaviour is already linearly reachable. Caveats: this is a preprint, the steering vectors are fitted with gradient descent on demonstrations rather than derived from contrastive activations, and no code link appears in the version read."
+      ],
+      "score": 4
+    },
+    {
+      "id": "pmid:43134322",
+      "title": "interpreTFM: an interpretable framework for decoding transcriptomic foundation models",
+      "authors": [
+        "Yunfei Hu",
+        "Zihang Wen",
+        "Yichen Henry Liu",
+        "Weiman Yuan",
+        "Haoran Qin",
+        "Zhenhan Lin",
+        "David Klindt",
+        "Haichun Yang",
+        "Oana Carja",
+        "Xin Maizie Zhou"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43134322/",
+      "source": "bioRxiv preprint (indexed in PubMed/PMC Dec 4, 2026)",
+      "published": "2026-11-25",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "SAEs trained on frozen transcriptomic foundation models (scGPT, Geneformer) produce concept-labeled features that behave like gene detectors: SAEs on re-initialized models label concepts just as well, and on held-out genes concept F1 is only 0.01 to 0.12. A strong case for checking SAE concept labels against random-init controls and held-out inputs.",
+      "summary": [
+        "Sparse autoencoders are increasingly used to name what biological foundation models have learned, but a feature tagged with a concept might only be detecting the specific genes that carry that concept. It is also unclear how well such features describe cells and tissue niches in targeted spatial transcriptomics panels, where only a limited gene set is measured.",
+        "interpreTFM trains SAEs on frozen activations of transcriptomic foundation models and labels the sparse features with concepts. The authors apply it to a CosMx lung-cancer section, four further CosMx donors and a Xenium renal-cell-carcinoma section. They test concept labels on held-out tokens of known genes and on entirely held-out genes, compare against SAEs trained on re-initialized scGPT and Geneformer, and compare with linear probes on the hidden states.",
+        "On held-out tokens of known genes, sparse features marked 262 to 593 concepts per layer, but SAEs on re-initialized models did just as well. On held-out genes, concept F1 was 0.01 to 0.12 for every representation and lowest for the sparse features, while a linear probe on hidden states could predict concepts of unseen genes, but only in trained models. Per cell, sparse features reached 66 to 98% of single-gene population specificity, and sparse-feature niches matched author cell types at ARI 0.34 to 0.42 versus 0.30 for expression-only niches; niche composition did not carry over across donors. Takeaway for SAE work: concept labels can look convincing purely from input-token identity, so always include a random-init SAE baseline and a held-out-input test, and expect learned concept information to be spread across dimensions rather than sitting in single SAE features. Caveats: preprint, limited to a few spatial panels, and affiliations were not shown on the pages accessible to this run."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.05029",
+      "title": "Conserving Relevance in Explaining Transformers with Layer-Wise Relevance Propagation",
+      "authors": [
+        "Ukyo Hayashi",
+        "Yoshimasa Tsuruoka"
+      ],
+      "affiliations": [
+        "University of Tokyo"
+      ],
+      "url": "https://arxiv.org/abs/2612.05029",
+      "pdf_url": "https://arxiv.org/pdf/2612.05029",
+      "source": "arXiv cs.CV, preprint",
+      "published": "2026-12-03",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Two new propagation rules for AttnLRP (an Integrated-Gradients-based softmax rule and redirecting softmax-bias relevance to the values) make LRP on Transformers conserve total relevance through attention while staying stable. Across ten ViTs, conservation holds as integration points grow and segmentation-test scores improve for most models.",
+      "summary": [
+        "Layer-wise Relevance Propagation explains predictions by passing relevance back to the input while keeping the total constant, but extending it to Transformers is hard. No existing extension is at once numerically stable, gives relevance to queries and keys, and conserves relevance through attention; AttnLRP, the strongest current variant, leaks relevance because of linearization error and the structural bias of softmax.",
+        "The authors add two rules to AttnLRP. Softmax-IG propagates through the softmax using Integrated Gradients, so its linearization error goes to zero as the number of integration points grows, and its discretized form includes AttnLRP's softmax rule as a special case. Bias-to-V sends the relevance that would otherwise be absorbed by the softmax's structural bias to the value path. They evaluate on ten Vision Transformer models with segmentation and perturbation tests, measure relevance loss and computation time, and include LLM experiments in the appendix.",
+        "With both rules, relevance is distributed stably to queries and keys and total relevance is conserved in attention, and therefore across the whole Transformer, as integration points increase. For most of the ten models, adding one or both rules improves the segmentation-test score, though the abstract gives no exact numbers, and the authors note that more background relevance can lower scores on standard tests even when the explanation may be faithful. Takeaway: anyone producing LRP heatmaps for ViT-based medical image classifiers can use these rules to get conservative, query/key-aware maps, but should expect extra cost from integration points. Caveat: the gains are model-dependent rather than universal."
       ],
       "score": 3
     },
     {
-      "id": "arxiv:2612.04649",
-      "title": "Separating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines",
+      "id": "arxiv:2612.03091",
+      "title": "Distilling Model-Inherent Reasoning Circuit for Large Language Models",
       "authors": [
-        "Mariame Diabate",
-        "Oudoum Ali Houmed",
-        "Eyiara Oladipo",
-        "Ifeoluwa Jayeola",
-        "Elena Ajayi",
-        "Chijioke Ubajaka",
-        "Anagha Late",
-        "Lawrence Wagner"
+        "Wenshui Luo",
+        "Jialiang Tang",
+        "Jie Yang",
+        "Chen Gong"
       ],
       "affiliations": [
-        "Black in AI Safety and Ethics (BASE)"
+        "Shanghai Jiao Tong University",
+        "Nanyang Technological University",
+        "Nanjing University of Science and Technology"
       ],
-      "url": "https://arxiv.org/abs/2612.04649",
-      "pdf_url": "https://arxiv.org/pdf/2612.04649",
-      "source": "arXiv cs.CR, New in ML Workshop at NeurIPS 2026",
+      "url": "https://arxiv.org/abs/2612.03091",
+      "pdf_url": "https://arxiv.org/pdf/2612.03091",
+      "source": "arXiv cs.CL, preprint",
       "published": "2026-12-02",
       "topics": [
         "interpretability"
       ],
-      "tldr": "In a planner-worker-executor Qwen3-32B pipeline, a residual-stream probe at the executor detects prompt injections well (AUROC 0.91 to 0.94) even though the executor never sees the injected document, but it adds little to predicting whether the injection is executed (0.898 from design factors vs 0.914 with the probe).",
+      "tldr": "Reasoning Circuit Distillation finds a separate EAP-IG circuit in the teacher and in the student, then trains the student so that ablating its circuit changes its logits the way ablating the teacher's circuit changes the teacher's. It beats state-of-the-art KD methods on math reasoning and code generation, and comes with circuit-recovery guarantees.",
       "summary": [
-        "Indirect prompt injections can enter one agent's context and propagate to others, triggering unauthorized tool calls. Standard attack-success metrics do not separate injection presence, propagation and execution, and probe-based monitors are usually judged on detection rather than on predicting harmful actions.",
-        "The authors run a factorial study of Qwen3-32B in a three-role pipeline with a simulated tool, covering 108 injected trajectories from 27 documents plus matched clean ones. They train supervised residual-stream probes at the executor and compare them against design factors (delegation depth, authority cues) for predicting execution, then stress-test with 1,296 trajectories on Qwen3-32B, Qwen3.5-27B and Qwen3.5-9B.",
-        "A third hop cuts execution about threefold without reducing propagation, and the executor probe detects injections with AUROC 0.91 to 0.94, declining with delegation depth. Design factors alone predict execution with AUROC 0.898 and adding the probe raises this only to 0.914; deeper delegation and removing authority cues lower execution in all three models. Takeaway: detecting a concept in activations is not the same as predicting the behaviour you care about, so probe monitors should be scored on the downstream action. Caveat: a workshop paper with a simulated tool and modest trajectory counts."
+        "Knowledge distillation for LLMs usually matches output distributions, which says nothing about the internal computation behind the teacher's reasoning. Directly aligning paired internal components, as earlier circuit-distillation work does, assumes teacher and student compute the same way and can disrupt the student's own reasoning pattern.",
+        "RCD discovers a model-specific reasoning circuit, a sparse set of edges between attention and MLP blocks, separately for the teacher and the student using Edge Attribution Patching with Integrated Gradients. Instead of matching activations, it aligns the predictive effects of the two circuits by matching the logit changes caused by attenuating each circuit. The authors prove that EAP-IG recovers ground-truth circuits under their assumptions and that the RCD loss bounds the effect discrepancy between the two models' circuits. Experiments distill Qwen2- and Qwen2.5-Math 7B teachers into 1.5B students (GSM8K, MATH) and also cover Qwen2.5-Coder models for code generation.",
+        "The abstract reports that RCD consistently outperforms state-of-the-art KD methods on math and code but gives no numbers, and the tables in the HTML version were hard to parse reliably, so no figures are quoted here. An ablation shows that using the full circuit beats using edges from any single reasoning mode alone. Takeaway: circuit discovery can be used as a training signal, not just an analysis tool, and matching causal effects instead of representations is a reusable pattern when two models are wired differently (for example, aligning a small model's behaviour under ablation to a larger one's). Caveats: preprint, Qwen-family models only, and the theory depends on assumptions about faithful circuits."
       ],
       "score": 3
     },
     {
-      "id": "arxiv:2612.06303",
-      "title": "What Extra Euler Steps Reveal About Residual Networks: Feature Dynamics in Weight-Tied and Untied Stages",
+      "id": "arxiv:2612.03331",
+      "title": "How, Not What: Attributing Downstream Predictions to Named Concepts in Geospatial Foundation Model Embeddings",
       "authors": [
-        "Jaume Ivars Grimalt"
+        "Yuya Kawakami",
+        "Kwan-Liu Ma"
       ],
       "affiliations": [
-        "Mycrospace"
+        "UC Davis"
       ],
-      "url": "https://arxiv.org/abs/2612.06303",
-      "pdf_url": "https://arxiv.org/pdf/2612.06303",
+      "url": "https://arxiv.org/abs/2612.03331",
+      "pdf_url": "https://arxiv.org/pdf/2612.03331",
       "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-03",
+      "published": "2026-12-02",
       "topics": [
         "interpretability"
       ],
-      "tldr": "Applying each residual block R times with step 1/R barely hurts trained vision networks (128-fold refinement costs under one ImageNet top-1 point), while changing the horizon or interpolating weights of neighbouring blocks breaks them, so a trained stage acts as one ODE per block rather than one smooth depth-varying ODE.",
+      "tldr": "Geospatial Concept Attribution projects expected-gradient attributions onto a small, orthonormalized set of named concept directions fitted in a frozen embedding space, giving additive concept contributions plus an explicit residual. Across five geospatial foundation models, a median of four to nine concepts explains 78 to 95% of attribution variance for regression targets.",
       "summary": [
-        "Residual blocks have the form of an explicit Euler step, but it is debated whether trained residual networks really behave like ODE integrators. Answering this matters for how we interpret feature dynamics across depth.",
-        "Without retraining, the author applies each block R times with step 1/R, which refines resolution while keeping the integration horizon fixed, on ConvNeXt, Swin and ResNet. This is contrasted with changing the horizon and with interpolating weights between consecutive blocks. The refined paths are used to study how a stage transports features, and a weight-tied version of ConvNeXt-T stage 3 is trained for comparison.",
-        "128-fold refinement costs less than one top-1 point, changing the horizon drops accuracy to about 1%, and interpolating consecutive block weights costs 8 to 23 points. In ConvNeXt-T the nine blocks of stage 3 write nearly orthogonal directions that later blocks do not undo; tying their weights gives a single smooth flow with 34% fewer parameters at a cost of 1.40 top-1 points, and the frozen later layers already classify its state at 72.2% after three blocks versus 32.5% for the standard model. Takeaway for representation-geometry work: per-block orthogonal writes are a concrete structure to look for when analysing residual streams, and the refinement probe is free to run. Caveats: vision only, two runs per model under one recipe; code is released."
+        "Foundation-model embeddings are often used frozen as inputs to downstream predictors, but their dimensions have no physical meaning, so standard feature attributions over embedding dimensions are hard to read. Most interpretability work asks what an embedding encodes, not how a trained downstream model actually uses it.",
+        "GCA fits concept vectors in embedding space from labeled covariates (named properties of the Earth's surface) and re-expresses expected-gradient attributions along those directions. It greedily selects a compact subset of concepts and orthonormalizes them with symmetric Löwdin orthonormalization, so the concept contributions sum exactly to the attribution within the chosen span and the leftover is reported as an explicit residual. It gives local explanations, regional summaries and attribution regimes, and is tested on AlphaEarth, TESSERA, TerraMind, Prithvi and Clay over California and Texas, with comparisons to post-hoc concept bottlenecks and SAE dictionaries.",
+        "A median of four to nine concepts captures 78 to 95% of attribution variance for 17 regression targets and 71 to 88% for 19 classification targets. The explanations are checked by deletion, perturbation, recovery of planted concepts and redrawn baselines. Takeaway: the recipe (fit concept directions in a frozen embedding, orthonormalize them symmetrically so the order does not matter, attribute along them, and report the residual) carries over directly to medical or tabular foundation-model embeddings with labeled clinical covariates. Caveats: explanations are limited to the chosen concept vocabulary, and the residual can be large for some targets."
       ],
       "score": 3
     },
     {
-      "id": "arxiv:2612.04835",
-      "title": "TS-Edit: A Model Editing Framework for Adversarial Defense in Time-Series Foundation Models",
+      "id": "arxiv:2612.01593",
+      "title": "A Time Series is Worth 24 Features: Reading Time Series Shapes with Sparse Autoencoders",
       "authors": [
-        "Vaibhav Achar",
-        "Jathin Shettigar Nagabhushan",
-        "Abhishek Bhardwaj",
-        "Saptarshi Sengupta"
+        "Ilya Kuleshov",
+        "Artyom Sabitov",
+        "Alexey Zaytsev"
       ],
       "affiliations": [
-        "San José State University"
+        "Applied AI Institute"
       ],
-      "url": "https://arxiv.org/abs/2612.04835",
-      "pdf_url": "https://arxiv.org/pdf/2612.04835",
-      "source": "arXiv cs.LG, NeurIPS 2026 TS-LIMITS workshop",
-      "published": "2026-12-03",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "Causal tracing and ROME-style rank-one edits, ported from LLMs to TimesFM 2.5, can localize and repair attack-corrupted forecasts: one ROME edit after a PGD attack on UCI Electricity cuts the corrupted-forecast NRMSE 38.5-fold with clean-input drift around 1e-4.",
-      "summary": [
-        "Time-series foundation models are deployed in power grids, traffic and finance, yet they are vulnerable to adversarial and backdoor-style corruption, and little is known about where they store the associations that drive a forecast. LLM model-editing tools have not been tested on them.",
-        "The authors extend causal tracing, ROME, sequential ROME and MEMIT to TimesFM 2.5, a decoder-only transformer. Masked white-box attacks (FGSM, BIM, PGD) corrupt one segment of the context window; causal tracing localizes the damage across MLP layers, and a closed-form rank-one update to the identified feed-forward weight repairs the forecast, evaluated on standard time-series benchmarks.",
-        "A single ROME edit after PGD on UCI Electricity reduces corrupted-forecast NRMSE 38.5-fold with specificity drift on the order of 1e-4; reusing the PGD-localized layer repairs BIM and FGSM by 12.2x and 1.2x. Iterative editing shows a restoration-versus-specificity trade-off, with sequential ROME the most consistent and MEMIT lowest in error under PGD. Takeaway: the key-value view of feed-forward layers and localized editing appear to carry over to non-language transformers, which is encouraging for applying causal tracing to other foundation models such as tabular ones. Caveat: a workshop paper on one model, and the FGSM repair is small."
-      ],
-      "score": 3
-    },
-    {
-      "id": "arxiv:2612.00649",
-      "title": "Verifiable Tabular Foundation Models",
-      "authors": [
-        "Ulrich Aïvodji",
-        "Léo Gagnon",
-        "Marc-Olivier Killijian",
-        "Louis Tremblay Thibault"
-      ],
-      "affiliations": [
-        "ÉTS Montréal",
-        "Mila",
-        "Université de Montréal"
-      ],
-      "url": "https://arxiv.org/abs/2612.00649",
-      "pdf_url": "https://arxiv.org/pdf/2612.00649",
-      "source": "arXiv cs.CR, preprint",
+      "url": "https://arxiv.org/abs/2612.01593",
+      "pdf_url": "https://arxiv.org/pdf/2612.01593",
+      "source": "arXiv cs.LG, preprint",
       "published": "2026-12-01",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "A grouped SAE trained with palette-swap augmentations on Qwen3.5-4B's vision tokens splits time-series plot features into a content bank and a style bank. Zeroing the content bank drops correct answers on 496 TimeSeriesExam questions from 258 to 196, while zeroing the style bank only drops them to 251.",
+      "summary": [
+        "Vision-language models can answer questions about time series by reading plots, but their visual features mix the signal's shape with incidental rendering choices such as color. The same features that respond to a change in the signal often respond to recoloring, which makes it hard to see what the model actually reads.",
+        "The authors train a grouped SAE on residual vision tokens from the frozen Qwen3.5-4B vision tower, with two sparse codes and dictionaries per token: a content bank and a style bank. Palette augmentations of the same series provide the grouping signal, enforced through agreement and swapped reconstruction. They then zero out each bank and test the downstream model on TimeSeriesExam questions, and check content features against synthetic edits such as halving the period, reversing a trend or adding a spike.",
+        "On 496 pinned TimeSeriesExam questions, raw tokens and the full SAE reconstruction both give 258 correct; zeroing the style bank gives 251 and zeroing the content bank gives 196 (193 after restoring token norms), against a roughly 170 to 212 range for uniform guessing. Content features respond to properties like cycle period, trend direction, curvature, waveform and spikes. Takeaway: grouping augmentations (same content, different nuisance) are a cheap way to make SAE features disentangle a nuisance factor, which could be reused for scanner or center style in medical imaging. Caveats: one VLM, one benchmark, a short abstract with no numbers (numbers above are from the paper body), and no code link in the version read."
+      ],
+      "score": 3
+    },
+    {
+      "id": "pmid:43126824",
+      "title": "An application of TabPFN on psychotherapeutic routine data: Comparing new developments with existing solutions.",
+      "authors": [
+        "Niklas Jacobs",
+        "Charlotte Meinke",
+        "Stefanie L Kunas",
+        "Lydia Fehm",
+        "Kevin Hilbert"
+      ],
+      "affiliations": [
+        "Humboldt-Universität zu Berlin",
+        "HMU Erfurt",
+        "Charité Berlin"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43126824/",
+      "source": "Psychotherapy Research (journal article)",
+      "published": "2026-12-02",
       "topics": [
         "tabular_fm"
       ],
-      "tldr": "A SNARK system tailored to TabPFN v2 proves correct classification in seconds, with online proofs under 2 seconds, smaller than 2 MB and verifiable in hundreds of milliseconds, by splitting the proof into a once-per-training-set in-context learning phase and a per-query inference phase.",
+      "tldr": "On 1,851 routine CBT outpatients, TabPFN (NormMCC 0.570) and a Deep Super Learner (0.555) beat Random Forest (0.554) only descriptively, not significantly, and TabICL did worse than TabPFN. A sober reminder that on small, noisy clinical tables, better features matter more than a newer model.",
       "summary": [
-        "As AI systems are deployed, users may want cryptographic guarantees that a service actually ran the claimed model on their data. Verifiable computation for neural networks has mostly targeted LLM inference and is slow; tabular foundation models had not been tried.",
-        "The authors build on the open-weight TabPFN v2 and design an efficient SNARK system to prove its execution. They exploit TabPFN's structure to split the protocol into an offline phase that proves in-context learning once per training set and an online phase that proves each inference, and use context compression to trade some offline cost and accuracy for faster online proving.",
-        "Online proving takes under 2 seconds, with proofs under 2 MB that verify in hundreds of milliseconds, and the authors report up to 50x, 12x and 100x improvements over prior zero-knowledge LLM-inference work on these three measures. The offline/online split also yields what they call Proof of In-Context Learning. They state that the proofs are not zero-knowledge. Takeaway for tabular FM work: the separation of context processing from per-query inference in TabPFN-style models is useful beyond speed, here enabling cheap auditable predictions. Caveat: niche relative to accuracy research, and the comparison is against a different model class."
-      ],
-      "score": 3
-    },
-    {
-      "id": "arxiv:2612.01226",
-      "title": "Foundation models for predicting human responses: When are they useful, and how do they compare with conventional models?",
-      "authors": [
-        "Zonghan Li",
-        "Feng Ji"
-      ],
-      "affiliations": [
-        "University of Toronto"
-      ],
-      "url": "https://arxiv.org/abs/2612.01226",
-      "pdf_url": "https://arxiv.org/pdf/2612.01226",
-      "source": "arXiv cs.CY, preprint",
-      "published": "2026-12-01",
-      "topics": [
-        "tabular_fm"
-      ],
-      "tldr": "Across 41 outcomes from nine psychology studies (N = 22,622), tabular foundation models matched or beat tuned conventional models at most sample sizes without study-specific tuning, and zero-shot LLM predictions beat conventional models fitted to small samples.",
-      "summary": [
-        "Psychology increasingly predicts behaviour and traits, but conventional regression and ML need outcome data from the current study and handle text poorly. Foundation models can predict from small samples or none, yet psychologists lack guidance on when they help.",
-        "The authors write a practical guide to tabular foundation models and LLMs for psychological prediction, using life satisfaction as a running example with code. They then compare six foundation models with conventional models on structured participant information for 41 psychological and behavioural outcomes from nine large studies totalling 22,622 participants, across sample sizes.",
-        "Tabular foundation models matched or outperformed tuned conventional models at most sample sizes without hyperparameter tuning, and zero-shot LLM predictions, which need no outcome data, beat conventional models fitted on small samples. The authors also discuss risks from foundation-model training data. Takeaway for tabular FM work: an independent, multi-study check that TFMs hold up on noisy real-world survey data in the small-sample regime, a useful external benchmark beyond TabArena. Caveat: the abstract does not name the six models or give effect sizes."
+        "Precision psychotherapy tries to predict individual outcomes from routine clinical data, which is tabular, where neural networks have traditionally lagged tree ensembles. Tabular foundation models and related methods claim to close that gap, but evidence on real clinical routine data is limited.",
+        "The authors compare TabPFN, TabICL and a Deep Super Learner (DSL) with established algorithms on a routine outpatient dataset of 1,851 cognitive behavioural therapy patients. They use Monte Carlo cross-validation with several preprocessing variants and compare models by normalized Matthews correlation coefficient (NormMCC), and they discuss which variables the models mainly relied on.",
+        "TabPFN reached NormMCC 0.570 and DSL 0.555, compared with 0.554 for the best established method, Random Forest; the differences were descriptive and not statistically significant. Contrary to expectations, TabICL performed worse than TabPFN. Takeaway for tabular FM work: on modest-size clinical tables with weak signal, TabPFN is a safe default but not a step change, and differences between TFMs (TabPFN vs TabICL) can flip by dataset, so report significance tests rather than leaderboard gaps. Caveats: a single dataset from one setting, and the authors stress that more informative features are needed."
       ],
       "score": 3
     }
