@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T06:02:57-07:00",
+  "papers": [
+    {
+      "id": "pmid:43142433",
+      "title": "Artificial intelligence for clinically significant prostate cancer detection: a modality-specific meta-analysis of MRI reader workflows and emerging ultrasound applications.",
+      "authors": [
+        "Haowen Wu",
+        "Wei Zhang",
+        "Luchen Yang",
+        "Xin Yan",
+        "Pan Song",
+        "Qiang Dong"
+      ],
+      "affiliations": [
+        "West China Hospital, Sichuan University"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43142433/",
+      "source": "European Radiology",
+      "published": "2026-12-05",
+      "topics": [
+        "prostate_us"
+      ],
+      "tldr": "A meta-analysis of 26 studies finds that prostate MRI AI helps routine and less-experienced readers but does not beat experts, while the five ultrasound AI studies show a numerically higher sensitivity (+17.3 points vs. human readers) that is not statistically significant.",
+      "summary": [
+        "AI tools for finding clinically significant prostate cancer are spreading across both the established MRI/PI-RADS pathway and newer ultrasound-based imaging and biopsy workflows. Earlier pooled analyses tended to mix modalities and ignore who the AI is compared against, so it is unclear where AI actually adds value and whether ultrasound AI is ready for clinical use.",
+        "The authors searched PubMed, Embase, CENTRAL and Scopus up to June 30, 2026 and grouped studies by modality and workflow: standalone MRI AI, AI-assisted MRI reading, and ultrasound AI with or without human-reader comparison. They pooled patient-level sensitivity and specificity with bivariate random-effects models, estimated AI-minus-human absolute differences with separate random-effects models, and rated study quality with QUADAS-2, QUADAS-C and METRICS.",
+        "Twenty-six studies were included: 13 standalone MRI AI (3237 patients), 8 AI-assisted MRI (2325 patients) and only 5 ultrasound AI studies (632 patients). Standalone MRI AI reached 92.2% sensitivity and 52.7% specificity versus 94.3% and 44.1% for its comparators, with no significant overall difference; against routine or mixed-expertise readers AI had 19.7 points higher specificity, and AI assistance raised less-experienced readers' sensitivity by 6.2 and specificity by 8.4 points. In the three ultrasound studies with reader comparisons, AI sensitivity was 17.3 points higher but not significant (p = 0.138). Takeaway for prostate ultrasound work: this is a useful up-to-date citation showing how small the ultrasound AI evidence base still is, and that reviewers will frame ultrasound AI against expert readers and the MRI pathway, so reader-comparison studies and external cohorts are what the field is missing. Caveat: the ultrasound pool is tiny and heterogeneous, and the authors say the results do not support replacing the MRI/PI-RADS pathway."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.05830",
+      "title": "Prediction-to-Pathway Tracing: Explainable Pan-Cancer Classification and Biological Interpretation of Transcriptomic Profiles",
+      "authors": [
+        "Keniel Peart",
+        "Joanna Grundy"
+      ],
+      "affiliations": [
+        "University of Southampton"
+      ],
+      "url": "https://arxiv.org/abs/2612.05830",
+      "pdf_url": "https://arxiv.org/pdf/2612.05830",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-03",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Gene-level attributions for a 33-tumour-type TCGA classifier (93.1% accuracy) produce pathway enrichments, but so do untrained networks and plain expression rankings; only feature perturbation (top-10 genes dropping the margin by about 29 logits vs. under 20 for controls) separates real explanations from artefacts.",
+      "summary": [
+        "Attribution maps are routinely used to argue that a cancer classifier has learned meaningful biology, usually by checking whether top-ranked genes are enriched in known pathways. But highly expressed genes tend to show up in such analyses anyway, so enrichment by itself may not prove that an explanation reflects what the model uses.",
+        "The authors train a convolution-and-attention classifier on all 60,660 annotated genes of TCGA RNA-seq profiles and explain it with gradient saliency, gradient x input and integrated gradients. They compare these attributions against mean-expression rankings, attributions from untrained networks and expression-matched random gene sets of equal size, using MSigDB functional enrichment, model randomisation and feature-replacement tests. Code, trained models and outputs are released.",
+        "The classifier reaches 93.1% test accuracy over 33 tumour types, similar to logistic regression on principal components. Gradient x input recovers known tissue markers such as KLK3 and ALB and gives 54 significant MSigDB associations versus a mean of 14.9 for matched random sets, while plain saliency gives none; however, untrained-network attributions and expression rankings also produce significant, tissue-consistent enrichments. Replacing the 10 top genes per tumour type lowers the margin by 28.6 (gradient x input) and 29.3 (integrated gradients) logits, against 19.9 for an untrained net and 17.1 for mean expression, and marker sets agree poorly across seeds and configurations (mean Jaccard 0.20 and 0.23). Takeaway: any interpretability claim in medical AI, including prototype or concept explanations for imaging, should include untrained-model and abundance-matched baselines plus a direct perturbation test, since plausibility checks alone can pass for the wrong reasons. Caveat: a single TCGA dataset and two authors; the recovered signals mostly reflect tissue of origin rather than malignancy."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.04475",
+      "title": "What the Geometry of Good Models Tells Us",
+      "authors": [
+        "Alexis Fox",
+        "Samuel Orellana Mateo",
+        "Krish Yadav",
+        "Yiyang Sun",
+        "Zachery Boner",
+        "Cynthia Rudin"
+      ],
+      "affiliations": [
+        "Duke"
+      ],
+      "url": "https://arxiv.org/abs/2612.04475",
+      "pdf_url": "https://arxiv.org/pdf/2612.04475",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-02",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Using geometry of the Rashomon set for linear, logistic and additive models, the Duke group shows that label noise makes simpler, constrained models available among near-optimal ones, and introduces a Rashomon reducibility cost to test whether a given simplification is possible.",
+      "summary": [
+        "On noisy tabular data, simple interpretable models often match black boxes, and one explanation is that noise enlarges the Rashomon set (the set of near-optimal models), which then contains simpler options. Theory for this was built mostly on discrete hypothesis classes, and it gives seemingly contradictory predictions for continuous model classes, so it was unclear whether noise must lead to simpler or merely more diverse models.",
+        "The authors analyse the Rashomon set geometrically for ridge and logistic regression and for generalized additive models under label noise. They define the Rashomon reducibility cost, which measures whether a simplification such as dropping features, merging bins, flattening or monotonicity constraints stays within the Rashomon set, and study how it changes with noise. Theory is backed by experiments on tabular datasets, including tests of which constraints become enforceable first and how dropping features affects predictive multiplicity.",
+        "The abstract reports no specific numbers; the main claim is that noise makes simpler models available through separate mechanisms for each model class, that constrained Rashomon sets show more consensus, and that dropping features reduces predictive multiplicity. Takeaway for tabular work: before reaching for a large tabular foundation model on a noisy clinical table, the reducibility cost gives a principled way to check whether a sparse or monotone additive model already sits within the near-optimal set. Caveat: results cover linear, logistic and GAM families only, so they say nothing direct about deep or in-context tabular models, and this is a preprint."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.04220",
+      "title": "StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL",
+      "authors": [
+        "Qihong Lin",
+        "Xinyu Xie",
+        "Huabing Yan"
+      ],
+      "affiliations": [
+        "Huawei"
+      ],
+      "url": "https://arxiv.org/abs/2612.04220",
+      "pdf_url": "https://arxiv.org/pdf/2612.04220",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-02",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "StratEdit extracts length-related Fisher directions from easy-problem rollouts and applies one calibrated edit to under 0.3% of weights, cutting reasoning length by 57% on Qwen3-8B and Qwen3.5-35B-A3B with no RL and no inference overhead.",
+      "summary": [
+        "Long chain-of-thought models overthink: they keep reasoning after reaching an answer, backtrack and doubt themselves, which costs latency. Decoding-time truncation and early-exit probes do not change the underlying habit, and length-penalized RL needs verifiers and is unstable to train.",
+        "StratEdit is a static, answer-free weight edit. It computes an empirical Fisher geometry from rollouts stratified by difficulty, extracts directions coupled to output length, filters and orthogonalizes them to protect behaviour on hard problems, and applies a single update to under 0.3% of the weights calibrated to a target KL divergence. It is tested on a dense Qwen3-8B and a sparse MoE Qwen3.5-35B-A3B and compared with budget forcing, dynamic early exit and length-penalized GRPO, with a mechanistic analysis of which parameters change.",
+        "Thinking length drops by 57%, post-answer backtracks on easy problems fall from 14 to 20 down to about 4, and the hardest-to-easiest length ratio widens from about 3.0x to 4.2x to 4.3x, meaning the model learns to stop early on easy problems while still thinking on hard ones. Although extracted only from math prompts, the edit transfers to logic and non-math tasks, keeping accuracy on the 8B model and raising every held-out benchmark on the 35B MoE (+10.1 points on blind MATH) with perplexity nearly unchanged (+0.05%). Takeaway for steering research: this is a weight-space cousin of a steering vector, showing that a behaviour direction found from contrastive rollouts can be baked into weights permanently, which is a useful comparison point for activation-steering work on reasoning length. Caveat: it is a weight edit rather than activation steering, only two Qwen models are tested, and no code link appears in the abstract."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.03059",
+      "title": "LLM-Assisted Exploration of Equally Good Concept Bottleneck Models",
+      "authors": [
+        "Haosen Shi",
+        "Sichao Li",
+        "Sai Ma",
+        "Chudi Zhong"
+      ],
+      "affiliations": [
+        "XJTLU",
+        "University of Sydney",
+        "UNC Chapel Hill"
+      ],
+      "url": "https://arxiv.org/abs/2612.03059",
+      "pdf_url": "https://arxiv.org/pdf/2612.03059",
+      "source": "arXiv cs.AI, preprint",
+      "published": "2026-12-02",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "PluralCBM jointly trains several concept bottleneck models over an LLM-generated concept pool with a diversity penalty, yielding equally accurate but semantically distinct rationales that users can audit and choose between.",
+      "summary": [
+        "Concept bottleneck models predict through human-readable concepts, and recent pipelines use LLMs to generate the concept vocabulary automatically. These pipelines return a single model, even though a large concept space usually supports many equally accurate models with different reasoning, which matters in high-stakes settings where users may prefer one rationale over another.",
+        "The authors build a concept pool with an LLM, filter it through a multi-gate quality audit, and then jointly train a set of concept bottleneck models with a diversity regularizer so that members rely on different concepts while staying comparably accurate, a Rashomon-set view of CBMs. They validate concept-pool coverage and validity on two text classification tasks and run case studies on four high-stakes tasks in medicine, finance and content safety.",
+        "The abstract gives no numbers; it reports that PluralCBM produces more semantically distinct decision rationales than existing baselines while staying comparably accurate, and that this lets users audit and steer model behaviour. Takeaway for interpretable-model work: training a small set of diverse, equally good concept or prototype models and showing them side by side is a cheap way to expose when an explanation is just one of many valid ones, which is relevant to anyone presenting a single prototype explanation as the model's reasoning. Caveat: text classification only, no reported accuracy figures in the abstract, and it is a preprint."
+      ],
+      "score": 3
+    }
+  ]
+}
