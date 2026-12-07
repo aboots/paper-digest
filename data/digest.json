@@ -1,141 +1,403 @@
 {
-  "date": "2026-12-06",
-  "generated_at": "2026-12-06T06:02:57-07:00",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T06:09:44-07:00",
   "papers": [
     {
-      "id": "pmid:43142433",
-      "title": "Artificial intelligence for clinically significant prostate cancer detection: a modality-specific meta-analysis of MRI reader workflows and emerging ultrasound applications.",
+      "id": "arxiv:2612.06690",
+      "title": "Bridging the Gap Between Predictiveness and Steerability on Verifiable Tasks",
       "authors": [
-        "Haowen Wu",
-        "Wei Zhang",
-        "Luchen Yang",
-        "Xin Yan",
-        "Pan Song",
-        "Qiang Dong"
+        "Ian Li",
+        "Loris D'Antoni",
+        "Rose Yu"
       ],
       "affiliations": [
-        "West China Hospital, Sichuan University"
+        "UC San Diego"
       ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43142433/",
-      "source": "European Radiology",
-      "published": "2026-12-05",
-      "topics": [
-        "prostate_us"
-      ],
-      "tldr": "A meta-analysis of 26 studies finds that prostate MRI AI helps routine and less-experienced readers but does not beat experts, while the five ultrasound AI studies show a numerically higher sensitivity (+17.3 points vs. human readers) that is not statistically significant.",
-      "summary": [
-        "AI tools for finding clinically significant prostate cancer are spreading across both the established MRI/PI-RADS pathway and newer ultrasound-based imaging and biopsy workflows. Earlier pooled analyses tended to mix modalities and ignore who the AI is compared against, so it is unclear where AI actually adds value and whether ultrasound AI is ready for clinical use.",
-        "The authors searched PubMed, Embase, CENTRAL and Scopus up to June 30, 2026 and grouped studies by modality and workflow: standalone MRI AI, AI-assisted MRI reading, and ultrasound AI with or without human-reader comparison. They pooled patient-level sensitivity and specificity with bivariate random-effects models, estimated AI-minus-human absolute differences with separate random-effects models, and rated study quality with QUADAS-2, QUADAS-C and METRICS.",
-        "Twenty-six studies were included: 13 standalone MRI AI (3237 patients), 8 AI-assisted MRI (2325 patients) and only 5 ultrasound AI studies (632 patients). Standalone MRI AI reached 92.2% sensitivity and 52.7% specificity versus 94.3% and 44.1% for its comparators, with no significant overall difference; against routine or mixed-expertise readers AI had 19.7 points higher specificity, and AI assistance raised less-experienced readers' sensitivity by 6.2 and specificity by 8.4 points. In the three ultrasound studies with reader comparisons, AI sensitivity was 17.3 points higher but not significant (p = 0.138). Takeaway for prostate ultrasound work: this is a useful up-to-date citation showing how small the ultrasound AI evidence base still is, and that reviewers will frame ultrasound AI against expert readers and the MRI pathway, so reader-comparison studies and external cohorts are what the field is missing. Caveat: the ultrasound pool is tiny and heterogeneous, and the authors say the results do not support replacing the MRI/PI-RADS pathway."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.05830",
-      "title": "Prediction-to-Pathway Tracing: Explainable Pan-Cancer Classification and Biological Interpretation of Transcriptomic Profiles",
-      "authors": [
-        "Keniel Peart",
-        "Joanna Grundy"
-      ],
-      "affiliations": [
-        "University of Southampton"
-      ],
-      "url": "https://arxiv.org/abs/2612.05830",
-      "pdf_url": "https://arxiv.org/pdf/2612.05830",
+      "url": "https://arxiv.org/abs/2612.06690",
+      "pdf_url": "https://arxiv.org/pdf/2612.06690",
       "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-03",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "Gene-level attributions for a 33-tumour-type TCGA classifier (93.1% accuracy) produce pathway enrichments, but so do untrained networks and plain expression rankings; only feature perturbation (top-10 genes dropping the margin by about 29 logits vs. under 20 for controls) separates real explanations from artefacts.",
-      "summary": [
-        "Attribution maps are routinely used to argue that a cancer classifier has learned meaningful biology, usually by checking whether top-ranked genes are enriched in known pathways. But highly expressed genes tend to show up in such analyses anyway, so enrichment by itself may not prove that an explanation reflects what the model uses.",
-        "The authors train a convolution-and-attention classifier on all 60,660 annotated genes of TCGA RNA-seq profiles and explain it with gradient saliency, gradient x input and integrated gradients. They compare these attributions against mean-expression rankings, attributions from untrained networks and expression-matched random gene sets of equal size, using MSigDB functional enrichment, model randomisation and feature-replacement tests. Code, trained models and outputs are released.",
-        "The classifier reaches 93.1% test accuracy over 33 tumour types, similar to logistic regression on principal components. Gradient x input recovers known tissue markers such as KLK3 and ALB and gives 54 significant MSigDB associations versus a mean of 14.9 for matched random sets, while plain saliency gives none; however, untrained-network attributions and expression rankings also produce significant, tissue-consistent enrichments. Replacing the 10 top genes per tumour type lowers the margin by 28.6 (gradient x input) and 29.3 (integrated gradients) logits, against 19.9 for an untrained net and 17.1 for mean expression, and marker sets agree poorly across seeds and configurations (mean Jaccard 0.20 and 0.23). Takeaway: any interpretability claim in medical AI, including prototype or concept explanations for imaging, should include untrained-model and abundance-matched baselines plus a direct perturbation test, since plausibility checks alone can pass for the wrong reasons. Caveat: a single TCGA dataset and two authors; the recovered signals mostly reflect tissue of origin rather than malignancy."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.04475",
-      "title": "What the Geometry of Good Models Tells Us",
-      "authors": [
-        "Alexis Fox",
-        "Samuel Orellana Mateo",
-        "Krish Yadav",
-        "Yiyang Sun",
-        "Zachery Boner",
-        "Cynthia Rudin"
-      ],
-      "affiliations": [
-        "Duke"
-      ],
-      "url": "https://arxiv.org/abs/2612.04475",
-      "pdf_url": "https://arxiv.org/pdf/2612.04475",
-      "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-02",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "Using geometry of the Rashomon set for linear, logistic and additive models, the Duke group shows that label noise makes simpler, constrained models available among near-optimal ones, and introduces a Rashomon reducibility cost to test whether a given simplification is possible.",
-      "summary": [
-        "On noisy tabular data, simple interpretable models often match black boxes, and one explanation is that noise enlarges the Rashomon set (the set of near-optimal models), which then contains simpler options. Theory for this was built mostly on discrete hypothesis classes, and it gives seemingly contradictory predictions for continuous model classes, so it was unclear whether noise must lead to simpler or merely more diverse models.",
-        "The authors analyse the Rashomon set geometrically for ridge and logistic regression and for generalized additive models under label noise. They define the Rashomon reducibility cost, which measures whether a simplification such as dropping features, merging bins, flattening or monotonicity constraints stays within the Rashomon set, and study how it changes with noise. Theory is backed by experiments on tabular datasets, including tests of which constraints become enforceable first and how dropping features affects predictive multiplicity.",
-        "The abstract reports no specific numbers; the main claim is that noise makes simpler models available through separate mechanisms for each model class, that constrained Rashomon sets show more consensus, and that dropping features reduces predictive multiplicity. Takeaway for tabular work: before reaching for a large tabular foundation model on a noisy clinical table, the reducibility cost gives a principled way to check whether a sparse or monotone additive model already sits within the near-optimal set. Caveat: results cover linear, logistic and GAM families only, so they say nothing direct about deep or in-context tabular models, and this is a preprint."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.04220",
-      "title": "StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL",
-      "authors": [
-        "Qihong Lin",
-        "Xinyu Xie",
-        "Huabing Yan"
-      ],
-      "affiliations": [
-        "Huawei"
-      ],
-      "url": "https://arxiv.org/abs/2612.04220",
-      "pdf_url": "https://arxiv.org/pdf/2612.04220",
-      "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-02",
+      "published": "2026-12-04",
       "topics": [
         "steering"
       ],
-      "tldr": "StratEdit extracts length-related Fisher directions from easy-problem rollouts and applies one calibrated edit to under 0.3% of weights, cutting reasoning length by 57% on Qwen3-8B and Qwen3.5-35B-A3B with no RL and no inference overhead.",
+      "tldr": "Steering directions built from activation statistics (e.g., mean differences between successful and failed outputs) barely move accuracy on verifiable tasks; steering along a one-backward-pass estimate of the reward gradient improves accuracy in all 45 task-model pairs, by 13.9 points on average.",
       "summary": [
-        "Long chain-of-thought models overthink: they keep reasoning after reaching an answer, backtrack and doubt themselves, which costs latency. Decoding-time truncation and early-exit probes do not change the underlying habit, and length-penalized RL needs verifiers and is unstable to train.",
-        "StratEdit is a static, answer-free weight edit. It computes an empirical Fisher geometry from rollouts stratified by difficulty, extracts directions coupled to output length, filters and orthogonalizes them to protect behaviour on hard problems, and applies a single update to under 0.3% of the weights calibrated to a target KL divergence. It is tested on a dense Qwen3-8B and a sparse MoE Qwen3.5-35B-A3B and compared with budget forcing, dynamic early exit and length-penalized GRPO, with a mechanistic analysis of which parameters change.",
-        "Thinking length drops by 57%, post-answer backtracks on easy problems fall from 14 to 20 down to about 4, and the hardest-to-easiest length ratio widens from about 3.0x to 4.2x to 4.3x, meaning the model learns to stop early on easy problems while still thinking on hard ones. Although extracted only from math prompts, the edit transfers to logic and non-math tasks, keeping accuracy on the 8B model and raising every held-out benchmark on the 35B MoE (+10.1 points on blind MATH) with perplexity nearly unchanged (+0.05%). Takeaway for steering research: this is a weight-space cousin of a steering vector, showing that a behaviour direction found from contrastive rollouts can be baked into weights permanently, which is a useful comparison point for activation-steering work on reasoning length. Caveat: it is a weight edit rather than activation steering, only two Qwen models are tested, and no code link appears in the abstract."
+        "Most activation steering builds its vector from activation statistics, assuming that a direction which predicts success will also cause it. On verifiable tasks such as math and code this assumption often breaks, and it has not been clear why predictive directions fail to steer.",
+        "The authors give a first-order account: an edit changes expected reward by its inner product with the reward gradient with respect to the edit, and that gradient can be estimated from one backward pass over scored completions. They factor the inner product into potency (how much a direction moves the output) and Fisher alignment (whether that movement is related to reward), test the account across 58 behavioral and verifiable settings, and compare steering along the estimated gradient against statistic directions and LoRA at the same layers on five verifiable tasks and nine models from 0.6B to 14B parameters.",
+        "Statistic directions are nearly orthogonal to the direction that improves accuracy; their potency is about that of random directions and their absolute Fisher alignment is about a fifth of the gradient estimate's. Steering along the one-pass estimate raises the accuracy point estimate in all 45 task-model pairs, by 13.9 percentage points on average, and recovers a median 50% of LoRA's gain versus 7% for the best statistic direction. Takeaway for steering-geometry work: a direction being a good linear probe says little about whether it is a good intervention, and the potency/Fisher-alignment split is a cheap diagnostic to report alongside diff-of-means vectors. Caveats the authors state: on two small base models GSM8K gains are mostly format repair, and most RL comparisons use a single training seed."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2612.06811",
+      "title": "Cross-Model Circuit Discovery",
+      "authors": [
+        "Harrish Thasarathan",
+        "Matthew Kowal",
+        "Thomas Fel",
+        "Konstantinos G. Derpanis"
+      ],
+      "affiliations": [
+        "York University",
+        "Vector Institute",
+        "Goodfire AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.06811",
+      "pdf_url": "https://arxiv.org/pdf/2612.06811",
+      "source": "arXiv cs.CV, accepted at NeurIPS 2026",
+      "published": "2026-12-04",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "Universal Circuits extend cross-layer transcoders across two vision models, showing that a few hundred shared features per class recover most of each class circuit's accuracy and that linear probes can be transferred between models with no gradient steps.",
+      "summary": [
+        "Model diffing asks what two networks compute in common, but so far it has mostly compared representations at a single layer rather than full multi-layer circuits. It is therefore unknown how much of the circuit computation two large vision models share when they reach the same prediction.",
+        "The authors introduce Universal Circuits (UCs), which extend cross-layer transcoders (CLTs) across both layers and models, trained with a sparsity loss for interpretability and an output-fidelity loss for faithfulness. They train UCs between pairs of large pretrained vision transformers on image classification, prune per-class circuits, and compare circuits by shared features and edges.",
+        "A compact cross-model intersection of pruned class circuits, typically a few hundred universal features per class, recovers most of the full-circuit classification accuracy in most cases, while hundreds of other universal features per class are kept by only one model's circuit. Probes for held-out classes transfer from one model to another through the shared concept space without training the new model. Takeaway for SAE/transcoder work: a shared sparse dictionary across models gives a practical route to compare backbones (for example different medical-imaging encoders) at the circuit level and reuse probes; code is released. Limitations the authors state: only image classification with ViTs, one model pair per divergence level, and CLTs replace only MLPs so attention computation is outside the circuit graph."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2612.07792",
+      "title": "HaarSAE: A Concept Is a Neighbourhood, Not an Atom",
+      "authors": [
+        "Andrzej Bedychaj",
+        "Adam Wróbel",
+        "Łukasz Struski",
+        "Marek Śmieja",
+        "Marcin Kurdziel",
+        "Jacek Tabor"
+      ],
+      "affiliations": [
+        "Jagiellonian University",
+        "AGH University"
+      ],
+      "url": "https://arxiv.org/abs/2612.07792",
+      "pdf_url": "https://arxiv.org/pdf/2612.07792",
+      "source": "arXiv cs.LG, accepted at AAAI-27",
+      "published": "2026-12-04",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "Adding a reverse-annealed Haar-wavelet proximity loss during top-k SAE training organises the dictionary into a binary tree whose subtrees are semantically coherent, at essentially no reconstruction cost (ΔFVU ≈ 0.001 on ImageNet ViT features).",
+      "summary": [
+        "SAEs report active atoms as a flat list of indices, yet visual concepts are often spread across neighbourhoods of correlated atoms, so two images of the same concept can light up disjoint index sets. This makes per-atom interpretation and probing brittle.",
+        "HaarSAE treats atoms as leaves of a fixed binary tree and adds one Haar-wavelet proximity loss between the post-ReLU activation profiles of sibling atoms. The loss weight is reverse-annealed (strong early, exactly zero at the end), so the final objective is plain reconstruction and the forward pass, decoder, sparsity rule and inference code are unchanged. Experiments use ImageNet ViT [CLS] features with a multi-seed control against reordering a flat SAE into correlation clusters.",
+        "HaarSAE matches the flat baseline in reconstruction (ΔFVU ≈ 0.001) while placing semantically related atoms in compact subtrees. Subtree-aggregated features keep almost all class information, ablating one active subtree hurts classification more than ablating the same number of random atoms, and two images of a class agree far more on subtrees than on individual leaves. Takeaway: grouping atoms into neighbourhoods is a drop-in training trick that may give more stable units for probing or concept analysis than single SAE latents. Caveats: evidence is only for vision backbones and the [CLS] token, the tree is fixed and binary, and re-clustering a trained dictionary beats it on some stability metrics; code is released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.07587",
+      "title": "Say What You See: Interpretable Sparse Autoencoder Gating for Vision-Language Hallucination Reduction",
+      "authors": [
+        "Yiting Liu",
+        "Zhi-Hong Deng"
+      ],
+      "affiliations": [
+        "Peking University"
+      ],
+      "url": "https://arxiv.org/abs/2612.07587",
+      "pdf_url": "https://arxiv.org/pdf/2612.07587",
+      "source": "arXiv cs.CV, accepted at AAAI 2027",
+      "published": "2026-12-04",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "SaySee trains an SAE on a frozen VLM's visual activations and uses the concepts it detects to boost image-supported tokens at decoding, lowering hallucination against seven decoding-time baselines on four VLMs with a single forward pass.",
+      "summary": [
+        "Vision-language models often name objects that are not in the image. Existing decoding-time fixes rely on contrastive signals that need labels or an extra forward pass and give no explicit account of what the image actually contains.",
+        "SaySee trains a sparse autoencoder self-supervised on a frozen VLM's visual activations, links output tokens to the SAE features whose concepts they name, and computes once per image a coherence score for each candidate token. At every decoding step it adds this one-sided bias to the logits, boosting tokens that the image's active features support without penalising silent ones. It is evaluated on four recent VLMs and two generative benchmarks (COCO-caption CHAIR and AMBER-generative) against seven decoding-time baselines.",
+        "SaySee gives the lowest CHAIR hallucination rate on all models, reducing it by 42% on Gemma and 44% on LLaVA and InternVL versus the vanilla model while improving object recall; on AMBER it reaches up to a 69% reduction on InternVL and is the only method that never worsens either hallucination or coverage. Takeaway: SAE features over a frozen encoder can act as a cheap, inspectable 'what is present' sensor to gate generation, a pattern that could carry over to grounding report generation in medical VLMs. Caveats the authors state: validation covers object concepts in captioning only, image-level gating can leak onto related subwords, and strong gating trades off against instruction following."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.06759",
+      "title": "Mitigating the Fairness Steering Tax by Complementing Prompting with Adaptive Activation Steering",
+      "authors": [
+        "Yifan Liu",
+        "Yaokun Liu",
+        "Ching-Yu Lin",
+        "Daniel Yue Zhang",
+        "Ruichen Yao",
+        "Zelin Li",
+        "Gyuseok Lee",
+        "Mano Paul",
+        "Rahul Gupta",
+        "Dong Wang"
+      ],
+      "affiliations": [
+        "UIUC",
+        "Amazon",
+        "Scale AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.06759",
+      "pdf_url": "https://arxiv.org/pdf/2612.06759",
+      "source": "arXiv cs.AI, accepted at Findings of EACL 2026",
+      "published": "2026-12-04",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "PRISM detects when a fairness prompt is over-correcting an LLM's hidden states and repairs only those representations with a learned low-rank residual map, improving demographic factuality by up to 13.6 points and BBQ accuracy by up to 9.3 points over prompting alone.",
+      "summary": [
+        "Fairness prompts can push an LLM to over-correct and give wrong or less useful answers, a cost the authors call the fairness steering tax. Prompt-based and representation-based steering are usually studied separately, so how to combine them to keep the benefit and remove the cost is underexplored.",
+        "PRISM (Probe-adaptive Residual Intervention via Subspace Mappings) is an inference-time add-on. A structured linear detector, trained with orthogonal subspace factorisation and sparse component aggregation, flags representations at risk from the fairness prompt, and a learned low-rank residual mapping corrects only those, keeping the helpful fairness effect. It is evaluated on three backbone LLMs.",
+        "Over the prompting baseline, PRISM improves demographic factuality by up to 13.6 points and BBQ accuracy by up to 9.3 points. Takeaway for steering work: gating an intervention with a probe and applying a low-rank correction only where needed is a reusable pattern for reducing the side effects of any always-on steer. Caveats the authors state: PRISM is not supervision-free, since it needs a labelled calibration set to identify taxed examples, and benchmark correctness does not guarantee unbiased reasoning; the abstract reports 'up to' numbers rather than averages. Code is released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.07331",
+      "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+      "authors": [
+        "Keuntae Kim",
+        "Yong Suk Choi"
+      ],
+      "affiliations": [
+        "Hanyang University"
+      ],
+      "url": "https://arxiv.org/abs/2612.07331",
+      "pdf_url": "https://arxiv.org/pdf/2612.07331",
+      "source": "arXiv cs.AI, preprint",
+      "published": "2026-12-04",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "After refusing a harmful request, LLMs refuse later harmless requests more often; across eight open-weight models this carry-over is traced to a few attention heads reading past user turns that drive late-layer refusal neurons, and resetting that subspace removes over-refusal.",
+      "summary": [
+        "Once a model refuses a jailbreak, it tends to refuse that user's later harmless requests too. What carries this suspicion forward inside the model, and whether its cost can be removed without losing protection, was unknown.",
+        "The authors study real and controlled multi-turn conversations in eight open-weight models and use circuit-level analysis to localise the effect. They test whether the suspicion is inferred from the user's actions or statements, whether it changes the representation of the new request, and how it relates to the defence against attacks that split a harmful goal into harmless-looking steps.",
+        "The carry-over is a suspicion of the user inferred from actions, and it leaves the new request's representation unchanged: a few attention heads that read earlier user turns drive late-layer neurons that shift every request toward refusal, and over-refusals after real jailbreaks pass through the same site. In Llama models the same direction refuses decomposed jailbreaks, so resetting just that subspace restores harmless answers where the defence lies elsewhere, while checking the model's own output restores protection where it does not. Takeaway: a clean example of a circuit plus subspace intervention that separates a cost from a benefit sharing one internal quantity, useful as a template for targeted steering. Caveat: the abstract gives no effect sizes, so the strength of the claims needs checking in the paper."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.06676",
+      "title": "Learning to See Through Language: An Exploration of Language Modeling's Effect on Visual Representations",
+      "authors": [
+        "Mark Endo",
+        "Shiye Su",
+        "Yuhui Zhang",
+        "Serena Yeung-Levy"
+      ],
+      "affiliations": [
+        "Stanford"
+      ],
+      "url": "https://arxiv.org/abs/2612.06676",
+      "pdf_url": "https://arxiv.org/pdf/2612.06676",
+      "source": "arXiv cs.CV, accepted at NeurIPS 2026",
+      "published": "2026-12-04",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Probing multimodal LLMs against their own pre-MLLM vision encoders shows that language modeling improves visual features for semantic tasks but can hurt fine-grained geometry such as monocular depth, and that a light cross-layer adapter turns frozen MLLMs into competitive visual backbones.",
+      "summary": [
+        "It is unclear whether training on image-text data with a language-modeling objective actually improves vision or just adapts visual features to language. Answering this needs a controlled comparison with the exact vision encoder each MLLM started from.",
+        "The authors probe popular MLLM families on a broad suite of dense visual tasks (their ProbeBench) and compare each model with its pre-MLLM vision encoder. They study the effect of language-model scale, propose a lightweight adapter that combines features across MLLM layers instead of picking one layer or concatenating all, and test MLLM features on image generation and inverse dynamics modeling.",
+        "Language modeling mostly improves visual representations for semantic tasks but can degrade fine-grained geometric ones such as monocular depth, and scaling the language model consistently improves visual representation quality. No single layer is best for all tasks, and the cross-layer adapter makes frozen MLLMs competitive visual backbones whose features can outperform pre-MLLM features on the downstream applications tested. Takeaway: when using MLLM features for imaging tasks that need precise spatial detail (such as ultrasound lesion localisation), layer choice matters and semantic gains may come with geometric losses. Caveat: the abstract gives no headline numbers; the project page hosts the benchmark."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.06662",
+      "title": "COIN: Training-Free Remote-Sensing Mapping From a Few Labeled Regions via TabPFN In-Context Learning",
+      "authors": [
+        "Sha Lu",
+        "Jixue Liu",
+        "Lin Liu",
+        "Jiuyong Li",
+        "Kaylen Smith",
+        "Stefan Peters"
+      ],
+      "affiliations": [
+        "Adelaide University"
+      ],
+      "url": "https://arxiv.org/abs/2612.06662",
+      "pdf_url": "https://arxiv.org/pdf/2612.06662",
+      "source": "arXiv cs.CV, preprint",
+      "published": "2026-12-04",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "COIN turns sparse region labels into full maps by describing superpixels as table rows and labelling them with frozen TabPFN in context, reaching mean smoke F1 0.71 versus at most 0.63 for random forests, boosted trees and kNN trained on the same seeds.",
+      "summary": [
+        "Dense segmentation labels for remote sensing are expensive and fuzzy at boundaries, while an analyst can confidently mark a few regions quickly. The question is how to propagate a handful of labelled regions to a full map without training a model.",
+        "COIN splits a scene into superpixels, describes each region with a compact descriptor, and labels the remaining regions by in-context prediction with a frozen TabPFN that uses the labelled regions as context. It is tested on twelve hyperspectral smoke scenes with analyst-drawn seeds and on a six-site multispectral vegetation benchmark where region labels are simulated from dense masks, with ablations on the descriptor and context construction.",
+        "On smoke, COIN reaches a mean F1 of 0.71 against at most 0.63 for random forests, gradient-boosted trees and nearest neighbours, and wins in ten of twelve scenes. On vegetation with 1000 labelled regions per site it reaches 0.71 present-class mIoU on spatially separate test tiles versus at most 0.67, wins every site at 250 or 1000 regions, and tree ensembles given up to 44 times more regions do not close the gap on average. Takeaway for tabular FM work: recasting a few-label imaging task as region-level tabular in-context learning is a simple, training-free use of TabPFN, and the ablations show the descriptor (especially near-infrared) matters more than context construction. Caveats the authors state: small evaluation, simulated vegetation labels, and untuned baselines."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.07254",
+      "title": "Characterizing the Aesthetic Defaults of Generative Image Models",
+      "authors": [
+        "Maty Bohacek",
+        "Raina Panda",
+        "Daniel Fein",
+        "Arpita Singhal",
+        "Mark Fiore",
+        "William T. Freeman",
+        "Maneesh Agrawala"
+      ],
+      "affiliations": [
+        "Stanford",
+        "MIT",
+        "UC Davis"
+      ],
+      "url": "https://arxiv.org/abs/2612.07254",
+      "pdf_url": "https://arxiv.org/pdf/2612.07254",
+      "source": "arXiv cs.CV, preprint",
+      "published": "2026-12-04",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "LouvreSAE, a sparse autoencoder over CLIP image embeddings with about 800 interpretable aesthetic concepts, profiles the default look of 26 text-to-image generators and finds that model families are converging on a shared, photography-like aesthetic.",
+      "summary": [
+        "Text-to-image models have a recognisable default 'look' even without style instructions, but evaluations measure realism, prompt adherence or preference rather than describing what that look consists of.",
+        "The authors train LouvreSAE, an SAE over CLIP image embeddings with a vocabulary of roughly 800 interpretable aesthetic concepts such as brushwork, lighting and texture. Their LatentAesthetic protocol generates images from content-controlled, style-neutral prompts and summarises each generator as a profile over these concepts, which can be compared against reference image distributions, other models and earlier versions.",
+        "Across 26 generators released over four years, each model has a stable and distinctive profile, all are closer to lifestyle and editorial photography than to art-historical imagery, and model families are converging on a shared aesthetic. In concept checks on 120 concepts, activation levels were ordered as expected for 87.5% of concepts and top exemplars were more self-similar than a random baseline for 82.5%. Takeaway: a concept-level SAE over a frozen embedding can serve as a distribution-level measurement tool, not only for explaining single images; the paper also documents how auto-labelled SAE concepts can be confounded by correlated content. Code, weights and data are released; this is an evaluation study, so no downstream task gains are claimed."
       ],
       "score": 3
     },
     {
-      "id": "arxiv:2612.03059",
-      "title": "LLM-Assisted Exploration of Equally Good Concept Bottleneck Models",
+      "id": "arxiv:2612.07134",
+      "title": "CompactSkills: From Textual Skills to Latent Steering for LLM Agents",
       "authors": [
-        "Haosen Shi",
-        "Sichao Li",
-        "Sai Ma",
-        "Chudi Zhong"
+        "Weixuan Wang",
+        "Minghao Wu",
+        "Wei Wu"
       ],
       "affiliations": [
-        "XJTLU",
-        "University of Sydney",
-        "UNC Chapel Hill"
+        "Ant International",
+        "Alibaba Group"
       ],
-      "url": "https://arxiv.org/abs/2612.03059",
-      "pdf_url": "https://arxiv.org/pdf/2612.03059",
-      "source": "arXiv cs.AI, preprint",
-      "published": "2026-12-02",
+      "url": "https://arxiv.org/abs/2612.07134",
+      "pdf_url": "https://arxiv.org/pdf/2612.07134",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-04",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "CompactSkills compresses textual agent skills into 32 latent vectors and injects them as attention-retrieved steering updates, giving about 50x shorter skill context with slightly lower accuracy than the full skill text.",
+      "summary": [
+        "LLM agents increasingly rely on natural-language 'skills' (procedural instructions), but keeping full skill descriptions in context on every turn is costly. A compact representation that still guides behaviour would make skills cheaper to reuse.",
+        "A shared Skill Compressor maps skill-token representations to a fixed number of continuous vectors, and Skill Infusers use cross-attention from the current hidden states to retrieve steering updates from them. Both are trained to match the responses that the same frozen LLM gives with the full skill text, and compact skills are precomputed and reused across queries and steps. Evaluation covers six benchmarks and three LLM backbones.",
+        "CompactSkills improves average accuracy over using no skills and over the compared skill compression and internalisation methods. With 32 vectors per skill it compresses skill length by about 50x on average (from 12x on DocVQA to about 86x on ALFWorld) and cuts token use and time to first token, but its average accuracy is slightly below the full skill text on the three main backbones. Takeaway: learned, context-dependent steering vectors can carry procedural knowledge, a step beyond fixed single-direction steering, but they are trained modules rather than training-free edits. Caveat: the gain over the full-text upper bound is negative, so the benefit is efficiency, not accuracy."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.06589",
+      "title": "Concept Bottleneck Multimodal LLM",
+      "authors": [
+        "Balaji Darur",
+        "Kabir Jamadar",
+        "Sanjoy Chowdhury",
+        "Ponnurangam Kumaraguru"
+      ],
+      "affiliations": [
+        "IIIT Hyderabad",
+        "University of Maryland"
+      ],
+      "url": "https://arxiv.org/abs/2612.06589",
+      "pdf_url": "https://arxiv.org/pdf/2612.06589",
+      "source": "arXiv cs.CV, preprint",
+      "published": "2026-12-03",
       "topics": [
         "interpretability"
       ],
-      "tldr": "PluralCBM jointly trains several concept bottleneck models over an LLM-generated concept pool with a diversity penalty, yielding equally accurate but semantically distinct rationales that users can audit and choose between.",
+      "tldr": "CBMLLM routes each mentioned object through a single learned concept token that produces both its mask and its caption, making grounded captions inspectable and editable, and raises mask recall by 16.6 points over GLaMM on grounded conversation generation.",
       "summary": [
-        "Concept bottleneck models predict through human-readable concepts, and recent pipelines use LLMs to generate the concept vocabulary automatically. These pipelines return a single model, even though a large concept space usually supports many equally accurate models with different reasoning, which matters in high-stakes settings where users may prefer one rationale over another.",
-        "The authors build a concept pool with an LLM, filter it through a multi-gate quality audit, and then jointly train a set of concept bottleneck models with a diversity regularizer so that members rely on different concepts while staying comparably accurate, a Rashomon-set view of CBMs. They validate concept-pool coverage and validity on two text classification tasks and run case studies on four high-stakes tasks in medicine, finance and content safety.",
-        "The abstract gives no numbers; it reports that PluralCBM produces more semantically distinct decision rationales than existing baselines while staying comparably accurate, and that this lets users audit and steer model behaviour. Takeaway for interpretable-model work: training a small set of diverse, equally good concept or prototype models and showing them side by side is a cheap way to expose when an explanation is just one of many valid ones, which is relevant to anyone presenting a single prototype explanation as the model's reasoning. Caveat: text classification only, no reported accuracy figures in the abstract, and it is a preprint."
+        "Grounded multimodal LLMs output a segmentation mask for each object they mention, but nothing forces the mask (where) and the words (what) to come from the same internal evidence. Concept bottleneck models make predictions readable through concepts, but have been limited to classification over a fixed vocabulary.",
+        "CBMLLM learns a concept token for each object found in the image and uses it twice: a spatial decoder turns it into a box and mask, and the object's caption is written from the same token, so each described object can be inspected and intervened on through its concept. The authors evaluate four tasks across six benchmarks and introduce VL-Assoc, an annotation-free MLLM-judge metric that checks whether the model's links between segmented objects and written words hold up.",
+        "CBMLLM improves over prior grounded MLLMs on grounded conversation generation, multi-referring expression segmentation, region captioning and VQA; on grounded conversation generation it raises mask recall by 16.6 points over GLaMM at comparable caption quality. Takeaway for interpretable medical imaging: tying localisation and description to one inspectable token is a generative analogue of concept or prototype bottlenecks and could inform report generation that is faithful to its masks. Caveats the authors state: only object mentions pass through the bottleneck, so relations and verbs are not covered, and VL-Assoc depends on an MLLM judge."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.07865",
+      "title": "Transparent Where It Matters Most: Combining Interpretable and Black-Box AI for High-Stakes Decisions",
+      "authors": [
+        "Albert Dorador",
+        "Christophe Pérignon",
+        "Flore Sentenac"
+      ],
+      "affiliations": [
+        "HEC Paris"
+      ],
+      "url": "https://arxiv.org/abs/2612.07865",
+      "pdf_url": "https://arxiv.org/pdf/2612.07865",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-04",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "A routing scheme in which an interpretable model decides first and a tabular foundation model may only overturn adverse decisions recovers on average 53.6% of the performance gap between logistic regression and a leading tabular FM on six credit-scoring datasets.",
+      "summary": [
+        "Tabular foundation models now outperform inherently interpretable models by a wide margin, which raises the cost of insisting on full interpretability for every high-stakes decision. The authors question whether all such decisions need the same level of transparency.",
+        "They propose Adverse Decision Interpretability: decisions that deny access to resources must be inherently interpretable, while favourable ones need not be, consistent with EU and US rules on automated decision-making. This is implemented as a sequential router where an interpretable model makes the first call and a black-box tabular foundation model can overturn provisional adverse decisions but never reverse favourable ones, evaluated on six real-world credit-scoring datasets.",
+        "On average the system recovers 53.6% of the predictive-performance gap between logistic regression and a leading tabular foundation model, with minimal reliance on the black box. Takeaway for tabular FM users in regulated settings: asymmetric routing is a simple way to get much of a TabPFN-style model's accuracy while keeping every rejection explainable. Caveat: evaluation is limited to credit scoring, and the abstract does not report how the approach compares with post-hoc explanation of the foundation model itself."
+      ],
+      "score": 3
+    },
+    {
+      "id": "pmid:43137477",
+      "title": "CAMPP: A benchmark for continuous evaluation of human phenotype prediction from shotgun metagenomic data.",
+      "authors": [
+        "Netta Barak",
+        "Haimasree Bhattacharya",
+        "Francesco Asnicar",
+        "Jaeyun Sung",
+        "Nicola Segata",
+        "Moran Yassour"
+      ],
+      "affiliations": [
+        "Hebrew University of Jerusalem",
+        "University of Trento",
+        "Mayo Clinic"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43137477/",
+      "source": "Bioinformatics",
+      "published": "2026-12-04",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "A standardized benchmark for predicting human phenotypes from gut metagenomic profiles finds that TabPFN reaches the top overall ROC AUC, but Random Forest, XGBoost and SIAMCAT stay competitive.",
+      "summary": [
+        "Predicting phenotypes from shotgun metagenomic data could bring microbiome research into the clinic, yet most tools are evaluated on different datasets against few baselines. As a result, researchers keep defaulting to Random Forest without clear evidence about newer methods.",
+        "The authors build CAMPP, a continuously updated benchmark with diverse phenotype-prediction tasks from gut metagenomic data and access to raw sequencing data. They systematically evaluate existing tools on taxonomic profiles and metabolic pathway features, including the tabular foundation model TabPFN and classic machine-learning methods.",
+        "TabPFN reaches the top overall ROC AUC, while Random Forest, XGBoost and SIAMCAT remain competitive and simpler to use; the benchmark also shows that microbiome phenotype prediction is still hard. Takeaway for tabular FM work: another independent, peer-reviewed benchmark where TabPFN leads on high-dimensional biological tables, though by margins that do not clearly dominate tree ensembles. The abstract gives no numeric AUCs; the leaderboard and code are public."
+      ],
+      "score": 3
+    },
+    {
+      "id": "pmid:43146204",
+      "title": "Differential diagnosis of benign and malignant prostate lesions: a Shapley-interpretable radiomics model based on multiparametric ultrasound and clinical data.",
+      "authors": [
+        "Xue-Ying Dong",
+        "Hao-Nan Chang",
+        "Zhen-Ya Piao",
+        "Rao Ma",
+        "Si-Ying Wang",
+        "Xin Zhang",
+        "Qing-Zhuo Zhao",
+        "Xian-Li Zhou"
+      ],
+      "affiliations": [
+        "Second Affiliated Hospital of Harbin Medical University"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43146204/",
+      "source": "Quantitative Imaging in Medicine and Surgery",
+      "published": "2026-12-07",
+      "topics": [
+        "prostate_us"
+      ],
+      "tldr": "Combining TRUS radiomics with shear-wave elastography, contrast-enhanced ultrasound and clinical predictors gave a benign-vs-malignant prostate model with AUC 0.990 (0.922 in validation), explained with SHAP; peripheral-zone radiomics outperformed whole-gland radiomics.",
+      "summary": [
+        "Ultrasound-guided biopsy is still how prostate cancer is diagnosed, and shear-wave elastography (SWE) and contrast-enhanced ultrasound (CEUS) help separate benign from malignant lesions. The study asks whether combining these with radiomics and clinical data in an explainable model can improve diagnosis and identify high-grade cancer.",
+        "This retrospective single-hospital study included 459 biopsy-proven patients who had TRUS, SWE and CEUS. Radiomics features were extracted from the whole prostate and the peripheral zone and compared across machine-learning algorithms, logistic regression selected independent multimodal and clinical predictors, and combined models for benign versus malignant and for high-grade cancer were assessed with ROC, decision curves, calibration and SHAP.",
+        "Independent predictors were age, PSA density, SWE and three CEUS timing/intensity parameters. Peripheral-zone radiomics beat whole-gland radiomics (AUC 0.969 vs 0.909), and the multiparametric ultrasound radiomics clinical model (AUC 0.990) beat the radiomics-only (0.969) and radiomics-clinical (0.976) models, with validation AUCs of 0.922 vs 0.883 and 0.869. Takeaway for prostate ultrasound work: zone-specific features and SWE/CEUS add signal over B-mode alone, useful context for multimodal or prototype models, though SHAP over handcrafted radiomics is a much weaker form of interpretability than case-based reasoning. Caveats: retrospective, single institution, no external cohort, and the near-perfect training AUC suggests optimism."
       ],
       "score": 3
     }
