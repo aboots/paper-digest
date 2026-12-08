@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T06:06:20-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.09163",
+      "title": "Auditing Privacy Leakage in Tabular Foundation Model Embeddings",
+      "authors": [
+        "Xun Wang",
+        "Adam Dziedzic",
+        "Michael Backes",
+        "Franziska Boenisch"
+      ],
+      "affiliations": [
+        "CISPA"
+      ],
+      "url": "https://arxiv.org/abs/2612.09163",
+      "pdf_url": "https://arxiv.org/pdf/2612.09163",
+      "source": "arXiv cs.CR, accepted at NeurIPS 2026",
+      "published": "2026-12-05",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "Embeddings from tabular foundation models are not a privacy-safe stand-in for raw rows: a sequential 'Cascade Probing' attack recovers 65-95% of sensitive attributes from embeddings alone across TabPFN, TabDPT, Mitra and TabICL, and knowing one attribute sharply raises recovery of the rest.",
+      "summary": [
+        "Tabular foundation models produce context-aware row embeddings that are increasingly stored, shared and reused for retrieval, clustering and data exchange between institutions, often on the assumption that they hide the raw record. How much attribute-level information these embeddings actually carry has not been measured systematically.",
+        "The authors audit embeddings by asking how well sensitive attributes can be recovered given an embedding and varying amounts of side information. They propose Cascade Probing, which recovers attributes one after another so that dependencies between attributes are exploited, and compare it with joint probing and optimization-based inversion. The study covers four TabFMs (TabPFN, TabDPT, Mitra, TabICL) and ten datasets, and tests defenses such as noise injection, PCA and knowledge distillation.",
+        "Even with no side information, 65-95% of sensitive attributes are recoverable from embeddings, and Cascade Probing clearly beats the joint-probing and inversion baselines. They also find a 'Privacy Cliff': revealing a single known attribute sharply increases recoverability of all remaining ones, across architectures and domains, and the standard transformations tested do not remove it. Takeaway for tabular FM work: if you export or cache TabPFN-style embeddings (for example for clinical tables or downstream SSL), treat them as sensitive data, and cascade probing is a reusable diagnostic for what an embedding encodes. The abstract gives no formal privacy guarantee or fix; it argues that formal techniques are still needed. Code is released."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2612.08429",
+      "title": "Activation Steering Is a Data Problem",
+      "authors": [
+        "Konstantin Garov",
+        "Kamalika Chaudhuri"
+      ],
+      "affiliations": [
+        "UC San Diego"
+      ],
+      "url": "https://arxiv.org/abs/2612.08429",
+      "pdf_url": "https://arxiv.org/pdf/2612.08429",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-04",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Across 144 target behaviors on three models, the contrastive data used to build a steering vector matters more than the extraction algorithm; demonstration pairs beat instruction data, and one well-built demonstration pair can outperform a whole instruction dataset.",
+      "summary": [
+        "Activation steering adds a precomputed vector to a model's activations, and that vector is derived from activations on example data. Prior work has mostly treated getting a good steering vector as an algorithmic problem over a fixed dataset, leaving the role of the data itself largely unexamined.",
+        "The authors vary the data used to extract steering vectors (for example data that demonstrates a behavior versus data that instructs the model to show it, dataset size, and quality) and compare this against varying the extraction algorithm. The evaluation covers 144 target behaviors across three models.",
+        "Data choice has a larger effect on the resulting steering vector than the extraction algorithm. Demonstration data yields more effective vectors than instruction data, and neither more data nor a more sophisticated algorithm makes up for poor data quality: a single well-constructed demonstration pair outperforms an entire instruction dataset. Takeaway for steering-geometry studies: control and report the contrastive prompt design before comparing extraction methods, since differences between diff-of-means variants may be swamped by data effects. The abstract does not name the three models or give effect sizes; code is released."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2612.08545",
+      "title": "Counterfactual Concept Edits for Grounded Analysis of Representations and Steering in Vision Models",
+      "authors": [
+        "Vladimir Zaigrajew",
+        "Maximilian Dreyer",
+        "Marcin Jachmann",
+        "Wojciech Samek",
+        "Przemysław Biecek"
+      ],
+      "affiliations": [
+        "Warsaw Univ. of Technology",
+        "Fraunhofer HHI",
+        "TU Berlin"
+      ],
+      "url": "https://arxiv.org/abs/2612.08545",
+      "pdf_url": "https://arxiv.org/pdf/2612.08545",
+      "source": "arXiv cs.CV, preprint",
+      "published": "2026-12-05",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Using verified single-concept image counterfactuals as ground truth, the authors show that a concept in vision models (CLIP, DINOv2, SigLIP) lives in the direction of the activation shift, which varies per image, so a proximity-weighted 'Local DiffMean' beats global steering vectors and matches a trained MLP.",
+      "summary": [
+        "Steering vision foundation models to add or remove a concept (for example to remove spurious features) is unreliable: an intervention can work on some images and do nothing or harm others. Diagnosing this is hard because there is no ground truth for what the correctly steered representation of an image should be.",
+        "The authors introduce the Visual Minimal Concept Editing (VMCE) protocol, which uses instruction-based image editing models plus sampling and verification to create counterfactual images that differ from the original in exactly one defined concept. They build a counterfactual dataset from CelebA, analyze the activation shifts between images and counterfactuals in CLIP, DINOv2 and SigLIP, and propose Local DiffMean, which weights per-sample shift directions by their proximity to the input.",
+        "A concept is carried by the direction, not the magnitude, of the image-to-counterfactual shift, and that direction depends on the source image, so no single steering vector captures it. Local DiffMean has no learned parameters yet matches a gradient-trained MLP and outperforms all other evaluated steering methods. At intermediate layers concepts are already linearly decodable from the CLS or pooled token, but even ground-truth directions barely change the output because later layers largely undo the intervention. Takeaway: for steering in vision or medical imaging encoders, test input-dependent (local) directions and check whether downstream layers cancel the edit; linear decodability alone does not imply steerability. Results are on a CelebA-based dataset, so transfer to other domains is untested in the abstract."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2612.10211",
+      "title": "Finite-Sample Feature Recovery and Gradient-Aligned Activation Steering of Personas",
+      "authors": [
+        "Prajjwal Bhattarai",
+        "Tuka Alhanai"
+      ],
+      "affiliations": [
+        "NYU",
+        "NYU Abu Dhabi"
+      ],
+      "url": "https://arxiv.org/abs/2612.10211",
+      "pdf_url": "https://arxiv.org/pdf/2612.10211",
+      "source": "arXiv cs.AI, preprint",
+      "published": "2026-12-07",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "A theory of when a finite-sample diff-of-means steering vector recovers the true feature direction under superposition, plus a practical fix: projecting the mean logit gradient onto the top principal subspace of contrastive differences gives persona steering vectors that beat diff-of-means.",
+      "summary": [
+        "Rank-1 steering or persona vectors are cheap but unreliable, and their efficacy varies a lot across concepts and layers. One hypothesis is that this depends on how cleanly the vector can be estimated from noisy activations, but the claim has not been made precise.",
+        "The authors theoretically characterize when a finite-sample difference-of-means vector is 'recovered', meaning it has positive cosine similarity with a target feature direction, under a linear feature-superposition model. Empirically they use multiple-choice logit gradients as proxies for the target feature directions, measure alignment with the steering vector on 26 persona datasets, and build a new vector by projecting the mean logit gradient onto the top principal subspaces of centered contrastive activation differences.",
+        "Positive alignment between the empirical steering vector and the logit gradients predicts steerability across the 26 persona datasets, and the gradient-projected vector outperforms standard difference-in-means. Takeaway for steering-geometry work: gradient alignment is a cheap per-concept, per-layer diagnostic of whether a diff-of-means vector will steer, and it fits with other recent results that predictive directions and causal directions differ. The abstract gives no effect sizes or model names, so check the paper before reusing the method."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.11158",
+      "title": "Where, When, and How to Steer Diffusion Language Models",
+      "authors": [
+        "Simone Petruzzi",
+        "Maximo Rulli",
+        "Asia Beatrice Uboldi",
+        "André F. T. Martins",
+        "Simone Scardapane",
+        "Giuseppe Attanasio"
+      ],
+      "affiliations": [
+        "Sapienza Univ. of Rome",
+        "IST Lisbon"
+      ],
+      "url": "https://arxiv.org/abs/2612.11158",
+      "pdf_url": "https://arxiv.org/pdf/2612.11158",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-07",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "A systematic study of where, when and how to steer diffusion language models finds that intervening on prompt tokens carries most of the effect, steering strength can stay flat across denoising steps, and a learned strength matches or beats a grid-searched constant.",
+      "summary": [
+        "Diffusion language models generate by unmasking tokens over many denoising steps, so steering them requires choosing where to intervene (prompt, committed or masked tokens), when (which step) and how (direction and strength). Prior work fixed or tested these choices in isolation under different protocols, so it is unclear which matters most.",
+        "The authors adapt contextual linear activation steering (CLAS) to diffusion LMs, learning the steering strength from hidden states via masked denoising, with one recipe per task, model and region so that regions and schedules can be compared without retuning. They evaluate on two diffusion LM families and four tasks and compare with three published methods.",
+        "Prompt tokens carry most of the steering effect, the strength is flat along the denoising trajectory (reading after part of the response is committed is enough), and the learned strength matches or beats a constant tuned by grid search. The resulting configuration matches or outperforms the three published methods in most conditions. Takeaway: when moving steering to non-autoregressive generators, start with prompt-token interventions and a learned rather than hand-tuned strength. The abstract gives no numeric gains and covers only two model families."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.08258",
+      "title": "Geometry and Causal Effects of Truth Directions During Roleplay",
+      "authors": [
+        "Elliot Nelson",
+        "Derek Shiller"
+      ],
+      "affiliations": [
+        "Future Impact Group",
+        "Eleos AI Research"
+      ],
+      "url": "https://arxiv.org/abs/2612.08258",
+      "pdf_url": "https://arxiv.org/pdf/2612.08258",
+      "source": "arXiv cs.AI, preprint",
+      "published": "2026-12-04",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "In Qwen3-32B and Llama-3.3-70B, truth directions during roleplay lie mostly in a 2D plane: a 'planned-output' axis that causally controls the answer and a 'conflict' axis active when a character's stance is false, so truth probes can partly be reading the upcoming answer rather than truth itself.",
+      "summary": [
+        "When a language model roleplays a character, it may represent the character's beliefs separately from a role-independent notion of truth, which complicates the interpretation of truth probes. It is unclear what late-layer truth directions actually encode in that setting.",
+        "The authors build prefilled user-assistant dialogs where a speaker defends or criticizes a belief system that makes false claims, followed by a forced-choice question chosen so that the character's stance is decorrelated from truth. In Qwen3-32B and Llama-3.3-70B-Instruct they compute difference-in-means truth directions under different conditions, analyze their geometry, use Jacobian lens readouts, and run patching and ablation experiments; they also train logistic regression probes.",
+        "Late-layer diff-of-means truth directions lie largely in a two-dimensional plane. A primary 'planned-output' axis tracks and causally controls the answer the model is about to give, and probe accuracy saturates where the answer is consolidated onto it; a secondary 'conflict' axis is active only when the character's stance is false, and patching along it flips a small fraction of answers over a narrow band of layers. Logistic regression probes find a different direction, largely outside this plane, that mixes multiple features and transfers only partly to other belief holders. Takeaway for probing and steering work: diff-of-means and logistic-regression directions can capture different things, and a high-accuracy 'truth' probe may mostly reflect the planned output, so causal tests are needed. Code and data are released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.07896",
+      "title": "Sparse Autoencoder Features Causally Influence Active-Site Token Predictions",
+      "authors": [
+        "Amartya Hatua",
+        "Ashley Nicole Babjac",
+        "Adrienne Hoarfrost"
+      ],
+      "affiliations": [
+        "Fidelity Investments",
+        "BOKU Vienna",
+        "Univ. of Georgia"
+      ],
+      "url": "https://arxiv.org/abs/2612.07896",
+      "pdf_url": "https://arxiv.org/pdf/2612.07896",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-04",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "In the ESM-2 protein language model, enzyme-function information peaks at an intermediate layer, and a TopK SAE there finds EC-specific features that localize to active sites (top 5% of activations in 97.1% of cases) and whose ablation selectively hurts active-site predictions.",
+      "summary": [
+        "Protein language models encode rich functional information, but how it is organized internally and whether specific features causally drive predictions is unclear. This is a useful test bed for whether SAE features are causal rather than only correlational.",
+        "The authors study enzyme-function representations in ESM-2 with layer-wise probing, then train a TopK sparse autoencoder on the most informative layer and test the recovered features with causal ablations against matched random controls.",
+        "Functional information peaks at an intermediate layer rather than the final one. The SAE recovers enzyme-class-specific features that strongly localize to annotated active sites, with active-site residues in the top 5% of feature activations in 97.1% of cases, and ablating these features selectively degrades active-site predictions while random controls do not. Takeaway: the probe-then-SAE-then-matched-random-ablation pipeline is a clean template for showing SAE features are causal in a domain model, and the intermediate-layer result is a reminder to pick SAE layers by probing rather than defaulting to the last layer. The study covers one model family and one functional task."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.09835",
+      "title": "Words as Coordinates: Replacing Sparse Autoencoders with Counterfactual Lexical Bases",
+      "authors": [
+        "Kaixiang Shu"
+      ],
+      "affiliations": [
+        "Independent researcher"
+      ],
+      "url": "https://arxiv.org/abs/2612.09835",
+      "pdf_url": "https://arxiv.org/pdf/2612.09835",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-06",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "Counterfactual Lexical Bases build named, zero-training dictionaries from word-replacement activation shifts and, by the author's measures, beat Gemma Scope and Llama Scope SAEs on 581/600 reconstruction and language-modeling comparisons; a bold single-author claim worth checking.",
+      "summary": [
+        "Sparse autoencoders need large training runs and then post-hoc labeling of features, and their features are not natively named. The author asks whether a named coordinate system can be built directly from the model without training.",
+        "Replacing individual words in natural text induces layerwise hidden-state directions that generalize to unseen contexts and causally steer predictions in GPT-2 Small, Gemma-2-2B and Llama-3.1-8B. The Counterfactual Lexical Basis (CLB) averages these same-position word-replacement shifts by word and source role across layers, using a frozen model in forward mode only, and encodes new states as sparse signed combinations of these named directions. It is compared with 20 public Gemma Scope and Llama Scope checkpoints and with 3-seed residual SAEs on GPT-2.",
+        "CLBs win 581/600 reconstruction and language-modeling comparisons against the public SAEs, sweep 120/120 across four Gemma depths using 8,192 articles (0.003% of Gemma Scope's tokens), and beat GPT-2 residual SAEs on 71/72 disambiguation panels under matched conditions. Full-code swaps on Gemma L24 and Llama L30 reproduce 78.7% to 82.3% of true-residual flips at over 99.6% precision. Takeaway: word-anchored counterfactual directions are a cheap, labeled baseline to compare SAE features against, and the paper reports SAE features being more concentrated across words. Caveats: single independent author, preprint, and reconstruction wins do not by themselves show the basis captures non-lexical concepts; code is linked in the paper."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.11290",
+      "title": "Post-Answer Rumination, Not Long Reasoning: Same-Trace Steering for Large Reasoning Models",
+      "authors": [
+        "Yee Zhing Liew",
+        "Anwar P. P. Abdul Majeed",
+        "Andrew Huey Ping Tan"
+      ],
+      "affiliations": [
+        "Xi'an Jiaotong-Liverpool Univ.",
+        "Univ. of Liverpool",
+        "Sunway Univ."
+      ],
+      "url": "https://arxiv.org/abs/2612.11290",
+      "pdf_url": "https://arxiv.org/pdf/2612.11290",
+      "source": "arXiv cs.AI, accepted at AAAI 2027 (Main Track)",
+      "published": "2026-12-07",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "RIFT is a training-free steering direction learned from same-trace contrasts between post-answer 'rumination' and natural finalization; it shortens reasoning-model outputs while keeping or improving accuracy in most settings, with savings concentrated after the answer stabilizes.",
+      "summary": [
+        "Large reasoning models often keep verifying after their answer has stabilized, wasting tokens. Generic efficiency methods that compress reasoning can also cut the productive part of the reasoning along with this redundant tail.",
+        "RIFT learns an aggregated steering direction from contrasts within the same trace between rumination after the answer and natural finalization, which reduces between-trace variation from task and answer content. It is applied at inference without training and evaluated across models and reasoning domains, with a phase-level analysis of where token savings occur.",
+        "RIFT shortens generations while preserving or improving accuracy in most settings, and the savings are concentrated after answer stabilization while productive reasoning is largely preserved. Takeaway for steering work: building contrasts within the same trace is a simple way to cancel content confounds in diff-of-means vectors, and could be reused for other behavior-phase directions. The abstract gives no numbers, model names or failure cases, so the size of the gains needs checking in the paper."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.08752",
+      "title": "Federated Learning vs TabPFN: Does Data Federation Still Add Value for Rare Clinical Outcomes?",
+      "authors": [
+        "Piter Nicolaas",
+        "Naman Goel"
+      ],
+      "affiliations": [
+        "Univ. of Amsterdam",
+        "Univ. of Oxford"
+      ],
+      "url": "https://arxiv.org/abs/2612.08752",
+      "pdf_url": "https://arxiv.org/pdf/2612.08752",
+      "source": "arXiv cs.LG, preprint (4-page short paper)",
+      "published": "2026-12-05",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "On four clinical datasets with artificially lowered prevalence, a hospital running TabPFN on its own data handles rarity better than local classical models but still does not match federated logistic regression or XGBoost when federation helps.",
+      "summary": [
+        "Federated learning lets hospitals train on pooled data, but federations are costly to set up and carry residual privacy risk. Tabular foundation models such as TabPFN perform well on small datasets, raising the question of whether a single site using TabPFN alone can match a federation.",
+        "The authors compare local TabPFN against local and federated logistic regression and XGBoost on four clinical datasets. To mimic rare diseases, they artificially reduce disease prevalence to several rarity levels.",
+        "TabPFN handles low prevalence better than the classical local models, but it does not match federated performance in settings where federation clearly improves over local models, and federation becomes more valuable as positives get rarer. Takeaway for tabular FM work on small clinical cohorts: in-context priors do not replace more positive examples, which supports using unlabeled or pooled data alongside TabPFN-style models. Caveats: a 4-page study with four datasets and simulated rarity, and the abstract gives no metric values."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.11450",
+      "title": "Rethinking Tabular Foundation Models for Decision Making with Enterprise Data: Ontology Renormalization for Transferable Representations",
+      "authors": [
+        "Joongyeub Yeo",
+        "Christopher T. Symons"
+      ],
+      "affiliations": [
+        "Lirio"
+      ],
+      "url": "https://arxiv.org/abs/2612.11450",
+      "pdf_url": "https://arxiv.org/pdf/2612.11450",
+      "source": "arXiv cs.LG, NeurIPS 2026 Workshop (PTA: From Pretrained Representations to Acting Agents)",
+      "published": "2026-12-07",
+      "topics": [
+        "tabular_ssl"
+      ],
+      "tldr": "Mapping heterogeneous enterprise tables into a fixed set of objective-aligned feature groups and pretraining a grouped tabular JEPA (GT-JEPA) gives a frozen backbone that improves cross-program engagement ranking over the same encoder without SSL.",
+      "summary": [
+        "Enterprise tables are private, fragmented across clients and units, and have heterogeneous, often non-overlapping schemas, so general tabular foundation models cannot be trained on them and transfer between tables is hard. New programs also face cold-start and sparse feedback.",
+        "The authors propose ontology renormalization: each row is mapped into a fixed set of G persistent, objective-aligned groups instead of forcing a shared feature vocabulary. They pretrain a tabular backbone with a self-supervised grouped tabular JEPA (GT-JEPA) and evaluate in healthcare engagement with leave-one-program-out testing, a frozen backbone and label-only holdout.",
+        "On proprietary program tables, GT-JEPA improves engagement-propensity ranking compared with the same grouped encoder trained without SSL, suggesting the representation transfers across programs with different schemas and clients. Takeaway for tabular SSL: JEPA-style latent prediction over semantically grouped features is one way to share a backbone across mismatched schemas. Caveats: workshop paper, proprietary data only, a single in-house baseline, and no numbers in the abstract."
+      ],
+      "score": 3
+    }
+  ]
+}
