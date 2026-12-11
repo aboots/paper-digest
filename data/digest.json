@@ -1,239 +1,265 @@
 {
-  "date": "2026-12-10",
-  "generated_at": "2026-12-10T06:18:42-07:00",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T06:14:51-07:00",
   "papers": [
     {
-      "id": "pmid:43161175",
-      "title": "Artificial intelligence-assisted multiparametric ultrasound versus MRI to detect prostate cancer (PCAVISION): a prospective, multicentre, paired, non-inferiority, diagnostic study in the Netherlands",
+      "id": "arxiv:2612.08673",
+      "title": "Revisiting Activation Steering Through an Optimization Lens",
       "authors": [
-        "Daniel L van den Kroonenberg",
-        "Stijn M van den Bosch",
-        "Auke Jager",
-        "Johannes B Reitsma",
-        "Arnoud W Postema",
-        "Giorgio Brembilla",
-        "Iztok Caglic",
-        "Henricus P J Raat",
-        "Maarten de Rooij",
-        "Francesco Giganti",
-        "John B W Rietbergen",
-        "Martijn B Busstra",
-        "Paul J M Kil",
-        "Jos J Immerzeel",
-        "Sybren P Rynja",
-        "Jan W Mazel",
-        "Alexandra S Bruins Slot",
-        "Leonor J Cools Paulino Pereira",
-        "Harm H E van Melick",
-        "Massimo Mischi",
-        "Harrie P Beerlage",
-        "Jorg R Oddens"
+        "Ryan T. Z. Lee",
+        "Hieu M. Vu",
+        "Dung Viet Nguyen",
+        "Noelle Y. L. Wong",
+        "Lei Zhang",
+        "Dipti Srinivasan",
+        "Linh Duy Tran",
+        "Tan Minh Nguyen"
       ],
       "affiliations": [
-        "Amsterdam UMC",
-        "Eindhoven University of Technology",
-        "UMC Utrecht"
+        "National University of Singapore",
+        "FPT Software Japan"
       ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43161175/",
-      "source": "The Lancet Digital Health (doi:10.1016/j.landig.2026.101076)",
-      "published": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.08673",
+      "pdf_url": "https://arxiv.org/pdf/2612.08673",
+      "source": "arXiv cs.LG (NeurIPS 2026)",
+      "published": "2026-12-05",
       "topics": [
-        "prostate_us"
+        "steering"
       ],
-      "tldr": "In a prospective multicentre paired trial of 352 biopsy-naive men, AI-analysed multiparametric ultrasound found ISUP>=2 cancer in 24.4% vs 26.4% for MRI (difference -2.0%, 95% CI -6.1 to 2.1), so non-inferiority was not shown, though higher-grade (ISUP>=3) detection stayed within the margin.",
+      "tldr": "Treating layerwise difference-in-means directions as gradients and accumulating them with momentum (Momentum Steering) gives stronger refusal-direction steering, e.g. raising Gemma2-9B-Instruct jailbreak attack success from under 10% to over 30%.",
       "summary": [
-        "MRI-targeted biopsy is the standard pathway for finding clinically significant prostate cancer, but MRI capacity and cost limit access. Ultrasound is already at the bedside during biopsy, so an AI reading of multiparametric ultrasound (mpUS) could be a cheaper alternative, but it had not been tested head-to-head against MRI in a prospective trial.",
-        "PCAVISION is a prospective, multicentre, paired non-inferiority diagnostic study (NCT06281769) in biopsy-naive men referred for MRI. Every participant had both MRI and AI-assisted mpUS, each modality flagged lesions independently, and targeted biopsies (three cores per lesion, up to two lesions per modality) were taken from both. The primary endpoint was ISUP grade >=2 detection with a -5% non-inferiority margin; secondary endpoints included cribriform/intraductal disease, ISUP>=3, ISUP 1, and safe biopsy omission.",
-        "Of 467 enrolled men, 115 were excluded from the primary analysis, 94 of them for mpUS-related problems, leaving 352 paired cases. ISUP>=2 detection was 24.4% for mpUS vs 26.4% for MRI (lower CI bound -6.1%, past the -5% margin), while ISUP>=3 was 16.8% vs 17.1% and cribriform/intraductal disease 19.0% vs 20.1%, both within the margin; mpUS gave 11.6% more benign biopsies and could safely omit biopsy in 74% of mpUS-negative vs 91% of MRI-negative cases. Takeaway for prostate ultrasound AI: this is rare prospective, paired evidence that AI-read ultrasound approaches MRI for higher-grade disease, but the 20% mpUS acquisition-failure rate and the weaker negative predictive value are the practical gaps that image-quality control and better negatives must close. Caveat: the study was funded in part by Angiogenesis Analytics, and the AI system details are not described in the abstract."
+        "Most activation steering methods build steering vectors from the difference between mean activations on contrastive prompts, computed separately at each layer. Because layers in deep LLMs are coupled, treating each layer independently can produce unstable or weak directions, especially in deeper models or for fine-grained control.",
+        "The authors reinterpret difference-in-means directions as gradients of an underlying optimization problem and borrow momentum from accelerated optimization. Momentum Steering has a non-causal variant that accumulates difference-in-means signals across layers in a momentum buffer, and a causal (sequential) variant in which the statistics of later layers depend on the momentum directions already applied. It plugs into existing frameworks such as Angular Steering, ActAdd and Directional Ablation, and is tested on jailbreaking (refusal removal) across several LLM families, with tinyBenchmarks checking general utility.",
+        "Momentum and Adam-style variants beat the plain difference-in-means baseline in most configurations; on Gemma2-9B-Instruct the baseline attack success rate is below 10% while both exceed 30%, and on a more strongly safety-aligned Gemma2-9B-Instruct all configurations clearly beat a baseline below 2%. Sequential steering adds further gains, e.g. on Qwen2.5-7B-Instruct raising ASR from 75.96% and 78.85% to 84.62% and 88.46%, while tinyBenchmark scores stay close to the baseline. Takeaway for steering work: the way a direction is aggregated across layers matters as much as the per-layer statistic, and a momentum buffer over layerwise mean differences is a cheap drop-in to test against plain mean-difference vectors. The authors note the gains are inconsistent across model families and sensitive to the momentum coefficient beta, which needs per-model tuning; code is released."
       ],
       "score": 5
     },
     {
-      "url": "https://arxiv.org/abs/2612.15310",
-      "pdf_url": "https://arxiv.org/pdf/2612.15310",
-      "id": "arxiv:2612.15310",
-      "title": "Activation Steering and the Dynamics of Language Model Sampling",
+      "id": "arxiv:2612.11190",
+      "title": "Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning",
       "authors": [
-        "Magamed Taimeskhanov",
-        "Damien Garreau"
+        "Vignesh Kothapalli",
+        "Vid Kocijan",
+        "Abdullah Alchihabi",
+        "Aaron Zolnai-Lucas",
+        "Rishabh Ranjan",
+        "Myunghwan Kim",
+        "Matthias Fey",
+        "Jure Leskovec"
       ],
       "affiliations": [
-        "University of Würzburg"
+        "Stanford University",
+        "NVIDIA"
       ],
-      "source": "arXiv cs.LG (preprint)",
-      "published": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.11190",
+      "pdf_url": "https://arxiv.org/pdf/2612.11190",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-07",
       "topics": [
-        "steering"
+        "tabular_fm"
       ],
-      "tldr": "A theory of mean-difference activation steering: token frequencies of a steered generation follow a deterministic ODE, which predicts a critical 'effective strength' above which the target behaviour appears and shows that very large steering always degrades text in the limit.",
+      "tldr": "TLP projects a tabular encoder's row embeddings into an LLM so predictions can use both the labeled rows and textual domain descriptions, cutting error versus either component on 31 classification tasks and giving a 10-20% relative AUROC lift on binary tasks with fewer than 32 context rows.",
       "summary": [
-        "Activation steering with contrastive mean-difference vectors is widely used, but practitioners pick the steering coefficient by trial and error and there is no theory of how adding a direction to the residual stream changes the text that gets sampled.",
-        "The authors represent a generated document by its empirical token-frequency vector and show that its evolution during sampling is well approximated by a deterministic ordinary differential equation. For a one-layer transformer without positional encoding they derive the ODE explicitly with a non-asymptotic approximation bound, and analyse how the ODE equilibria (the limiting token frequencies) move as steering strength grows.",
-        "The analysis predicts that sufficiently large steering strength always degrades sample quality in the long-document limit, and that, depending on the direction, there is a critical threshold (the effective strength) above which the target behaviour emerges. The predictions are validated on a one-layer GPT-like model; the abstract reports no numbers and no experiments on real LLMs. Takeaway for steering-geometry work: it gives a principled reason to expect a window between an onset threshold and a degradation regime, which is worth measuring explicitly when sweeping coefficients, but the theory is only proven for a toy one-layer setting."
+        "Tabular prediction rarely relies on the table alone: column descriptions, task definitions and expert notes often carry useful signal. Existing approaches either ignore this text and learn only statistical patterns, or serialize rows into text for an LLM, which scales poorly and loses the strength of native tabular models.",
+        "Tabular-Language Predictor (TLP) encodes query rows with a tabular encoder, projects those embeddings into the LLM input space, and conditions them on external textual information before predicting. It is trained end to end with a synthetic alignment recipe that pairs synthetic tables with textual descriptions and labeling rules. Evaluation covers 31 classification tasks across context sizes from 2 to 8,192 rows, plus tests of new capabilities such as predicting classes unseen in the context and using query-specific text.",
+        "TLP consistently reduces error relative to both its tabular encoder and its language/decision model components across the tested context sizes, and on binary classification with under 32 context rows it gives a 10-20% relative AUROC lift over the LLM- or TFM-based approach, with some tasks above 50%. Takeaway for tabular foundation model work: keeping labeled rows in a native tabular encoder while feeding only the descriptive text to the LLM is a workable way to inject domain knowledge without serializing large tables. Limitations stated by the authors: classification only (no regression), one table at a time, weak prediction of unseen classes because that relies on a 4B-parameter LLM, and the evaluation had to supply its own context text. Code is released by NVIDIA."
       ],
       "score": 4
     },
     {
-      "url": "https://arxiv.org/abs/2612.14954",
-      "pdf_url": "https://arxiv.org/pdf/2612.14954",
-      "id": "arxiv:2612.14954",
-      "title": "Steering by Osmosis: Implicit LLM Behavior Steering through Context",
+      "id": "arxiv:2612.17128",
+      "title": "Natural Emergence of Cross-Modal Features in VLM Residual Streams",
       "authors": [
-        "Zhanzhi Lou",
-        "Xijia Lou",
-        "Yilei Jiang",
-        "Qian Wang",
-        "Hui Chen",
-        "Bryan Hooi",
-        "See-Kiong Ng"
+        "Zelal Çiçek Taçyıldız Öztürk",
+        "Ruben Härle",
+        "Antonia Wüst",
+        "Kristian Kersting"
       ],
       "affiliations": [
-        "National University of Singapore",
-        "UW–Madison"
+        "TU Darmstadt",
+        "hessian.AI",
+        "DFKI"
       ],
-      "source": "arXiv cs.CL (preprint)",
-      "published": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.17128",
+      "pdf_url": "https://arxiv.org/pdf/2612.17128",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-10",
       "topics": [
-        "steering"
+        "sae"
       ],
-      "tldr": "Greedily choosing 5-10 innocuous-looking in-context examples that push activations along a trait's persona vector induces hallucination, sycophancy, 'evil' or humour, beating baselines in 15 of 16 settings by 25.5 points on average while looking unrelated to the trait.",
+      "tldr": "Standard Top-K sparse autoencoders recover features that respond to the same object category in both image patches and caption tokens, for over 90% of categories in every one of seven VLMs, and steering along such a decoder direction makes the model mention that category in images that lack it.",
       "summary": [
-        "Training data is known to shape LLM behaviour in ways that go beyond its literal content. The question here is whether the same hidden effect can happen at inference time: can general-purpose, semantically unrelated in-context examples quietly steer a model toward a trait?",
-        "The authors build contexts by greedily adding request-response pairs from general data that maximally shift the model's activations along a trait's persona vector, accounting for interactions with examples already chosen. They test four models and four traits (hallucination, evil, sycophancy, humour) and compare against random, semantic-retrieval and per-example scoring baselines, and check whether an LLM judge flags the contexts as steering instructions.",
-        "Contexts of typically 5-10 examples produce strong behaviour shifts and beat the baselines in 15 of 16 settings, by 25.5 points on average on a 0-100 scale, while having low semantic similarity to the trait and not being flagged by the judge. The effect appears to come from non-additive interactions between examples and transfers across model families and to models up to 235B parameters. Takeaway for steering work: activation-space persona directions can be used as an objective for selecting inputs, giving a black-box-transferable form of steering and a warning that context audits based on reading text miss such effects. Code is released."
+        "Vision-language models mix image and text tokens in one residual stream, but it is not clear whether a concept is stored in the same internal direction regardless of modality. If shared directions exist, they would give interpretable units for analyzing and intervening on multimodal models.",
+        "The authors train standard Top-K reconstruction-only SAEs on VLM residual streams and introduce an annotation-grounded evaluation that scores each latent's visual and textual category selectivity separately, using human-annotated bounding boxes and captions. They evaluate seven models from three families, including instruction-tuned and pretrained checkpoints, on three datasets, and test steering along selected decoder directions and downstream use of the latents.",
+        "In every model, cross-modal features are found for over 90% of the object categories in each dataset, and SAE latents recover them even in models trained on a single modality. Steering along a selected decoder direction biases the model to mention its category in images that lack it, and decision trees on the sparse latents can predict labels defined by Boolean rules over object categories. Takeaway for SAE work: a simple reconstruction-only SAE can surface shared multimodal directions, and the separate image-side and text-side selectivity scores are a reusable way to check whether a feature is truly cross-modal. Limitations: evaluation is restricted to annotated object categories and explicit lexical matches in captions, SAEs are trained at one late layer per model, and zero-ablating a direction rarely removes its category even though steering with it works."
       ],
       "score": 4
     },
     {
-      "url": "https://arxiv.org/abs/2612.14485",
-      "pdf_url": "https://arxiv.org/pdf/2612.14485",
-      "id": "arxiv:2612.14485",
-      "title": "A Spatially Composable Visual Magnitude Direction Enables Causal Control of Quantity Decisions in Vision-Language Models",
+      "id": "arxiv:2612.16903",
+      "title": "Probe Hygiene: Same Hidden States, Opposite Probe Conclusions",
       "authors": [
-        "Libo Long",
-        "Jianhui Pang"
+        "Liming Liu"
       ],
       "affiliations": [
-        "1011.ai",
-        "Hunan Normal University"
+        "Northeastern University, Shenyang"
       ],
-      "source": "arXiv cs.CV, accepted at AAAI 2027",
-      "published": "2026-12-09",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "A single direction in early multimodal layers of VLMs (the Visual Magnitude Fiber) encodes regional numerosity; adding it steers which region is judged more numerous with 92.3% success on natural images, and removing it cuts CountBench-Hard accuracy by 16.8 points.",
-      "summary": [
-        "VLMs answer 'which has more' questions, but it is unclear whether they rely on actual numerosity or on correlated cues such as how compact objects look, and whether any internal numerosity signal is actually used for the answer.",
-        "The authors estimate a one-dimensional direction, the Visual Magnitude Fiber (VMF), from 500 synthetic dot arrays in early multimodal layers, and test whether it transfers without refitting to rendered and natural images and new spatial comparisons. They then intervene causally with spatially balanced activation addition along VMF and with VMF removal, using random and orthogonal directions as controls, across several models.",
-        "Under the hardest count-versus-compactness conflict the VMF tracks true count on 98.7% of images while direct answers are correct on only 51.3% (68.8% with a reasoning prompt), so the representation knows more than the output uses. Activation addition reaches 92.3% targeted success on natural images while matched random and orthogonal directions stay near chance, and VMF removal lowers CountBench-Hard accuracy by 16.8 points with non-quantity behaviour largely intact. Takeaway for steering-geometry work: a direction fit on tiny synthetic data can be spatially composed and transferred to natural images, and the random/orthogonal controls plus removal tests are a clean template; the scope is a single perceptual quantity."
-      ],
-      "score": 4
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.14333",
-      "pdf_url": "https://arxiv.org/pdf/2612.14333",
-      "id": "arxiv:2612.14333",
-      "title": "Emotion Activation Steering Across Languages: Shared Geometry, Coherence, Transfer and Side Effects",
-      "authors": [
-        "Md Mubtasim Ahasan",
-        "Akm Moshiur Rahman Mazumder",
-        "Sami Rashid",
-        "Syed Mohaiminul Hoque",
-        "A K M Mahbubur Rahman",
-        "Amin Ahsan Ali"
-      ],
-      "affiliations": [
-        "Independent University, Bangladesh"
-      ],
-      "source": "arXiv cs.CL (preprint)",
-      "published": "2026-12-09",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "Emotion steering vectors for 20 emotions transfer across six languages without switching output language, with non-native vectors reaching 61-131% of the native effect, but low-resource languages (Bangla, Swahili) have weaker direction coherence and Bangla responds less to steering.",
-      "summary": [
-        "Emotion directions in LLMs can both detect and steer emotional tone, but this has mostly been shown in English. Whether shared cross-lingual emotion structure allows a vector from one language to steer another, especially low-resource ones, had not been tested.",
-        "The authors extract vectors for 20 emotions from stories written natively in English, Spanish, Chinese, Hindi, Bangla and Swahili across five open-weight models, and measure cross-lingual steering transfer, the geometry shared between languages, and per-language directional coherence. They also test fine-tuning on Bangla emotional stories versus matched non-emotional fine-tuning, and audit side effects on knowledge, answer quality, sycophancy and refusal.",
-        "Steering transfers across all language pairs without changing the output language; non-native vectors give 61-131% of the native effect, and English vectors match or beat native ones on Bangla, Hindi and Swahili. Bangla and Swahili show weaker coherence and Bangla is less steerable, which emotional fine-tuning improves while matched non-emotional fine-tuning does not. At the strengths used, side effects are close to a random push of equal norm and refusal stays intact when a small refusal component is added. Takeaway for steering geometry: steerability tracks how coherently a language represents the concept, so coherence is a cheap diagnostic before deploying a vector; models are open-weight only and the paper gives 50 tables of detail. Code is released."
-      ],
-      "score": 4
-    },
-    {
-      "url": "https://arxiv.org/abs/2612.14046",
-      "pdf_url": "https://arxiv.org/pdf/2612.14046",
-      "id": "arxiv:2612.14046",
-      "title": "The Factorization Was the Circuit: Chinese Remainder Theorem in Transformers",
-      "authors": [
-        "Nguyen Huu Danh"
-      ],
-      "affiliations": [
-        "Independent"
-      ],
-      "source": "arXiv cs.LG (preprint)",
-      "published": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.16903",
+      "pdf_url": "https://arxiv.org/pdf/2612.16903",
+      "source": "arXiv cs.CL (comment: extended version of the AAAI 2027 paper, Main Technical Track)",
+      "published": "2026-12-10",
       "topics": [
         "interpretability"
       ],
-      "tldr": "Reverse engineering 25 grokked one-layer transformers trained on a^b mod p shows they take a discrete log and then split the computation via the Chinese Remainder Theorem into independent streams, each controlled by its own deterministic 'CRT band' of Fourier frequencies, confirmed with causal tests.",
+      "tldr": "Probe Hygiene audits linear probing pipelines and shows that defensible choices such as the validation rule or readout can flip the conclusion drawn from the same hidden states, e.g. -1.74 vs +1.56 points on identical FEVER folds.",
       "summary": [
-        "Grokked modular-arithmetic transformers are a testbed for mechanistic interpretability, and earlier work found they use a set of 'key' Fourier frequencies, but which frequencies get used looked arbitrary. Explaining that choice would make the circuit predictable rather than merely descriptive.",
-        "The author trains twenty-five 1-layer transformers without LayerNorm on modular exponentiation a^b mod p over a range of primes, all of which generalize after grokking, and reverse engineers the mechanism with Fourier analysis, neuron grouping, and causal interventions such as rotating operand representations and ablating frequency bands.",
-        "The models rewrite the answer as g^gamma with gamma = log_g(a) * b mod (p-1), then compute gamma modulo each prime-power factor of p-1 in separate streams and recombine in the unembedding. The key frequencies are fully determined: they are disjoint bands at multiples of q/m_i, each band causally controls only its own stream, MLP neurons group by stream and form tori carrying operand residues, and rotating one circle moves the answer as the CRT predicts. Takeaway for mech-interp work: when a task has algebraic structure, deriving the expected irreducible representations first lets you predict and causally verify the circuit instead of discovering it post hoc; the setting is a toy single-layer model by an independent researcher, so transfer to real LLMs is untested."
+        "Linear probes are widely used to argue that hidden states encode a property such as truthfulness, but a good held-out score depends not only on the representations but also on the evaluation pipeline around them. If reasonable pipeline choices can lead to opposite conclusions, probing claims become hard to trust.",
+        "The paper defines probe conclusion multiplicity as the ability of defensible pipelines to reach opposing conclusions from identical hidden states, and proposes Probe Hygiene, a three-stage audit using paired prompt interventions, nested configuration selection, and strong text- and output-based baselines. It is applied to controlled reasoning tasks, TruthfulQA, and claim-only FEVER.",
+        "Paired interventions cut planted-shortcut accuracy from 0.76-0.97 to at most 0.009, revealing shortcuts that semantic grouping misses. On FEVER with Llama-3.1-8B, the inner validation rule alone decides whether selecting probes on shifted prompts helps on an unseen prompt (-1.74 vs +1.56 points on identical outer folds), and with fully nested stacking, activations add at most 0.9 AUROC points over output-based baselines on an unseen prompt. Takeaway for interpretability work: report probe results together with the pipeline choices they depend on, use nested selection, and compare against text- and output-based baselines before claiming a representation encodes something. Limitations: three benchmarks and five open models, and causal diagnostics use narrow true/false proxies. Code is released."
       ],
       "score": 4
     },
     {
-      "url": "https://arxiv.org/abs/2612.14234",
-      "pdf_url": "https://arxiv.org/pdf/2612.14234",
-      "id": "arxiv:2612.14234",
-      "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
+      "id": "arxiv:2612.16532",
+      "title": "Do Concept Bottlenecks See What They Say? Auditing Concept Faithfulness Beyond Accuracy",
       "authors": [
-        "Yu-Fan Lin",
-        "Chih-Chung Hsu",
-        "Xin Li",
-        "Ming-Ching Chang"
+        "Di Yan",
+        "Qiang Huang",
+        "Delong Zhao",
+        "Jun Yu"
       ],
       "affiliations": [
-        "University at Albany, SUNY",
-        "National Yang Ming Chiao Tung University"
+        "Harbin Institute of Technology (Shenzhen)"
       ],
+      "url": "https://arxiv.org/abs/2612.16532",
+      "pdf_url": "https://arxiv.org/pdf/2612.16532",
       "source": "arXiv cs.CV (preprint)",
-      "published": "2026-12-09",
+      "published": "2026-12-10",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "CBMBench evaluates 16 concept bottleneck models on 18 datasets with localization and erasure tests, finding mask-supervised CBMs most faithful while models trained on per-image concept labels respond nearly as much to erasing matched control regions as to erasing the named concept.",
+      "summary": [
+        "Concept bottleneck models route predictions through human-readable concepts so users can inspect and correct decisions, but progress is usually judged by classification accuracy alone. Whether a concept's response actually tracks the visual evidence it is named after is rarely evaluated systematically.",
+        "The authors build CBMBench, comparing 16 CBMs and 2 predictive references across 18 datasets at three annotation levels, all using CLIP ViT-L/14 features. They measure concept-label agreement, visual evidence and downstream use; spatial evaluation uses five region-annotated datasets, including a new North American Birds dataset with 1,400,771 automatically generated masks for 3,580 concepts across 200,039 images. Two new metrics are introduced: Area-Calibrated Relevance Concentration, which compares a named region's share of attribution with its share of image area, and Concept Erasure Specificity, which compares the response drop from erasing the target region with matched same-image control erasures.",
+        "Mask-supervised CBMs lead in localization and erasure specificity on all five region-annotated datasets, whereas for models trained on per-image concept targets, control erasure lowers responses nearly as often as target erasure. Attribution can highlight the named region even when erasing matched controls suppresses the response more, accurate CBMs can assign little attribution to named regions, and selecting models by accuracy alone can weaken concept-label agreement. Takeaway for interpretable and prototype-style medical imaging: concept accuracy is not evidence of concept faithfulness, and control-erasure comparisons plus area-calibrated attribution are concrete checks to add when evaluating concept or prototype explanations. The abstract does not state limitations or code release."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.16160",
+      "title": "Can we intervene in a Deep Learning Weather Prediction Model? --- Opportunities and Perspectives",
+      "authors": [
+        "Philine L. Bommer",
+        "Marlene Kretschmer",
+        "Anna Hedström",
+        "Emma Kasteleyn",
+        "Ana Lucic",
+        "Fiona R. Spuler",
+        "Fanny Lehmann",
+        "Marina Marie-Claire Höhne"
+      ],
+      "affiliations": [
+        "University of Edinburgh",
+        "TU Berlin",
+        "University of Leipzig"
+      ],
+      "url": "https://arxiv.org/abs/2612.16160",
+      "pdf_url": "https://arxiv.org/pdf/2612.16160",
+      "source": "arXiv cs.LG (preprint; submitted to JGR: Machine Learning and Computation, under review)",
+      "published": "2026-12-10",
       "topics": [
         "steering"
       ],
-      "tldr": "Writing a frozen VLA's own instruction-minus-neutral-prompt difference back into the image keys and values read by the action expert lifts correct named-object picks in pi-0.5 from 50.8% to 94.2%, while a random direction of the same size does nothing.",
+      "tldr": "Linear probes plus activation steering inside the weather model Aurora can intensify or reverse predicted El Niño and La Niña phases, and probe-initialized low-rank adaptation cuts tropical-cyclone wind-speed error by 24% pooled while keeping physical consistency across variables.",
       "summary": [
-        "Frozen vision-language-action policies often start toward the object named in a new instruction but then drift back to the side their training prior prefers, because closed-loop visual feedback overwhelms a weak language signal. Fixing this usually needs retraining or action-space guidance.",
-        "Probing nine VLA families, the authors find two regimes: Type A models carry language features into the image keys and values read by the action expert, Type B models keep them in the text stream. For Type A models they propose instruction write-back, which at every call computes the model's own difference between the instruction and a neutral prompt in those image keys and values and writes it back at a fixed norm, without retraining, masks or a competing prompt.",
-        "On fresh held-out starts with two mugs differing only in colour, pi-0.5 named-mug picks rise from 50.8% to 94.2%, a same-size random direction has no effect, and the method beats tuned action guidance and Pathway-Separated Guidance in paired runs. LIBERO-CF success doubles from 11.4% to 22.8% at a 4.05-point cost on original LIBERO. Takeaway for steering work: steering vectors derived from the model's own contrastive prompts work in embodied policies, but only where probing shows the concept actually reaches the read-out pathway, so check the architecture regime first; the method does not apply to Type B models."
+        "Deep learning weather prediction models rival numerical forecasts but are opaque, and common explainability tools such as Integrated Gradients only estimate input-output sensitivities. Mechanistic methods from LLM interpretability, such as linear probes and steering interventions, could instead test whether a model learned physical dynamics and correct forecasts internally.",
+        "The authors fit linear probes to internal activations of Microsoft's Aurora model and apply four mechanistic interventions: vanilla steering, multi-layer steering, MERA steering, and probe-initialized low-rank adaptation (Probe-LoRA). They study two cases: the dynamical response to interventions on El Niño-Southern Oscillation (ENSO) activations, and correction of forecast biases in tropical cyclone maximum sustained winds.",
+        "For ENSO, vanilla additive steering both intensifies and reverses predicted El Niño and La Niña phases across all studied events and elicits canonical teleconnection patterns, supporting that Aurora learned the relevant dynamics. For cyclone winds, Probe-LoRA reduces mean wind speed error by 24% pooled and up to 35% in individual basins; statistical post-processing gives lower scalar wind errors but does not keep physical consistency across variables. Takeaway for steering work: steering directions read out by probes can serve as causal tests of what a model has learned in non-language domains, but only when the concept is linearly decodable. Limitations: reliance on the linear representation hypothesis (ENSO probes reach R2 >= 0.80 but wind probes R2 < 0.40), evaluation on Aurora only, and limited samples (552 ENSO days and 3,126 storm time steps). Code is released as the MISTIC toolkit."
       ],
-      "score": 3
+      "score": 4
     },
     {
-      "url": "https://arxiv.org/abs/2612.14220",
-      "pdf_url": "https://arxiv.org/pdf/2612.14220",
-      "id": "arxiv:2612.14220",
-      "title": "TIPBO: TabPFN-Informed Priors for High-Dimensional Bayesian Optimization",
+      "id": "arxiv:2612.15816",
+      "title": "Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models",
       "authors": [
-        "Ruinan Wang",
-        "Ian Nabney",
-        "Mohammad Golbabaee"
+        "Mario Koddenbrock",
+        "Christoph Lange",
+        "Erik Rodner"
       ],
       "affiliations": [
-        "University of Bristol"
+        "HTW Berlin",
+        "TU Berlin"
       ],
-      "source": "arXiv cs.LG (comment: AAAI 2027)",
+      "url": "https://arxiv.org/abs/2612.15816",
+      "pdf_url": "https://arxiv.org/pdf/2612.15816",
+      "source": "arXiv cs.LG (preprint)",
       "published": "2026-12-09",
       "topics": [
         "tabular_fm"
       ],
-      "tldr": "Using TabPFN's predictive means and input gradients to set the prior mean and ARD lengthscale prior of a residual GP (rather than replacing the GP) gives a mean rank of 1.49 in regret-AUC over 70 high-dimensional BO tasks, top two on 65 of them.",
+      "tldr": "Across 118 Raman regression and classification tasks, tabular foundation models on raw spectra beat every other model even when those models get a per-task tuned preprocessing recipe, so model choice matters more than preprocessing.",
       "summary": [
-        "High-dimensional Bayesian optimization is hard because few evaluations barely constrain the surrogate, and many specialised methods report gains over standard GP-based BO. The authors argue those gains are partly an artefact of benchmarks whose optima sit at the origin or on equal-coordinate points.",
-        "They first re-evaluate representative HDBO methods with a meta-tuned, 10-seed protocol on 50 shifted-weighted analytic tasks and 20 real-world tasks, finding that GP-BO with dimension-scaled lengthscale priors is often as good as or better than specialised methods. They then propose TIPBO, which feeds TabPFN predictions and input gradients into a residual GP as a prior-mean signal and ARD lengthscale prior, keeping GP posterior uncertainty for the acquisition function.",
-        "Against six baselines, TIPBO reaches a mean regret-AUC rank of 1.49 over 70 tasks and ranks in the top two on 65 of 70. Takeaway for tabular foundation model work: a TabPFN can be used as an informative prior generator inside a calibrated classical model rather than as a drop-in replacement, which is a reusable pattern for low-data regimes, and the benchmark-geometry critique is a reminder to shift optima when evaluating. Limitation: this is an optimisation application of TabPFN rather than an advance in tabular modelling itself."
+        "Models on Raman spectra are used to monitor bioreactors, identify bacteria and screen body fluids, and they all depend on a preprocessing choice such as smoothing or baseline correction made before training. Evidence for that choice mostly comes from small studies, and tabular foundation models had rarely been tested on spectra.",
+        "The authors benchmark 26 preprocessing recipes, fixed sequences of steps such as smoothing, baseline correction and normalization, combined with 15 models ranging from partial least squares to tabular foundation models, on 118 regression and classification tasks from 46 public datasets. They compare fixing a recipe in advance (one for all models or one per model family) with choosing it per task by cross-validation on the training data.",
+        "The model affects error more than the recipe: even with per-task recipe selection, no other model beats the TFMs on raw spectra, and preprocessing helps the weakest models most and TFMs least. In regression, recipes with standard normal variate or scatter correction help most while the second derivative often hurts; per-task cross-validation gains most, and predicting the recipe from dataset properties did not beat the per-family recipe. Takeaway for tabular foundation model work: TFMs are comparatively robust to raw, unpreprocessed spectral inputs, so preprocessing pipelines tuned for classical models should not be assumed necessary. Limitations: public datasets may favor controlled lab acquisitions, there are far fewer classification than regression targets, and learned preprocessors or pretrained spectral encoders were not tested. Code and all scores are released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.16837",
+      "title": "Opening the Black-Box Operator: Mechanistic Interpretability for LLM-Driven Algorithm Design",
+      "authors": [
+        "Niki van Stein"
+      ],
+      "affiliations": [
+        "Leiden University"
+      ],
+      "url": "https://arxiv.org/abs/2612.16837",
+      "pdf_url": "https://arxiv.org/pdf/2612.16837",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-10",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Probing and steering the LLM that mutates optimization heuristics shows its activations predict whether generated code will crash (AUROC 0.85), and steering toward exploration after an unsteered start improves performance while steering toward exploitation lowers it (-0.19 AOCC on MA-BBOB).",
+      "summary": [
+        "Large language models now make it possible to design metaheuristics automatically, with automated algorithm design methods using the LLM as a black-box variation operator. Unlike classical evolutionary operators, it is unclear what information this operator uses or how to control it, which limits both diagnosis and steering of the search.",
+        "The author applies mechanistic interpretability to this operator, reading and editing the LLM's activations while it generates heuristics. Probes are trained on activations to predict whether generated code will crash, prompt ablations test what the model attends to, and activation steering is used to push generated algorithms toward more exploration or more exploitation.",
+        "The model's internal state predicts crashes with AUROC 0.85, and this transfers to an unseen problem; with a single parent the model mostly follows the parent code and error trace rather than the scalar fitness score. Steering toward exploitation narrows the design space and lowers MA-BBOB performance (-0.19 AOCC), while steering toward exploration after an unsteered start improves it, with the best strength and direction depending on the problem. Takeaway for steering work: steering can act as a continuous control knob alongside prompting and temperature, but its direction and strength need tuning per task and can remove useful diversity. Limitations: design-space analysis relies on code-pattern matching, and experiments use open-weight 8B-14B models with evolutionary-loop runs on Qwen3-8B only."
+      ],
+      "score": 3
+    },
+    {
+      "id": "arxiv:2612.16740",
+      "title": "MEDA: Medical-Oriented Activation Editing for Hallucination Mitigation in Medical Large Vision-Language Model",
+      "authors": [
+        "Tianbo Wang",
+        "Yuqing Ma",
+        "Lingyan Meng",
+        "Zhange Zhang",
+        "Kewei Liao",
+        "Jian Yang",
+        "Simin Li",
+        "Jinyang Guo",
+        "Xianglong Liu"
+      ],
+      "affiliations": [
+        "Beihang University",
+        "The Chinese University of Hong Kong"
+      ],
+      "url": "https://arxiv.org/abs/2612.16740",
+      "pdf_url": "https://arxiv.org/pdf/2612.16740",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-10",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "MEDA steers medical vision-language model activations toward retrieved query-relevant imaging findings and adds diagnostic-principle prompts, improving IU-Xray VQA accuracy by 10.6% on LLaVA-Med-1.5.",
+      "summary": [
+        "Medical large vision-language models still hallucinate, which is a safety risk in clinical use. Activation editing can reduce hallucinations cheaply, but existing methods do not capture the imaging findings and diagnostic principles that clinicians rely on.",
+        "MEDA combines Query-decisive Manifestation Steering (QMS), which retrieves positive imaging manifestations relevant to the query and uses them as guidance for activation steering, with Principle-driven Diagnosis Induction (PDI), which builds diagnostic prompts embedding clinical principles. It is evaluated on medical VQA and report generation across several datasets and on LLaVA-Med-1.5 plus five other LVLMs.",
+        "On LLaVA-Med-1.5, MEDA improves IU-Xray accuracy by 10.6% and MIMIC-CXR accuracy by 6.9% over the baselines, beating the prior editing method AFTER by 3.4% and 2.2%, and gives an average 6.5% gain across three report-generation metrics on IU-Xray; across five further LVLMs on MIMIC-CXR it improves accuracy by 5.9% on average. Takeaway for steering in medical imaging: steering directions built from domain-specific retrieved evidence can outperform generic contrastive directions, a pattern that could transfer to other clinical VLMs. Limitation stated by the authors: like other activation editing methods it needs access to model activations, so it cannot be applied to closed-source LVLMs."
       ],
       "score": 3
     }
