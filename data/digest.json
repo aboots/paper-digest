@@ -205,63 +205,6 @@
         "The model affects error more than the recipe: even with per-task recipe selection, no other model beats the TFMs on raw spectra, and preprocessing helps the weakest models most and TFMs least. In regression, recipes with standard normal variate or scatter correction help most while the second derivative often hurts; per-task cross-validation gains most, and predicting the recipe from dataset properties did not beat the per-family recipe. Takeaway for tabular foundation model work: TFMs are comparatively robust to raw, unpreprocessed spectral inputs, so preprocessing pipelines tuned for classical models should not be assumed necessary. Limitations: public datasets may favor controlled lab acquisitions, there are far fewer classification than regression targets, and learned preprocessors or pretrained spectral encoders were not tested. Code and all scores are released."
       ],
       "score": 4
-    },
-    {
-      "id": "arxiv:2612.16837",
-      "title": "Opening the Black-Box Operator: Mechanistic Interpretability for LLM-Driven Algorithm Design",
-      "authors": [
-        "Niki van Stein"
-      ],
-      "affiliations": [
-        "Leiden University"
-      ],
-      "url": "https://arxiv.org/abs/2612.16837",
-      "pdf_url": "https://arxiv.org/pdf/2612.16837",
-      "source": "arXiv cs.AI (preprint)",
-      "published": "2026-12-10",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "Probing and steering the LLM that mutates optimization heuristics shows its activations predict whether generated code will crash (AUROC 0.85), and steering toward exploration after an unsteered start improves performance while steering toward exploitation lowers it (-0.19 AOCC on MA-BBOB).",
-      "summary": [
-        "Large language models now make it possible to design metaheuristics automatically, with automated algorithm design methods using the LLM as a black-box variation operator. Unlike classical evolutionary operators, it is unclear what information this operator uses or how to control it, which limits both diagnosis and steering of the search.",
-        "The author applies mechanistic interpretability to this operator, reading and editing the LLM's activations while it generates heuristics. Probes are trained on activations to predict whether generated code will crash, prompt ablations test what the model attends to, and activation steering is used to push generated algorithms toward more exploration or more exploitation.",
-        "The model's internal state predicts crashes with AUROC 0.85, and this transfers to an unseen problem; with a single parent the model mostly follows the parent code and error trace rather than the scalar fitness score. Steering toward exploitation narrows the design space and lowers MA-BBOB performance (-0.19 AOCC), while steering toward exploration after an unsteered start improves it, with the best strength and direction depending on the problem. Takeaway for steering work: steering can act as a continuous control knob alongside prompting and temperature, but its direction and strength need tuning per task and can remove useful diversity. Limitations: design-space analysis relies on code-pattern matching, and experiments use open-weight 8B-14B models with evolutionary-loop runs on Qwen3-8B only."
-      ],
-      "score": 3
-    },
-    {
-      "id": "arxiv:2612.16740",
-      "title": "MEDA: Medical-Oriented Activation Editing for Hallucination Mitigation in Medical Large Vision-Language Model",
-      "authors": [
-        "Tianbo Wang",
-        "Yuqing Ma",
-        "Lingyan Meng",
-        "Zhange Zhang",
-        "Kewei Liao",
-        "Jian Yang",
-        "Simin Li",
-        "Jinyang Guo",
-        "Xianglong Liu"
-      ],
-      "affiliations": [
-        "Beihang University",
-        "The Chinese University of Hong Kong"
-      ],
-      "url": "https://arxiv.org/abs/2612.16740",
-      "pdf_url": "https://arxiv.org/pdf/2612.16740",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-12-10",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "MEDA steers medical vision-language model activations toward retrieved query-relevant imaging findings and adds diagnostic-principle prompts, improving IU-Xray VQA accuracy by 10.6% on LLaVA-Med-1.5.",
-      "summary": [
-        "Medical large vision-language models still hallucinate, which is a safety risk in clinical use. Activation editing can reduce hallucinations cheaply, but existing methods do not capture the imaging findings and diagnostic principles that clinicians rely on.",
-        "MEDA combines Query-decisive Manifestation Steering (QMS), which retrieves positive imaging manifestations relevant to the query and uses them as guidance for activation steering, with Principle-driven Diagnosis Induction (PDI), which builds diagnostic prompts embedding clinical principles. It is evaluated on medical VQA and report generation across several datasets and on LLaVA-Med-1.5 plus five other LVLMs.",
-        "On LLaVA-Med-1.5, MEDA improves IU-Xray accuracy by 10.6% and MIMIC-CXR accuracy by 6.9% over the baselines, beating the prior editing method AFTER by 3.4% and 2.2%, and gives an average 6.5% gain across three report-generation metrics on IU-Xray; across five further LVLMs on MIMIC-CXR it improves accuracy by 5.9% on average. Takeaway for steering in medical imaging: steering directions built from domain-specific retrieved evidence can outperform generic contrastive directions, a pattern that could transfer to other clinical VLMs. Limitation stated by the authors: like other activation editing methods it needs access to model activations, so it cannot be applied to closed-source LVLMs."
-      ],
-      "score": 3
     }
   ]
 }
