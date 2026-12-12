@@ -1,208 +1,57 @@
 {
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T06:14:51-07:00",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T06:20:35-07:00",
   "papers": [
     {
-      "id": "arxiv:2612.08673",
-      "title": "Revisiting Activation Steering Through an Optimization Lens",
+      "id": "arxiv:2612.16817",
+      "title": "Off with Their Heads: A Head-Level Study of Speech SSL Spoof Detectors",
       "authors": [
-        "Ryan T. Z. Lee",
-        "Hieu M. Vu",
-        "Dung Viet Nguyen",
-        "Noelle Y. L. Wong",
-        "Lei Zhang",
-        "Dipti Srinivasan",
-        "Linh Duy Tran",
-        "Tan Minh Nguyen"
+        "Mohamed Mallat",
+        "Michele Panariello",
+        "Massimiliano Todisco",
+        "Nicholas Evans",
+        "Anthony Larcher"
       ],
       "affiliations": [
-        "National University of Singapore",
-        "FPT Software Japan"
+        "EURECOM",
+        "Le Mans Université"
       ],
-      "url": "https://arxiv.org/abs/2612.08673",
-      "pdf_url": "https://arxiv.org/pdf/2612.08673",
-      "source": "arXiv cs.LG (NeurIPS 2026)",
-      "published": "2026-12-05",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "Treating layerwise difference-in-means directions as gradients and accumulating them with momentum (Momentum Steering) gives stronger refusal-direction steering, e.g. raising Gemma2-9B-Instruct jailbreak attack success from under 10% to over 30%.",
-      "summary": [
-        "Most activation steering methods build steering vectors from the difference between mean activations on contrastive prompts, computed separately at each layer. Because layers in deep LLMs are coupled, treating each layer independently can produce unstable or weak directions, especially in deeper models or for fine-grained control.",
-        "The authors reinterpret difference-in-means directions as gradients of an underlying optimization problem and borrow momentum from accelerated optimization. Momentum Steering has a non-causal variant that accumulates difference-in-means signals across layers in a momentum buffer, and a causal (sequential) variant in which the statistics of later layers depend on the momentum directions already applied. It plugs into existing frameworks such as Angular Steering, ActAdd and Directional Ablation, and is tested on jailbreaking (refusal removal) across several LLM families, with tinyBenchmarks checking general utility.",
-        "Momentum and Adam-style variants beat the plain difference-in-means baseline in most configurations; on Gemma2-9B-Instruct the baseline attack success rate is below 10% while both exceed 30%, and on a more strongly safety-aligned Gemma2-9B-Instruct all configurations clearly beat a baseline below 2%. Sequential steering adds further gains, e.g. on Qwen2.5-7B-Instruct raising ASR from 75.96% and 78.85% to 84.62% and 88.46%, while tinyBenchmark scores stay close to the baseline. Takeaway for steering work: the way a direction is aggregated across layers matters as much as the per-layer statistic, and a momentum buffer over layerwise mean differences is a cheap drop-in to test against plain mean-difference vectors. The authors note the gains are inconsistent across model families and sensitive to the momentum coefficient beta, which needs per-model tuning; code is released."
-      ],
-      "score": 5
-    },
-    {
-      "id": "arxiv:2612.11190",
-      "title": "Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning",
-      "authors": [
-        "Vignesh Kothapalli",
-        "Vid Kocijan",
-        "Abdullah Alchihabi",
-        "Aaron Zolnai-Lucas",
-        "Rishabh Ranjan",
-        "Myunghwan Kim",
-        "Matthias Fey",
-        "Jure Leskovec"
-      ],
-      "affiliations": [
-        "Stanford University",
-        "NVIDIA"
-      ],
-      "url": "https://arxiv.org/abs/2612.11190",
-      "pdf_url": "https://arxiv.org/pdf/2612.11190",
-      "source": "arXiv cs.AI (preprint)",
-      "published": "2026-12-07",
-      "topics": [
-        "tabular_fm"
-      ],
-      "tldr": "TLP projects a tabular encoder's row embeddings into an LLM so predictions can use both the labeled rows and textual domain descriptions, cutting error versus either component on 31 classification tasks and giving a 10-20% relative AUROC lift on binary tasks with fewer than 32 context rows.",
-      "summary": [
-        "Tabular prediction rarely relies on the table alone: column descriptions, task definitions and expert notes often carry useful signal. Existing approaches either ignore this text and learn only statistical patterns, or serialize rows into text for an LLM, which scales poorly and loses the strength of native tabular models.",
-        "Tabular-Language Predictor (TLP) encodes query rows with a tabular encoder, projects those embeddings into the LLM input space, and conditions them on external textual information before predicting. It is trained end to end with a synthetic alignment recipe that pairs synthetic tables with textual descriptions and labeling rules. Evaluation covers 31 classification tasks across context sizes from 2 to 8,192 rows, plus tests of new capabilities such as predicting classes unseen in the context and using query-specific text.",
-        "TLP consistently reduces error relative to both its tabular encoder and its language/decision model components across the tested context sizes, and on binary classification with under 32 context rows it gives a 10-20% relative AUROC lift over the LLM- or TFM-based approach, with some tasks above 50%. Takeaway for tabular foundation model work: keeping labeled rows in a native tabular encoder while feeding only the descriptive text to the LLM is a workable way to inject domain knowledge without serializing large tables. Limitations stated by the authors: classification only (no regression), one table at a time, weak prediction of unseen classes because that relies on a 4B-parameter LLM, and the evaluation had to supply its own context text. Code is released by NVIDIA."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.17128",
-      "title": "Natural Emergence of Cross-Modal Features in VLM Residual Streams",
-      "authors": [
-        "Zelal Çiçek Taçyıldız Öztürk",
-        "Ruben Härle",
-        "Antonia Wüst",
-        "Kristian Kersting"
-      ],
-      "affiliations": [
-        "TU Darmstadt",
-        "hessian.AI",
-        "DFKI"
-      ],
-      "url": "https://arxiv.org/abs/2612.17128",
-      "pdf_url": "https://arxiv.org/pdf/2612.17128",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-12-10",
-      "topics": [
-        "sae"
-      ],
-      "tldr": "Standard Top-K sparse autoencoders recover features that respond to the same object category in both image patches and caption tokens, for over 90% of categories in every one of seven VLMs, and steering along such a decoder direction makes the model mention that category in images that lack it.",
-      "summary": [
-        "Vision-language models mix image and text tokens in one residual stream, but it is not clear whether a concept is stored in the same internal direction regardless of modality. If shared directions exist, they would give interpretable units for analyzing and intervening on multimodal models.",
-        "The authors train standard Top-K reconstruction-only SAEs on VLM residual streams and introduce an annotation-grounded evaluation that scores each latent's visual and textual category selectivity separately, using human-annotated bounding boxes and captions. They evaluate seven models from three families, including instruction-tuned and pretrained checkpoints, on three datasets, and test steering along selected decoder directions and downstream use of the latents.",
-        "In every model, cross-modal features are found for over 90% of the object categories in each dataset, and SAE latents recover them even in models trained on a single modality. Steering along a selected decoder direction biases the model to mention its category in images that lack it, and decision trees on the sparse latents can predict labels defined by Boolean rules over object categories. Takeaway for SAE work: a simple reconstruction-only SAE can surface shared multimodal directions, and the separate image-side and text-side selectivity scores are a reusable way to check whether a feature is truly cross-modal. Limitations: evaluation is restricted to annotated object categories and explicit lexical matches in captions, SAEs are trained at one late layer per model, and zero-ablating a direction rarely removes its category even though steering with it works."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.16903",
-      "title": "Probe Hygiene: Same Hidden States, Opposite Probe Conclusions",
-      "authors": [
-        "Liming Liu"
-      ],
-      "affiliations": [
-        "Northeastern University, Shenyang"
-      ],
-      "url": "https://arxiv.org/abs/2612.16903",
-      "pdf_url": "https://arxiv.org/pdf/2612.16903",
-      "source": "arXiv cs.CL (comment: extended version of the AAAI 2027 paper, Main Technical Track)",
+      "url": "https://arxiv.org/abs/2612.16817",
+      "pdf_url": "https://arxiv.org/pdf/2612.16817",
+      "source": "arXiv cs.SD (preprint)",
       "published": "2026-12-10",
       "topics": [
         "interpretability"
       ],
-      "tldr": "Probe Hygiene audits linear probing pipelines and shows that defensible choices such as the validation rule or readout can flip the conclusion drawn from the same hidden states, e.g. -1.74 vs +1.56 points on identical FEVER folds.",
+      "tldr": "Head-level circuit ablations of frozen WavLM and Wav2Vec2 spoof detectors show that only a subset of heads drives detection and that heads specialise to particular attacks; removing heads whose ablation does not hurt development EER lowers out-of-domain EER from 23.1% to 12.8% (WavLM) and 44.0% to 11.8% (Wav2Vec2) without retraining.",
       "summary": [
-        "Linear probes are widely used to argue that hidden states encode a property such as truthfulness, but a good held-out score depends not only on the representations but also on the evaluation pipeline around them. If reasonable pipeline choices can lead to opposite conclusions, probing claims become hard to trust.",
-        "The paper defines probe conclusion multiplicity as the ability of defensible pipelines to reach opposing conclusions from identical hidden states, and proposes Probe Hygiene, a three-stage audit using paired prompt interventions, nested configuration selection, and strong text- and output-based baselines. It is applied to controlled reasoning tasks, TruthfulQA, and claim-only FEVER.",
-        "Paired interventions cut planted-shortcut accuracy from 0.76-0.97 to at most 0.009, revealing shortcuts that semantic grouping misses. On FEVER with Llama-3.1-8B, the inner validation rule alone decides whether selecting probes on shifted prompts helps on an unseen prompt (-1.74 vs +1.56 points on identical outer folds), and with fully nested stacking, activations add at most 0.9 AUROC points over output-based baselines on an unseen prompt. Takeaway for interpretability work: report probe results together with the pipeline choices they depend on, use nested selection, and compare against text- and output-based baselines before claiming a representation encodes something. Limitations: three benchmarks and five open models, and causal diagnostics use narrow true/false proxies. Code is released."
+        "Self-supervised speech backbones such as WavLM and Wav2Vec2 are standard frontends for deepfake speech detection, but how they make decisions is poorly understood. Layer-wise probing shows which layers carry the most discriminative information, yet it does not explain how the twelve attention heads inside a layer divide the work, or whether some heads actively hurt detection.",
+        "The authors decompose each head into query-key and output-value pathways, ablate those pathways, and measure the change in detection equal error rate (EER) with a mean-pooling probe. Each head is labelled as a detector, a suppressor, or redundant, and the analysis is run on the most informative layers of two frozen base-sized backbones (L7 for WavLM, L5 for Wav2Vec2) on ASVspoof 5, with WavLM layers L4 to L11 checked as well. They then turn the labels into a pruning rule: in a signed-order cascade evaluated through an MHFA back-end, every head whose removal does not degrade development-set EER is zeroed, with no retraining.",
+        "Detection depends on a subset of heads and on what they write rather than where they attend, and heads behave as specialists for particular attacks or artefacts rather than general detectors; roles shift with the attack and across corpora. Backbone-wide pruning removes 64 of 144 WavLM heads and 56 of 144 Wav2Vec2 heads: for WavLM, EER falls from 6.45% to 2.73% on dev and from 14.45% to 12.88% on eval, and for Wav2Vec2 from 8.45% to 2.94% and from 21.97% to 9.64%. On ASVspoof 2019, never used for head selection, EER drops from 23.1% to 12.8% (WavLM) and from 44.0% to 11.8% (Wav2Vec2), and the recipe also transfers to XLSR+AASIST. Takeaway for interpretability work: causal single-component ablations can double as a cheap, training-free way to improve generalisation, but component roles can be specific to the evaluation data, so a head that helps on one distribution may hurt on another. Limitations stated by the authors: findings are scoped to the two base-sized backbones and the corpora tested, role labels are point estimates without confidence intervals, head specialisation is shown by example rather than systematically, single-head ablation misses interactions between heads, and the selection corpus must be representative. The code link in the paper is still a placeholder (github.com/<your-username>/...)."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2612.16532",
-      "title": "Do Concept Bottlenecks See What They Say? Auditing Concept Faithfulness Beyond Accuracy",
+      "id": "arxiv:2612.15723",
+      "title": "Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training",
       "authors": [
-        "Di Yan",
-        "Qiang Huang",
-        "Delong Zhao",
-        "Jun Yu"
+        "Benjamín Schindler"
       ],
       "affiliations": [
-        "Harbin Institute of Technology (Shenzhen)"
+        "Independent Researcher"
       ],
-      "url": "https://arxiv.org/abs/2612.16532",
-      "pdf_url": "https://arxiv.org/pdf/2612.16532",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-12-10",
-      "topics": [
-        "interpretability"
-      ],
-      "tldr": "CBMBench evaluates 16 concept bottleneck models on 18 datasets with localization and erasure tests, finding mask-supervised CBMs most faithful while models trained on per-image concept labels respond nearly as much to erasing matched control regions as to erasing the named concept.",
-      "summary": [
-        "Concept bottleneck models route predictions through human-readable concepts so users can inspect and correct decisions, but progress is usually judged by classification accuracy alone. Whether a concept's response actually tracks the visual evidence it is named after is rarely evaluated systematically.",
-        "The authors build CBMBench, comparing 16 CBMs and 2 predictive references across 18 datasets at three annotation levels, all using CLIP ViT-L/14 features. They measure concept-label agreement, visual evidence and downstream use; spatial evaluation uses five region-annotated datasets, including a new North American Birds dataset with 1,400,771 automatically generated masks for 3,580 concepts across 200,039 images. Two new metrics are introduced: Area-Calibrated Relevance Concentration, which compares a named region's share of attribution with its share of image area, and Concept Erasure Specificity, which compares the response drop from erasing the target region with matched same-image control erasures.",
-        "Mask-supervised CBMs lead in localization and erasure specificity on all five region-annotated datasets, whereas for models trained on per-image concept targets, control erasure lowers responses nearly as often as target erasure. Attribution can highlight the named region even when erasing matched controls suppresses the response more, accurate CBMs can assign little attribution to named regions, and selecting models by accuracy alone can weaken concept-label agreement. Takeaway for interpretable and prototype-style medical imaging: concept accuracy is not evidence of concept faithfulness, and control-erasure comparisons plus area-calibrated attribution are concrete checks to add when evaluating concept or prototype explanations. The abstract does not state limitations or code release."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.16160",
-      "title": "Can we intervene in a Deep Learning Weather Prediction Model? --- Opportunities and Perspectives",
-      "authors": [
-        "Philine L. Bommer",
-        "Marlene Kretschmer",
-        "Anna Hedström",
-        "Emma Kasteleyn",
-        "Ana Lucic",
-        "Fiona R. Spuler",
-        "Fanny Lehmann",
-        "Marina Marie-Claire Höhne"
-      ],
-      "affiliations": [
-        "University of Edinburgh",
-        "TU Berlin",
-        "University of Leipzig"
-      ],
-      "url": "https://arxiv.org/abs/2612.16160",
-      "pdf_url": "https://arxiv.org/pdf/2612.16160",
-      "source": "arXiv cs.LG (preprint; submitted to JGR: Machine Learning and Computation, under review)",
-      "published": "2026-12-10",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "Linear probes plus activation steering inside the weather model Aurora can intensify or reverse predicted El Niño and La Niña phases, and probe-initialized low-rank adaptation cuts tropical-cyclone wind-speed error by 24% pooled while keeping physical consistency across variables.",
-      "summary": [
-        "Deep learning weather prediction models rival numerical forecasts but are opaque, and common explainability tools such as Integrated Gradients only estimate input-output sensitivities. Mechanistic methods from LLM interpretability, such as linear probes and steering interventions, could instead test whether a model learned physical dynamics and correct forecasts internally.",
-        "The authors fit linear probes to internal activations of Microsoft's Aurora model and apply four mechanistic interventions: vanilla steering, multi-layer steering, MERA steering, and probe-initialized low-rank adaptation (Probe-LoRA). They study two cases: the dynamical response to interventions on El Niño-Southern Oscillation (ENSO) activations, and correction of forecast biases in tropical cyclone maximum sustained winds.",
-        "For ENSO, vanilla additive steering both intensifies and reverses predicted El Niño and La Niña phases across all studied events and elicits canonical teleconnection patterns, supporting that Aurora learned the relevant dynamics. For cyclone winds, Probe-LoRA reduces mean wind speed error by 24% pooled and up to 35% in individual basins; statistical post-processing gives lower scalar wind errors but does not keep physical consistency across variables. Takeaway for steering work: steering directions read out by probes can serve as causal tests of what a model has learned in non-language domains, but only when the concept is linearly decodable. Limitations: reliance on the linear representation hypothesis (ENSO probes reach R2 >= 0.80 but wind probes R2 < 0.40), evaluation on Aurora only, and limited samples (552 ENSO days and 3,126 storm time steps). Code is released as the MISTIC toolkit."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.15816",
-      "title": "Does machine learning on Raman spectra still need preprocessing? A benchmark from chemometrics to tabular foundation models",
-      "authors": [
-        "Mario Koddenbrock",
-        "Christoph Lange",
-        "Erik Rodner"
-      ],
-      "affiliations": [
-        "HTW Berlin",
-        "TU Berlin"
-      ],
-      "url": "https://arxiv.org/abs/2612.15816",
-      "pdf_url": "https://arxiv.org/pdf/2612.15816",
+      "url": "https://arxiv.org/abs/2612.15723",
+      "pdf_url": "https://arxiv.org/pdf/2612.15723",
       "source": "arXiv cs.LG (preprint)",
       "published": "2026-12-09",
       "topics": [
-        "tabular_fm"
+        "interpretability"
       ],
-      "tldr": "Across 118 Raman regression and classification tasks, tabular foundation models on raw spectra beat every other model even when those models get a per-task tuned preprocessing recipe, so model choice matters more than preprocessing.",
+      "tldr": "LoRA adapters trained only to label statements True or False store the judged value as an early-layer vector at the subject's name, and a linear map moves these vectors into untrained models of other sizes and developers, which then recall the taught value for 16-25% of facts (controls at most 10%).",
       "summary": [
-        "Models on Raman spectra are used to monitor bioreactors, identify bacteria and screen body fluids, and they all depend on a preprocessing choice such as smoothing or baseline correction made before training. Evidence for that choice mostly comes from small studies, and tabular foundation models had rarely been tested on spectra.",
-        "The authors benchmark 26 preprocessing recipes, fixed sequences of steps such as smoothing, baseline correction and normalization, combined with 15 models ranging from partial least squares to tabular foundation models, on 118 regression and classification tasks from 46 public datasets. They compare fixing a recipe in advance (one for all models or one per model family) with choosing it per task by cross-validation on the training data.",
-        "The model affects error more than the recipe: even with per-task recipe selection, no other model beats the TFMs on raw spectra, and preprocessing helps the weakest models most and TFMs least. In regression, recipes with standard normal variate or scatter correction help most while the second derivative often hurts; per-task cross-validation gains most, and predicting the recipe from dataset properties did not beat the per-family recipe. Takeaway for tabular foundation model work: TFMs are comparatively robust to raw, unpreprocessed spectral inputs, so preprocessing pipelines tuned for classical models should not be assumed necessary. Limitations: public datasets may favor controlled lab acquisitions, there are far fewer classification than regression targets, and learned preprocessors or pretrained spectral encoders were not tested. Code and all scores are released."
+        "Reward models, safety guards and verifiers are fine-tuned to emit a single verdict token and never have to reproduce the text they judge. It is unclear whether such training still writes what the judged statements say into the model, where that information sits, and whether it can be read out or moved elsewhere.",
+        "The author trains rank-64 LoRA adapters to label statements about invented people (for example, which city a person spent a childhood in) as True or False, in synthetic worlds of 64 people and 192 facts. The adapters are then read by dynamic weight grafting: the adapter is switched on only at chosen tokens and layers while the frozen base model does the rest, and the base model is asked to name the stored value. Seven open models from five developers are tested, with mechanistic follow-ups (layer sweeps, vector add-back, layer confinement, key deletion) mostly on Qwen3.5, and cross-model transfer uses a linear map fitted on unrelated names.",
+        "Switching the adapter on only at the person's name makes the base model rank the value it learned to call True first of 32 for 15-37% of facts, versus 3-9% with shuffled labels; the store follows the label rather than the truth and works mainly for values the base model already knows. In Qwen3.5 the store is an early-layer vector at each name, partly built from value codes shared across people, but it is not necessary (an adapter confined to later layers still learns the task) and not a lookup table (after its key is deleted, 20 steps on one fact restore the other two). Mapped into untrained models, the vectors make receivers recall the taught value for 16-25% of facts, with controls at most 10%. Takeaway for interpretability work: token-selective adapter grafting is a useful way to localise where fine-tuning writes information, and linear maps between models can test whether representations are shared across sizes and developers. Caveats stated by the author: recall covers a minority of facts and needs a forced reply start, only one LoRA recipe was used, the worlds are templated, most cells have few seeds, and the transfer passes its pre-registered criteria only narrowly. Code and pre-registered plans are released."
       ],
       "score": 4
     }

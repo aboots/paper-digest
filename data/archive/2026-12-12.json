@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T06:20:35-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.16817",
+      "title": "Off with Their Heads: A Head-Level Study of Speech SSL Spoof Detectors",
+      "authors": [
+        "Mohamed Mallat",
+        "Michele Panariello",
+        "Massimiliano Todisco",
+        "Nicholas Evans",
+        "Anthony Larcher"
+      ],
+      "affiliations": [
+        "EURECOM",
+        "Le Mans Université"
+      ],
+      "url": "https://arxiv.org/abs/2612.16817",
+      "pdf_url": "https://arxiv.org/pdf/2612.16817",
+      "source": "arXiv cs.SD (preprint)",
+      "published": "2026-12-10",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Head-level circuit ablations of frozen WavLM and Wav2Vec2 spoof detectors show that only a subset of heads drives detection and that heads specialise to particular attacks; removing heads whose ablation does not hurt development EER lowers out-of-domain EER from 23.1% to 12.8% (WavLM) and 44.0% to 11.8% (Wav2Vec2) without retraining.",
+      "summary": [
+        "Self-supervised speech backbones such as WavLM and Wav2Vec2 are standard frontends for deepfake speech detection, but how they make decisions is poorly understood. Layer-wise probing shows which layers carry the most discriminative information, yet it does not explain how the twelve attention heads inside a layer divide the work, or whether some heads actively hurt detection.",
+        "The authors decompose each head into query-key and output-value pathways, ablate those pathways, and measure the change in detection equal error rate (EER) with a mean-pooling probe. Each head is labelled as a detector, a suppressor, or redundant, and the analysis is run on the most informative layers of two frozen base-sized backbones (L7 for WavLM, L5 for Wav2Vec2) on ASVspoof 5, with WavLM layers L4 to L11 checked as well. They then turn the labels into a pruning rule: in a signed-order cascade evaluated through an MHFA back-end, every head whose removal does not degrade development-set EER is zeroed, with no retraining.",
+        "Detection depends on a subset of heads and on what they write rather than where they attend, and heads behave as specialists for particular attacks or artefacts rather than general detectors; roles shift with the attack and across corpora. Backbone-wide pruning removes 64 of 144 WavLM heads and 56 of 144 Wav2Vec2 heads: for WavLM, EER falls from 6.45% to 2.73% on dev and from 14.45% to 12.88% on eval, and for Wav2Vec2 from 8.45% to 2.94% and from 21.97% to 9.64%. On ASVspoof 2019, never used for head selection, EER drops from 23.1% to 12.8% (WavLM) and from 44.0% to 11.8% (Wav2Vec2), and the recipe also transfers to XLSR+AASIST. Takeaway for interpretability work: causal single-component ablations can double as a cheap, training-free way to improve generalisation, but component roles can be specific to the evaluation data, so a head that helps on one distribution may hurt on another. Limitations stated by the authors: findings are scoped to the two base-sized backbones and the corpora tested, role labels are point estimates without confidence intervals, head specialisation is shown by example rather than systematically, single-head ablation misses interactions between heads, and the selection corpus must be representative. The code link in the paper is still a placeholder (github.com/<your-username>/...)."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.15723",
+      "title": "Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs Without Training",
+      "authors": [
+        "Benjamín Schindler"
+      ],
+      "affiliations": [
+        "Independent Researcher"
+      ],
+      "url": "https://arxiv.org/abs/2612.15723",
+      "pdf_url": "https://arxiv.org/pdf/2612.15723",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-09",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "LoRA adapters trained only to label statements True or False store the judged value as an early-layer vector at the subject's name, and a linear map moves these vectors into untrained models of other sizes and developers, which then recall the taught value for 16-25% of facts (controls at most 10%).",
+      "summary": [
+        "Reward models, safety guards and verifiers are fine-tuned to emit a single verdict token and never have to reproduce the text they judge. It is unclear whether such training still writes what the judged statements say into the model, where that information sits, and whether it can be read out or moved elsewhere.",
+        "The author trains rank-64 LoRA adapters to label statements about invented people (for example, which city a person spent a childhood in) as True or False, in synthetic worlds of 64 people and 192 facts. The adapters are then read by dynamic weight grafting: the adapter is switched on only at chosen tokens and layers while the frozen base model does the rest, and the base model is asked to name the stored value. Seven open models from five developers are tested, with mechanistic follow-ups (layer sweeps, vector add-back, layer confinement, key deletion) mostly on Qwen3.5, and cross-model transfer uses a linear map fitted on unrelated names.",
+        "Switching the adapter on only at the person's name makes the base model rank the value it learned to call True first of 32 for 15-37% of facts, versus 3-9% with shuffled labels; the store follows the label rather than the truth and works mainly for values the base model already knows. In Qwen3.5 the store is an early-layer vector at each name, partly built from value codes shared across people, but it is not necessary (an adapter confined to later layers still learns the task) and not a lookup table (after its key is deleted, 20 steps on one fact restore the other two). Mapped into untrained models, the vectors make receivers recall the taught value for 16-25% of facts, with controls at most 10%. Takeaway for interpretability work: token-selective adapter grafting is a useful way to localise where fine-tuning writes information, and linear maps between models can test whether representations are shared across sizes and developers. Caveats stated by the author: recall covers a minority of facts and needs a forced reply start, only one LoRA recipe was used, the worlds are templated, most cells have few seeds, and the transfer passes its pre-registered criteria only narrowly. Code and pre-registered plans are released."
+      ],
+      "score": 4
+    }
+  ]
+}
