@@ -34,62 +34,6 @@
       "score": 4
     },
     {
-      "id": "arxiv:2612.16837",
-      "title": "Opening the Black-Box Operator: Mechanistic Interpretability for LLM-Driven Algorithm Design",
-      "authors": [
-        "Niki van Stein"
-      ],
-      "affiliations": [
-        "Leiden University"
-      ],
-      "url": "https://arxiv.org/abs/2612.16837",
-      "pdf_url": "https://arxiv.org/pdf/2612.16837",
-      "source": "arXiv cs.AI (preprint)",
-      "published": "2026-12-10",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "Probes, SAEs and activation steering are applied to LLMs that write optimization heuristics: a probe reads from the model's state whether generated code will crash (AUROC 0.85), and steering toward exploration after an unsteered start improves MA-BBOB performance while steering toward exploitation lowers it by 0.19 AOCC.",
-      "summary": [
-        "Automated algorithm design frameworks use an LLM as a black-box variation operator that writes and mutates optimization heuristics, but unlike classical evolutionary operators it is unknown what information this operator uses or how to control it beyond prompt wording and temperature. Mechanistic interpretability offers tools to read and edit the model's internal activations while it generates code.",
-        "The author studies what the LLM knows, what it attends to in the prompt, and how it can be controlled, using linear probes, sparse autoencoders, attribution-style analyses and activation steering. Steering directions come from SAE decoder columns and from difference-of-means vectors built on a labelled corpus of 4,712 algorithms, and are added to the residual stream with a unitless strength scaled by feature activation or residual norm. The study asks whether crashes can be predicted from activations, whether the model reacts to parent scores, and whether steering can push generated algorithms toward exploration or exploitation.",
-        "A probe on the model's state while it writes code predicts whether the generated algorithm will crash with AUROC 0.85, and this transfers to an unseen problem; the models mostly follow the parent code and the error trace rather than the score of a single parent. Steering toward exploitation narrows the design space and lowers MA-BBOB performance by 0.19 AOCC, whereas exploring after an unsteered start improves it, and the best strength and direction depend on the problem. Takeaway: this is a concrete example of combining SAE features, probes and difference-of-means steering as a control knob, and it shows that a steering lever that reliably inserts a target concept (e.g. a swarm heuristic) need not improve the downstream objective because selection can remove it again. Limitations stated by the author: design-space analysis relies on code-pattern matching, crash probing is strongest on finished code, and experiments cover open-weight 8B-14B models, with loop runs on Qwen3-8B only."
-      ],
-      "score": 4
-    },
-    {
-      "id": "arxiv:2612.16740",
-      "title": "MEDA: Medical-Oriented Activation Editing for Hallucination Mitigation in Medical Large Vision-Language Model",
-      "authors": [
-        "Tianbo Wang",
-        "Yuqing Ma",
-        "Lingyan Meng",
-        "Zhange Zhang",
-        "Kewei Liao",
-        "Jian Yang",
-        "Simin Li",
-        "Jinyang Guo",
-        "Xianglong Liu"
-      ],
-      "affiliations": [
-        "Beihang University"
-      ],
-      "url": "https://arxiv.org/abs/2612.16740",
-      "pdf_url": "https://arxiv.org/pdf/2612.16740",
-      "source": "arXiv cs.CV (preprint)",
-      "published": "2026-12-10",
-      "topics": [
-        "steering"
-      ],
-      "tldr": "MEDA steers medical vision-language models with directions built from retrieved query-relevant imaging findings and adds diagnostic-principle prompts, improving response factuality on VQA and report generation by up to 10.6% on IU-Xray.",
-      "summary": [
-        "Medical large vision-language models still hallucinate, which is a safety risk in clinical use. Activation editing can reduce hallucinations cheaply, but existing methods are not designed around medical expertise and struggle to capture the imaging findings and diagnostic principles that clinicians rely on.",
-        "MEDA combines two components. Query-decisive Manifestation Steering retrieves imaging findings that are relevant to the query and treats them as trusted guidance for building activation-steering directions, and Principle-driven Diagnosis Induction builds diagnostic prompts that embed expert diagnostic principles to encourage clinician-like reasoning. The approach is evaluated on medical VQA and report generation across radiology, ophthalmology and pathology datasets (including MIMIC-CXR, IU-Xray, RAD-VQA, SLAKE, Harvard-FairVLMed and PMC-OA).",
-        "The abstract reports that MEDA improves response factuality for both VQA and report generation across several modalities, with up to 10.6% improvement on IU-Xray, and that it generalizes across datasets and stays robust with few samples. Takeaway: retrieval-conditioned steering directions, where the steering vector depends on evidence retrieved for the specific query, are a reusable design for domain-specific steering, including medical imaging models. The abstract gives only the best-case gain and no baseline comparisons, so the size of the advantage over other editing methods has to be checked in the paper; the authors note that MEDA, like other activation editing methods, needs access to model activations and so cannot be applied to closed-source models."
-      ],
-      "score": 4
-    },
-    {
       "id": "arxiv:2612.16482",
       "title": "Causal Decomposition of Loyalty Expression and Concealment in Language Models",
       "authors": [
@@ -141,39 +85,6 @@
         "Both restricting shared data to the same epitope-binding class and adding the Jaccard-similarity bias improve performance. The multi-task model beats GNL on 29 of the 30 antibodies and ENS (LBUM) on 22 of 33, and predicts neutralization for unseen antibodies with only small losses. Takeaway: biasing TabPFN's sample attention with task-similarity information is a simple way to turn a tabular foundation model into a multi-task learner for small, related tabular tasks, which could be useful for adapting tabular foundation models with few labels. The abstract reports win counts rather than absolute metrics, and this is a bioRxiv preprint that has not been certified by peer review; code is released."
       ],
       "score": 4
-    },
-    {
-      "id": "arxiv:2612.17119",
-      "title": "CAFE: Cost-efficient Agentic Explanation of SAE Features via Stagnation-aware Early Stopping",
-      "authors": [
-        "Jiaojiao Han",
-        "Zhenjie Wan",
-        "Xiujin Liu",
-        "Jinman Zhao",
-        "Minghao Guo",
-        "Mengru Wang",
-        "Julian McAuley",
-        "Xin Xu"
-      ],
-      "affiliations": [
-        "UC San Diego",
-        "Zhejiang University",
-        "University of Michigan"
-      ],
-      "url": "https://arxiv.org/abs/2612.17119",
-      "pdf_url": "https://arxiv.org/pdf/2612.17119",
-      "source": "arXiv cs.LG (preprint; comment: work in progress)",
-      "published": "2026-12-10",
-      "topics": [
-        "sae"
-      ],
-      "tldr": "CAFE cuts the token cost of agentic SAE feature explanation by stopping iterative refinement when extra tests stop helping and using an output-side TokenChange signal for final verification, keeping explanation quality competitive with iterative agentic baselines.",
-      "summary": [
-        "Sparse autoencoders split LLM representations into sparse features, but explaining what each feature means is still hard. Agentic explainers refine hypotheses iteratively using activation-based tests, yet refinement can keep going even when extra tests add little, which wastes a large number of tokens.",
-        "CAFE adds a stagnation-aware handoff rule that ends unproductive refinement early, and uses TokenChange, an output-side signal, as extra evidence when verifying the final explanation. It is evaluated on SAEs from different model families over multiple runs and compared with existing iterative agentic explanation baselines, with ablations of the handoff rule and the TokenChange evidence.",
-        "The abstract reports that CAFE substantially reduces token consumption while keeping explanation quality competitive with iterative agentic baselines; ablations show the stagnation-aware handoff lowers token use compared with longer fixed iteration budgets, while TokenChange mainly helps explanation quality. Takeaway: for large-scale SAE feature labelling, early stopping based on stalled improvement is a cheap way to control cost, and output-side evidence can complement activation-based tests. No numbers are given in the abstract, the comment marks the paper as work in progress, and the explanation-quality metrics are not described there."
-      ],
-      "score": 3
     }
   ]
 }
