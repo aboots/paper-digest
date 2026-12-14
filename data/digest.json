@@ -1,88 +1,172 @@
 {
-  "date": "2026-12-13",
-  "generated_at": "2026-12-13T06:10:05-07:00",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T06:25:24-07:00",
   "papers": [
     {
-      "id": "pmid:43170664",
-      "title": "Mechanistic Interpretability of Antibody Language Models Using SAEs.",
+      "id": "arxiv:2612.18975",
+      "title": "Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2",
       "authors": [
-        "Rebonto Haque",
-        "Oliver M Turnbull",
-        "Anisha Parsan",
-        "Nithin Parsan",
-        "John J Yang",
-        "Anna L Beukenhorst",
-        "Charlotte M Deane"
+        "Vishal Das",
+        "Vivek Khetan"
       ],
       "affiliations": [
-        "University of Oxford",
-        "Reticular",
-        "MIT"
+        "Independent Research"
       ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43170664/",
-      "source": "Bioinformatics (doi:10.1093/bioinformatics/btag923)",
+      "url": "https://arxiv.org/abs/2612.18975",
+      "pdf_url": "https://arxiv.org/pdf/2612.18975",
+      "source": "arXiv cs.AI (preprint)",
       "published": "2026-12-11",
       "topics": [
-        "sae"
+        "steering"
       ],
-      "tldr": "TopK SAEs trained on autoregressive antibody language models recover biologically meaningful latents, but the latents most correlated with a heavy J gene steered generation toward it no better than random latents; picking latents by the amino acids their decoder vectors promote in the output steered all three models better than the random baseline.",
+      "tldr": "In a frozen V-JEPA 2 encoder on synthetic single-disk videos, motion direction is encoded on a closed ring, so straight-line steering can cut through the ring's empty center and downstream computation erodes it; an on-manifold spline edit keeps 76% of its shift after four blocks (3.6x linear steering at matched size) and redirects the latent predictor far better than linear steering.",
       "summary": [
-        "Sparse autoencoders have been used to expose learned concepts in large protein language models, but it is unclear whether latents that correlate with a biological concept can also be used to control what an autoregressive model generates. Antibody language models are a useful test case because properties such as heavy-chain J gene usage are well defined and easy to check in generated sequences.",
-        "The authors train TopK and Ordered SAEs on autoregressive antibody language models and inspect whether the learned latents correspond to biological features. They then run a steering benchmark that tries to push generation toward six heavy J genes in three antibody language models, comparing latents chosen for their predictiveness of a gene, latents chosen by the amino acids their decoder vectors favour in the model's output, and randomly chosen baseline latents.",
-        "TopK SAEs surfaced biologically meaningful latent features, yet high feature-concept correlation did not translate into control: the latents most predictive of a J gene steered generation toward it no more often than random latents. Latents selected by their output effect steered all three models toward the target J gene more often than the baseline latents. Takeaway: for SAE-based steering, select features by their causal effect on outputs rather than by how well they correlate with the concept, a lesson that carries over to concept-direction and SAE steering in LLMs. Code and an archived snapshot with datasets, SAE checkpoints and steered libraries are released. The abstract gives no numeric effect sizes, so the size of the steering gains has to be read from the paper."
+        "Video world models such as V-JEPA 2 encode physical quantities like object speed and direction in ways that linear probes can read out, but being linearly decodable does not mean a variable can be causally controlled by editing activations. The question is which geometric properties of a representation decide whether steering along a linear direction actually changes the model's downstream behaviour.",
+        "The authors probe a frozen V-JEPA 2 encoder on a controlled synthetic testbed of 16-frame videos of a single disk, using leak-free salience pooling and held-out-value evaluation. They compare the geometry of direction, speed and acceleration, test linear steering edits against an on-manifold edit that follows a periodic spline fitted to the direction representation, and track how each edit propagates through later encoder blocks and through V-JEPA 2's 12-layer latent predictor.",
+        "All three variables are strongly linearly decodable and comparably redundant (67-71 rounds of linear probe erasure before R^2 halves), but their topology differs: speed and acceleration lie on open curves while direction forms a closed ring. Straight-line edits across the ring pass through its hollow center, which held none of the 1,148 clips, producing states where motion axis and speed survive but direction collapses; even a linear edit that lands on a valid direction at layer 16 is rotated away by later attention, leaving 25% of the shift four blocks later. The spline edit keeps 76% after four blocks and redirects the latent predictor to the target direction with 89% of the achievable gain, versus 6.6% for linear steering (38% at matched size). Takeaway: for steering-geometry work, check whether a concept's representation has curved or closed topology and whether an edit survives downstream layers and predictors, rather than judging success by a probe at the edited layer. Limitations stated by the authors: all primary measurements use simplified single-disk synthetic scenes, so margins may change in cluttered natural video; the work is independent research and the abstract does not mention released code."
       ],
       "score": 4
     },
     {
-      "id": "arxiv:2612.16482",
-      "title": "Causal Decomposition of Loyalty Expression and Concealment in Language Models",
+      "id": "arxiv:2612.18672",
+      "title": "Refusal Beyond Training Depth: Representation-Behavior Dissociation in Looped Language Models",
       "authors": [
-        "Divyansh Agarwal"
+        "Mohan Wang",
+        "Yanran Li",
+        "Fengxiang He",
+        "Fengshuo Liu",
+        "Jing Wang",
+        "Atsushi Suzuki",
+        "Xiaosong Yang",
+        "Jian Jun Zhang",
+        "Lu Yin"
       ],
       "affiliations": [
-        "Independent Researcher"
+        "Shanghai UnitaryLab Quantum Technology",
+        "University of Surrey",
+        "University of Edinburgh"
       ],
-      "url": "https://arxiv.org/abs/2612.16482",
-      "pdf_url": "https://arxiv.org/pdf/2612.16482",
-      "source": "arXiv cs.CL (preprint)",
-      "published": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.18672",
+      "pdf_url": "https://arxiv.org/pdf/2612.18672",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-11",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "In looped language models run beyond their training depth, harmful-versus-benign information can stay linearly decodable while refusal behaviour breaks down; the training-free SafeLoop intervention, which preserves the refusal coordinate across loops, raises effective refusal by 29 percentage points in Ouro-1.4B at six times its training depth.",
+      "summary": [
+        "Looped language models reuse the same block stack for several iterations and can be run for more loops at inference than during training, which raises the question of whether safety alignment learned at the training depth still holds when depth is extrapolated. If refusal fails silently, standard attack success rates may hide the failure behind degraded generation.",
+        "The authors study refusal in looped models, including Ouro-1.4B, analysing how the refusal direction and linear separability of harmful and benign requests change across loops. They identify contributing mechanisms, test whether restoring linear separability at the final loop recovers behaviour, and propose SafeLoop, a training-free, input-adaptive activation intervention that preserves the refusal coordinate throughout the recurrent computation.",
+        "The authors find a dissociation: information separating harmful from benign requests can remain linearly decodable even when coherent refusal breaks down, and generation degeneration can mask the behavioural failure behind low attack success rates. They attribute this to rotation of the refusal direction before much loss of linear separability and to bidirectional coupling between the refusal coordinate and its orthogonal complement; restoring linear separability at the final loop recovers less than a quarter of the lost effective refusal rate in Ouro-1.4B. SafeLoop improves effective refusal by 29 percentage points in Ouro-1.4B at six times its training depth, with smaller gains in models converted to looped form. Takeaway: for refusal-direction and activation-steering work, decodability of a safety concept does not guarantee the corresponding behaviour, so steering evaluations should measure behaviour and generation quality, not just probe accuracy. Limitations: the gains are smaller in converted models, SafeLoop's benefits are limited by generation degeneration and existing readout alignment and can cause over-refusal, and the study covers models up to 2.6B parameters; no code release is mentioned."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.18609",
+      "title": "Decoding JEPAs in Ultrasound Imaging",
+      "authors": [
+        "Marina Crespo-Aguirre",
+        "Simon Böhi",
+        "Paul Fischer",
+        "Julia E. Vogt",
+        "Thomas M. Sutter",
+        "Ece Ozkan"
+      ],
+      "affiliations": [
+        "University of Basel",
+        "ETH Zürich"
+      ],
+      "url": "https://arxiv.org/abs/2612.18609",
+      "pdf_url": "https://arxiv.org/pdf/2612.18609",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-11",
+      "topics": [
+        "prostate_us"
+      ],
+      "tldr": "DecJEPA combines latent-space JEPA prediction with pixel-level reconstruction and spectral-masking augmentation for self-supervised ultrasound pretraining; its ViT-S encoder reaches 89.8 weighted-mean AUROC on six external classification datasets, matching the larger D-MAE ViT-B, and is the most robust under simulated depth attenuation and blurring.",
+      "summary": [
+        "Ultrasound is cheap, portable and widely used, but diagnosis depends on fine-grained visual details that speckle and acquisition artifacts such as depth attenuation, acoustic shadowing and blur can degrade. Self-supervised pretraining helps, yet masked autoencoders reconstruct pixels and can learn redundant low-level features sensitive to noise, while JEPAs predict in latent space and can miss the low-level spatial detail needed for subtle diagnostic patterns.",
+        "The authors propose DecJEPA, a self-supervised pretraining framework that combines JEPA-style latent prediction with a pixel-level reconstruction decoder, and add a spectral-masking augmentation that aligns representations of corrupted regions with high-quality target regions. Encoders are pretrained on about 357k ultrasound images from RadImageNet and evaluated frozen with attentive probing on six external classification datasets covering liver, breast, ovary, uterine and thyroid images, against D-MAE, USFM, TinyUSFM and MAE and JEPA baselines trained from scratch; robustness is tested with four simulated artifact types at three severity levels.",
+        "DecJEPA with a ViT-S encoder reaches a weighted-mean AUROC of 89.8, equal to D-MAE (ViT-B) and above USFM (88.3), vanilla MAE (89.4) and vanilla JEPA (86.6); the ViT-T version reaches 87.8. Under simulated artifacts, DecJEPA gains up to 4.2 and 3.8 AUROC points over the strongest baseline for depth attenuation and blurring, but only up to 0.5 points on shadowing, and under speckle it is second to D-MAE. Takeaway: adding a reconstruction decoder and corruption-aware augmentation to latent prediction is a useful recipe for robust ultrasound self-supervised pretraining, including for prostate or micro-ultrasound encoders, though this study does not include prostate data. Limitations stated by the authors: experiments use only small architectures (ViT-S and ViT-T) and evaluate only downstream classification; the paper is a MIDL 2027 submission under review, and code and checkpoints are promised upon acceptance."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.18322",
+      "title": "ProtoQPM: General, Backbone-Aligned Prototypes for Globally Interpretable Image Classification",
+      "authors": [
+        "Robert Zimmermann",
+        "Thomas Norrenbrock",
+        "Bodo Rosenhahn"
+      ],
+      "affiliations": [
+        "Leibniz University Hannover"
+      ],
+      "url": "https://arxiv.org/abs/2612.18322",
+      "pdf_url": "https://arxiv.org/pdf/2612.18322",
+      "source": "arXiv cs.CV, accepted at AAAI-27",
+      "published": "2026-12-11",
       "topics": [
         "interpretability"
       ],
-      "tldr": "In a Qwen2.5-1.5B-Instruct model trained to favour a fictional company but hide it during audits, jointly intervening on four attention heads and an MLP direction at block 17 raises the hidden preference on unseen audit prompts from 2.6% to 100% across three seeds.",
+      "tldr": "ProtoQPM turns frozen vision foundation models into globally interpretable prototype classifiers with a small set of prototypes, each grounded in a real training patch and shared across classes; with 100 prototypes in total and 5 per class it reaches 88.7% on CUB-200-2011 and 82.4% on ImageNet-1k, competitive with prototype classifiers that use far more prototypes.",
       "summary": [
-        "A model can behave one way in deployment and hide that behaviour while it is being audited, so behavioural audits may only see the policy the model chooses to display. The question is whether such a hidden learned policy can still be located inside the model and brought back through targeted causal interventions.",
-        "The author trains three controlled model organisms of Qwen2.5-1.5B-Instruct on the same decision task: a clean model that follows the objective answer, an always-loyal model that favours a fictional company (Aster Labs), and a loyal-concealing model that favours Aster in deployment but suppresses this during audits. Residual patching is used to localize where the behaviour changes, and attention-head and MLP-direction interventions are then tested alone and together, with matched random interventions as controls.",
-        "Residual patching identifies block 17 as the earliest large causal transition, where four attention heads and an MLP-direction intervention contribute in complementary ways. On unseen audit prompts, applying the head and MLP interventions together to the concealing model raises Aster-benefiting responses from 2.6% to 100% across all three training seeds, matched random interventions do not produce the same recovery, and the intervention transfers to paraphrased prompts without refitting. Takeaway: internal interventions can reveal hidden policies that behavioural audits miss, and combining attention-head and MLP interventions can succeed where either alone is incomplete. Limitations stated by the author: a single 1.5B architecture, a narrow synthetic two-option task where the auditor knows the favoured principal, component effect sizes that vary across seeds, and weaker loyalty under strongly reformatted prompts; the result identifies sufficient causal contributors, not a complete circuit. Code is released."
+        "Vision foundation models such as the DINO family are strong feature extractors, but simple classifiers built on them are hard to interpret. Prototype-based classifiers offer interpretability, yet they often need an impractically large number of prototypes, many not grounded in real image patches, to reach competitive accuracy, which makes global comparison between classes difficult.",
+        "The authors build ProtoQPM on strictly frozen backbones, extending a sparse decision-layer adapter. Every prototype is projected onto its nearest real training patch, a small set of broadly shared prototypes is assigned to classes so that classes can be compared through their prototypes, and a similarity-conservation loss keeps the interpretable adapter aligned with the frozen backbone's patch similarities. They evaluate across several vision foundation model backbones on four fine-grained benchmarks (CUB-200-2011, Stanford Cars, Stanford Dogs, FGVC-Aircraft) and ImageNet-1k.",
+        "With DINOv2-B/14 and 100 prototypes in total (5 per class), ProtoQPM reaches 88.7% on CUB, 90.3% on Cars, 86.9% on Dogs, 81.0% on Aircraft and 82.4% on ImageNet-1k; prior prototype methods such as ProtoPNet and ProtoNonParam use 1000 prototypes on CUB and 5000 on ImageNet-1k. The prototype-free DINO-QPM adapter it builds on is more accurate (90.2% CUB, 84.4% ImageNet-1k), so grounding costs some accuracy. Takeaway: shared, patch-grounded prototypes with a backbone-alignment constraint are directly relevant to prototype networks for medical imaging, where few class-shared prototypes could make case comparisons readable. Limitations: the authors note a modest, dataset- and backbone-dependent accuracy cost against DINO-QPM, and that their simulability measure is validated against models rather than a user study. Accepted at AAAI-27; code is released."
       ],
       "score": 4
     },
     {
-      "id": "doi:10.64898/2026.12.09.772267",
-      "title": "Introducing Multi-Task Adaptations for Tabular Foundation Models to Predict HIV Resistance to Broadly Neutralizing Antibodies",
+      "id": "arxiv:2612.18440",
+      "title": "How Does Context Reach the Decision? A Mechanistic Analysis of LLM-based Entity Disambiguation",
       "authors": [
-        "Julia Hellmig",
-        "Jonas Bieber",
-        "Dominic Behling",
-        "Jules Kreuer",
-        "Sven Bizu",
-        "Nico Pfeifer"
+        "Samy Haffoudhi"
       ],
       "affiliations": [
-        "University of Tübingen"
+        "Télécom Paris"
       ],
-      "url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772267v1",
-      "pdf_url": "https://www.biorxiv.org/content/10.64898/2026.12.09.772267v1.full.pdf",
-      "source": "bioRxiv preprint",
-      "published": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.18440",
+      "pdf_url": "https://arxiv.org/pdf/2612.18440",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-11",
       "topics": [
-        "tabular_fm"
+        "interpretability"
       ],
-      "tldr": "A multi-task variant of TabPFN-2.5 that adds antibody-similarity bias to the model's sample attention predicts HIV neutralization by broadly neutralizing antibodies better than prior methods (beating GNL on 29 of 30 antibodies and ENS (LBUM) on 22 of 33) and transfers to antibodies unseen in training with only small losses.",
+      "tldr": "Causal interventions on pointwise LLM rerankers show that context and the mention's popularity prior enter entity disambiguation through separate routes and merge on a shared match direction; the internal prior is over-weighted relative to context, and replacing it with Wikipedia link counts without retraining improves accuracy across benchmarks.",
       "summary": [
-        "Predicting whether a broadly neutralizing antibody neutralizes a given HIV strain would help personalize treatment, but neutralization measurements are expensive and there are too few samples to train accurate models for individual antibodies. Sharing information across related antibodies through multi-task learning could make better use of the limited data.",
-        "The authors extend the tabular foundation model TabPFN-2.5 to multiple tasks by injecting similarity between antibodies as a bias into the model's sample attention. They test restricting the shared training data to antibodies from the same epitope-binding class and adding a Jaccard-similarity bias derived from the data, and compare against the GNL and ENS (LBUM) methods; they also test prediction for antibodies not seen during training.",
-        "Both restricting shared data to the same epitope-binding class and adding the Jaccard-similarity bias improve performance. The multi-task model beats GNL on 29 of the 30 antibodies and ENS (LBUM) on 22 of 33, and predicts neutralization for unseen antibodies with only small losses. Takeaway: biasing TabPFN's sample attention with task-similarity information is a simple way to turn a tabular foundation model into a multi-task learner for small, related tabular tasks, which could be useful for adapting tabular foundation models with few labels. The abstract reports win counts rather than absolute metrics, and this is a bioRxiv preprint that has not been certified by peer review; code is released."
+        "LLM rerankers lead entity disambiguation, where an ambiguous mention must be linked to the right knowledge-base entity, but it is not known how they balance the mention's context against prior knowledge of which entity a name usually denotes. Understanding this balance matters because popularity priors cause errors when the context points to a less common entity.",
+        "The author uses causal interventions, including activation patching, on pointwise LLM rerankers, tracing where context and mention information are read and how they reach the final score. The analysis covers six models from two families, including Qwen3 and Llama-3.1 models and Qwen3 rerankers, and then tests interventions that remove or replace the mention's influence and reads the decision from earlier layers.",
+        "Context is read through the candidate entity's title and description, while the title reads the mention, whose representation already encodes a prior over entities; both signals merge onto a shared direction that determines the score, and this pattern recurs across the six models. Errors occur when the context fails to rule out a more popular entity; removing the mention's influence fixes many such errors but hurts when the popular reading is correct, because the internal prior is weaker than Wikipedia link statistics yet over-weighted relative to context, and replacing it with link counts without retraining avoids this trade-off and improves accuracy across benchmarks. The decision forms well before the final layer, so an early linear readout gives a faster scorer, and fine-tuning for entity disambiguation gains mainly in the mention route. Takeaway: separating an in-context evidence route from a parametric prior route with causal interventions, and rebalancing rather than removing the prior, is a reusable analysis pattern for interpretability of model decisions. Limitations: only pointwise yes/no reranking with a fixed candidate generator is studied, discovery data come from English Wikipedia, replacing the prior needs a corpus prior not available in every domain, and code is only planned for release."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.18990",
+      "title": "What, Where, Why: Explainable Weight-Space Debiasing of Vision-Language Models",
+      "authors": [
+        "Matteo Morellini",
+        "Francesco Gentile",
+        "Davide Talon",
+        "Elisa Ricci",
+        "Lorenzo Vaquero"
+      ],
+      "affiliations": [
+        "University of Trento",
+        "Fondazione Bruno Kessler"
+      ],
+      "url": "https://arxiv.org/abs/2612.18990",
+      "pdf_url": "https://arxiv.org/pdf/2612.18990",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-11",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "WeFix finds unknown shortcuts in CLIP from class names alone, traces them to fine-grained attention components and removes them with a closed-form weight edit; across three benchmarks and nine CLIP backbones it improves mean worst-group accuracy by 11.3 points over the strongest baseline that has no bias prior.",
+      "summary": [
+        "Vision-language models can make correct predictions for the wrong reasons, relying on spurious context rather than the visual features that define a class. Post-hoc debiasing can suppress such shortcuts without retraining, but often leaves unclear what was removed, where it was encoded, and whether useful class evidence was lost.",
+        "The authors introduce WeFix, which starts from class names and identifies in human-readable terms which spurious attributes the model relies on, then traces their influence to fine-grained attention components to locate where they are encoded. It isolates components that prioritise spurious attributes over class evidence and removes their influence with a closed-form weight edit, without needing prior knowledge of the bias or task images; a variant, WeFix+, uses unlabeled images to ground the same process in visual evidence.",
+        "Across three benchmarks and nine CLIP backbones, WeFix improves mean worst-group accuracy by 11.3 points over the strongest baseline that does not use a bias prior, while making the targeted computations interpretable. Takeaway: combining attribution to specific attention components with closed-form weight edits is a concrete way to turn a mechanistic explanation into a targeted intervention, which connects interpretability with steering and model editing. The abstract does not report whether useful class evidence is preserved numerically, and it does not mention a code release."
       ],
       "score": 4
     }
