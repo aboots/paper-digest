@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T06:11:36-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.21282",
+      "title": "Matryoshka Transcoders and Hierarchy Misalignment: When SAE Absorption Protection Does Not Transfer",
+      "authors": [
+        "Quoc Dat Ngo",
+        "Hung Nguyen"
+      ],
+      "affiliations": [
+        "Adelaide University"
+      ],
+      "url": "https://arxiv.org/abs/2612.21282",
+      "pdf_url": "https://arxiv.org/pdf/2612.21282",
+      "source": "arXiv cs.AI, accepted at NeurIPS 2026",
+      "published": "2026-12-14",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "Matryoshka nested-prefix training, which reduces feature absorption in SAEs, forms hierarchies in Gemma-2-2B transcoders but does not reduce absorption; adding a source-space loss term cuts full absorption by a factor of 5 to 17 in both Matryoshka and BatchTopK transcoders.",
+      "summary": [
+        "Sparse autoencoders split activations into sparse features, and transcoders extend the idea by mapping MLP inputs to MLP outputs, which makes them attractive for circuit analysis. Matryoshka nested-prefix training is a well-known fix that reduces feature absorption in SAEs by pushing broad features into early dictionary prefixes, but it was unclear whether that benefit carries over to transcoders.",
+        "The authors train Gemma-2-2B MLP transcoders at width 16k with a matched recipe, comparing Matryoshka training against flat BatchTopK on reconstruction, first-letter feature quality and feature absorption. Bridge controls remove the cross-space map to check whether any difference is specific to predicting MLP outputs from MLP inputs, and they test a modified loss that adds a source-space term.",
+        "Matryoshka transcoders do form genuine prefix hierarchies but do not inherit the absorption benefit: flat BatchTopK reconstructs MLP outputs better, learns cleaner first-letter features and has slightly lower full absorption. The authors attribute this to hierarchy misalignment, because prefix losses reward covariance with the reconstruction target, so early transcoder groups favour directions that predict the MLP output rather than broad semantic parents in the source space. Adding the source-space term lowers full absorption by a factor of 5 to 17 in both Matryoshka and BatchTopK transcoders at the tested layers where source and target letter geometry diverge, yet Matryoshka still gains no consistent advantage. Takeaway: for SAE and transcoder work, a hierarchical objective does not guarantee the interpretability property it was designed for when the dictionary maps between two activation spaces; check what geometry the hierarchy organizes, and consider a source-space loss term. The abstract reports results on Gemma-2-2B MLP transcoders at one width, and the gain from the source-space term is reported for the tested layers where letter geometry diverges."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2612.20485",
+      "title": "One Concept, Three Vectors: How the Contrast Format Shapes Activation Steering",
+      "authors": [
+        "Shuhe Wang",
+        "Yulia Otmakhova",
+        "Jey Han Lau",
+        "Eduard Hovy"
+      ],
+      "affiliations": [
+        "University of Melbourne"
+      ],
+      "url": "https://arxiv.org/abs/2612.20485",
+      "pdf_url": "https://arxiv.org/pdf/2612.20485",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-13",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "The prompt format used to build a steering vector changes what the vector encodes: across three lexical steering tasks, Winograd-style contrasts, where prompts differ in one event-structural variable, generally steer best and do the least damage to unrelated contexts.",
+      "summary": [
+        "A steering vector is only as good as the contrastive prompts it is built from, yet the design of those prompts is rarely treated as a choice in its own right. Different contrast formats could inject different extra signals into the resulting vector, which would affect both steering success and side effects.",
+        "The authors compare three contrast formats on the same source-target concept pairs: multiple-choice questions that vary a committed answer label, a Hangman format that varies a list of related words, and Winograd-style contrasts that they introduce, where the two prompts differ only in one event-structural variable such as the agent or the order of two compared entities. They evaluate on three lexical steering tasks (causal attribution, comparative magnitude and negation) and analyse the vectors with sparse autoencoders and a counterfactual completion metric.",
+        "Winograd vectors generally perform best on both steering success and minimal damage to unrelated contexts. The SAE and counterfactual analyses indicate that all three vectors encode the core concept, but each adds its own extra component: relational for Winograd, lexical for Hangman, and an answer-label format component for MCQ. Takeaway: for steering work, treat the contrast format as a design choice and check with SAE decomposition what non-concept components a vector carries, since those extras are passed on to the intervention. The study covers three lexical tasks, and the abstract gives no numeric scores or model sizes; dataset and code are released on GitHub."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.20803",
+      "title": "One Model, Two Failure Modes: Near-Orthogonal Hallucination Directions in Large Vision-Language Models",
+      "authors": [
+        "Ming Feng",
+        "guanghui Pan",
+        "Liao Wenjie",
+        "Jiaqing Lyu",
+        "Liangjie Zhao"
+      ],
+      "affiliations": [
+        "UCAS",
+        "Beijing Institute of Technology",
+        "Tsinghua University"
+      ],
+      "url": "https://arxiv.org/abs/2612.20803",
+      "pdf_url": "https://arxiv.org/pdf/2612.20803",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-13",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "In large vision-language models, hallucination directions for open-ended captioning and for binary object-existence probes are nearly orthogonal (mean principal angles 79 to 86.5 degrees), so steering that fixes one regime barely affects the other; a combined method, ORBIT, cuts CHAIRs on LLaVA-1.5 from 59.6% to 11.8%.",
+      "summary": [
+        "Large vision-language models hallucinate objects in two settings: free-form captioning (open generation) and binary questions about whether an object exists (factual probes). Mitigations that work in one setting often fail in the other, and the reason has been unclear.",
+        "The authors give a geometric account by comparing, across three architectures and at every probed layer, the hallucination subspace of open generation with the evidence subspace of factual probes, using principal angles and within-task split-half and random baselines. They test causality by applying directions from one regime to the other, and build ORBIT, a training-free method on one frozen model that combines task-aligned soft-gated steering (ORBIT-SG) with conservative claim verification (ORBIT-CV).",
+        "The two subspaces sit at mean principal angles of 79 to 86.5 degrees, close to a random baseline but far above within-task split-half angles. Causally, factual directions leave open-generation CHAIRs essentially unchanged while the aligned direction lowers them from 22.5% to 12.5%, and the open-generation direction changes at most one of 9,000 POPE decisions. On LLaVA-1.5, ORBIT reduces CHAIRs from 59.6% to 11.8% under the 512-token protocol, an 80% relative reduction, with captions longer than the base model. Takeaway: for steering-geometry work, a direction found for one evaluation setting may be nearly orthogonal to the direction that matters in another, so test interventions across evaluation regimes rather than assuming transfer. The abstract does not state whether code is released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.21710",
+      "title": "Sparse-Probe Activation Steering for Capability-Preserving Sycophancy Mitigation in LLMs",
+      "authors": [
+        "Yangfu Zhu",
+        "Hang Feng",
+        "Pengpeng Zhou",
+        "Yuan Xie",
+        "Jiachen Tan",
+        "Linyue Wei",
+        "Yuandong Wang",
+        "Zhenzhou Shao"
+      ],
+      "affiliations": [
+        "Capital Normal University",
+        "University of Tokyo",
+        "Beijing University of Posts and Telecommunications"
+      ],
+      "url": "https://arxiv.org/abs/2612.21710",
+      "pdf_url": "https://arxiv.org/pdf/2612.21710",
+      "source": "arXiv cs.CL, accepted at AAAI 2027",
+      "published": "2026-12-14",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "SPAS trains a K-sparse probe to find a small set of activation dimensions tied to sycophancy and steers only those at token level, achieving the highest truthfulness and sycophancy-capability balance scores on all five LLMs and three interaction formats tested.",
+      "summary": [
+        "Sycophancy, where an LLM agrees with the user at the expense of truthfulness, is increasingly targeted with activation steering at inference time. Because of superposition and polysemantic neurons, sycophancy signals and capability-relevant signals can share activation components, so steering that suppresses sycophancy can also damage other task-relevant representations.",
+        "SPAS first builds behaviour-controlled pairs of sycophantic and non-sycophantic trajectories and extracts their internal activations. It then trains a K-sparse probe to localise sycophancy-related features to a sparse subset of dimensions; because choosing the most predictive K dimensions is NP-hard, it iteratively keeps the dimensions with the largest probe coefficients to find a sparse support. The intervention is applied per token, and the sparsity bias is meant to limit interference with general capabilities.",
+        "Across five LLMs and three interaction formats, SPAS reports the highest truthfulness and Sycophancy-Capability Balance (SCB) scores on every backbone. Takeaway: using a sparse probe to restrict steering to a small set of dimensions is a practical way to reduce collateral damage when the target behaviour overlaps with capability features, which is relevant to steering-geometry and feature-selection work. The abstract does not give numeric scores or name the models, and it does not mention a code release."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.21288",
+      "title": "Looped Transformers Share One Feature Space and Repair Removed Features",
+      "authors": [
+        "Anqi Li",
+        "Zhixuan Ge",
+        "Jiarong Qian",
+        "Wei Qiu"
+      ],
+      "affiliations": [
+        "Rice University"
+      ],
+      "url": "https://arxiv.org/abs/2612.21288",
+      "pdf_url": "https://arxiv.org/pdf/2612.21288",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "In pretrained looped transformers, all loop iterations share one SAE feature space, and the next iteration writes back most of a feature removed at one iteration (only 23% of the removal persists in Ouro and 14% in recAMPLIFY, versus 83% and 98% in non-looped models), so features should be read with one SAE and removed at every iteration.",
+      "summary": [
+        "Looped transformers run the same block of layers several times, and pretrained looped models now exist for text (Ouro) and proteins (recAMPLIFY). SAEs are usually trained separately per layer and tested by removing a feature at one layer, which raises two questions for looped models: whether each iteration needs its own SAE, and whether a removed feature stays removed.",
+        "The authors compare Ouro-1.4B and recAMPLIFY-1m with comparable non-looped transformers, analysing whether iterations share a feature space and what happens to a concept after it is removed at one iteration. They trace which part of the looped block restores removed features by holding MLP outputs at unperturbed values, and measure the effect of removing a feature at all four iterations versus single removals.",
+        "All iterations share one feature space, so a single SAE covers them all, unlike the layers of a non-looped transformer. After a concept removal, only 23% of what was removed is still missing after the next iteration in Ouro and 14% in recAMPLIFY, compared with 83% and 98% in the non-looped models; this repair is done by the MLPs of the looped block, since most of a removal stays missing when their outputs are held fixed. Because of the repair, removing a feature at all four iterations hurts predictions 3.4 times (Ouro) and 4.2 times (recAMPLIFY) as much as the four single removals combined. As an application, detectors built from a few features of the protein model anticipate 1,138 Swiss-Prot annotations added since 2020, of which copying annotations from related proteins misses 80%. Takeaway: for SAE-based interventions on looped or recurrent architectures, ablations at a single pass can be undone downstream, so check persistence across iterations and intervene at every iteration. The abstract does not mention released code."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.22012",
+      "title": "Predict and Intervene: What Interventional Training Adds to a Tabular Foundation Model",
+      "authors": [
+        "Andrija Petrović",
+        "Vasilije Todorović",
+        "Andreja Andrejić",
+        "Miloš Milićević",
+        "Emilija Stevanović"
+      ],
+      "affiliations": [
+        "University of Belgrade",
+        "Factory Group"
+      ],
+      "url": "https://arxiv.org/abs/2612.22012",
+      "pdf_url": "https://arxiv.org/pdf/2612.22012",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "Adding interventional training to TabPFN-3.5 (IPFN) improves causal effect estimation on six of eight Do-PFN benchmark families, but much of the gain is already in the weights when used as a plain S-learner, the prior was tuned while inspecting that benchmark, and simple estimators given the same side information do as well or better.",
+      "summary": [
+        "Tabular foundation models are trained to predict p(y|x), but many questions about tables are interventional, such as what happens if a treatment is applied. It is not clear how much explicitly training such a model on interventions adds beyond what its predictive weights already provide.",
+        "The authors add 1.2M zero-initialised parameters for intervention state, experimental-row flags and column labels to TabPFN-3.5 and train all weights for one million steps on a prior over structural causal models with paired factual and intervened units. The same weights can be compared with their exact starting point, used as a plain S-learner, or queried with do(.), and prediction-only controls probe the role of the prior. They compare against fourteen baselines and simple estimators given the same side information on synthetic, semi-synthetic and physical benchmarks, two of which were built after the model was final.",
+        "The trained model, IPFN, estimates effects markedly better than its starting point on six of eight Do-PFN benchmark families, especially where covariate overlap fails, and beats classical and most amortised estimators. Most of the gain sits in the weights: used as a plain S-learner, they match or beat the do-query on six families. The authors note they designed the prior while inspecting this benchmark, and on held-out studies from their own prior the gain is small. On a blind physical system the do-query reports about half the spurious effect of the baselines but also shrinks real randomised effects, doing no better overall than halving the S-learner estimate, while on a second physical system it does separate causes from non-causes; with few treated units (Lalonde) it behaves like an S-learner and trails T-learners. Side information matters most: 150 flagged experimental rows cut error under hidden confounding from 0.46 to 0.13, but simple estimators given the same flag do as well or better, and ordinary prediction costs about 4% in pinball loss. Takeaway: for tabular foundation model research, compare an adapted model against its own weights used plainly and against simple baselines given the same side information, and hold out benchmarks, because headline gains can come from the weights or the side information rather than the new query. Code and weights are released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.21724",
+      "title": "Can a model pretrained on synthetic data accurately estimate statistics for places that surveys barely reach?",
+      "authors": [
+        "Nora Würz",
+        "Steffen Popp",
+        "Timo Schmid"
+      ],
+      "affiliations": [
+        "University of Bamberg"
+      ],
+      "url": "https://arxiv.org/abs/2612.21724",
+      "pdf_url": "https://arxiv.org/pdf/2612.21724",
+      "source": "arXiv stat.ME (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "TabPFN estimates small-area means about as accurately as tailored mixed models without being fitted per application: across 16 survey populations with median area samples of 3 to 30, it was at least as accurate as the linear mixed model in all 16 and the most accurate in nine.",
+      "summary": [
+        "Statistics broken down by region and population group are in growing demand, but finer breakdowns leave only a handful of survey respondents per group. Small area estimation handles this with mixed models tailored to each application, while tabular foundation models such as TabPFN learn their assumptions once from millions of synthetic datasets and apply them without fitting; whether this works for groups with very few respondents had not been tested.",
+        "The authors run a simulation study on 16 survey-based populations from four continents, with median area sample sizes between 3 and 30. They compare TabPFN with the standard linear mixed model and its machine-learning extensions, separately for sampled areas and for areas without respondents, and test whether adding an explicit random effect helps TabPFN.",
+        "In sampled areas, TabPFN was at least as accurate as the mixed model in all 16 populations and the most accurate method in nine; in areas without respondents it was the most accurate on average. Unlike the extensions, it gained nothing from an explicit random effect, because it already pools information across areas by about the amount a mixed model would. Takeaway: tabular foundation models pretrained only on synthetic data can match application-specific statistical models even in very small samples, and they appear to pool across groups implicitly, which is useful context for work on adapting tabular foundation models. The results come from a simulation study, and the authors note that pretrained models do not make random effects obsolete but remove the need to specify them."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.20402",
+      "title": "CircuitPERTURB: certifying circuit claims in LLMs beyond their prompt set",
+      "authors": [
+        "Lang Liu",
+        "Minghui Lu",
+        "Xin Heng"
+      ],
+      "affiliations": [
+        "Jiangnan University",
+        "Nanjing University",
+        "Tote AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.20402",
+      "pdf_url": "https://arxiv.org/pdf/2612.20402",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-13",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "CircuitPERTURB uses perturbation theory to check whether a circuit claim such as 'head 9.9 matters more than head 10.0' holds across all traffic mixes allowed by request logs, certifying it or abstaining; it answers 87% of checkable cases with only 0.3% wrong, while standard patching names the wrong component in 16-75% of cases on random and single-task mixes.",
+      "summary": [
+        "Mechanistic interpretability explains LLM behaviour with circuit claims, for example that one attention head matters more than another, but existing techniques give each component a single importance score measured on one prompt set. On the model's real traffic, a different component can matter more, so a claim measured on one prompt set may not generalise.",
+        "CircuitPERTURB checks a claim on every traffic mix that the request logs allow, and either certifies the claim or abstains and names what to log next. Using perturbation theory from quantum physics, it predicts how the pairing of clean and corrupted prompts changes a component's importance. The authors run 19 studies on dense and mixture-of-experts LLMs and on vision transformers, with random, adversarial and real ChatGPT task mixes.",
+        "At 7 billion parameters, the prediction has a median error of 0.2-3%. On random and single-task mixes, activation and attribution patching name the wrong component in 16-75% of cases. Overall, CircuitPERTURB answers 87% of checkable cases, and only 0.3% of those answers are wrong. Takeaway: for circuit-analysis work, importance rankings from a single prompt set can be unstable across input distributions, so a claim about which component matters should be checked across traffic mixes or reported with an abstention when the logs do not support it. The abstract does not mention a code release."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.21907",
+      "title": "Language models use both proactive and retroactive mechanisms to make compositional inferences",
+      "authors": [
+        "Simon Jerome Han",
+        "Amir Zur",
+        "Thomas Icard",
+        "James L. McClelland"
+      ],
+      "affiliations": [
+        "Stanford University",
+        "Goodfire"
+      ],
+      "url": "https://arxiv.org/abs/2612.21907",
+      "pdf_url": "https://arxiv.org/pdf/2612.21907",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Causal interventions on Llama 3.1 405B Instruct show two functionally independent mechanisms for compositional in-context inference: a proactive one that generalises as soon as information appears, and a retroactive one that reasons only when needed for the next token, with context deciding when the proactive one is used.",
+      "summary": [
+        "Language models can combine new relations given in context, for example inferring 'Jim's grandfather is Steve' from 'Tom's father is Steve' and 'Jim's father is Tom'. How they carry out such compositional inferences internally is not well understood.",
+        "The authors apply a variety of causal interventions to Llama 3.1 405B Instruct on compositional inference tasks to separate the mechanisms involved. They then study why the model uses more than one mechanism, looking at how contextual information affects which mechanism is engaged and what the proactive mechanism enables.",
+        "The interventions show two functionally independent mechanisms: a proactive one that makes generalisations as soon as the information is available in context, and a retroactive one that reasons about the context only when it is needed to predict the immediate next token. The model uses contextual information to choose when to use the proactive mechanism, and the proactive mechanism lets it make deeper inferences than the retroactive mechanism supports alone. Takeaway: for mechanistic interpretability work, the same behaviour can be supported by two distinct internal routes whose use depends on context, so interventions should test when information is computed, not only where. The study analyses a single model, and the abstract gives no quantitative results."
+      ],
+      "score": 4
+    }
+  ]
+}
