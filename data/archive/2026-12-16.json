@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T06:08:29-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.19410",
+      "title": "To Be or Not To Be: Mutually Exclusive Features in Language Models",
+      "authors": [
+        "Cameron McNamee",
+        "Hadas Orgad",
+        "Gaia Grosso",
+        "Naomi Saphra",
+        "Demba Ba"
+      ],
+      "affiliations": [
+        "Harvard University",
+        "Boston University"
+      ],
+      "url": "https://arxiv.org/abs/2612.19410",
+      "pdf_url": "https://arxiv.org/pdf/2612.19410",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-11",
+      "topics": [
+        "sae"
+      ],
+      "score": 5,
+      "tldr": "Building co-activation graphs over SAE features and looking for mutually exclusive features, which occur in similar contexts but not together, reveals interpretable groups such as digits, pronouns and months whose decoder directions sit in a narrow cone, and swapping one member for another shifts the model's output toward the swapped concept.",
+      "summary": [
+        "Sparse autoencoders are widely used to find interpretable, causally relevant features in language models, but features are usually studied one at a time. How features relate to each other matters for computation, and while positive co-activation has started to be studied, suppressive relationships between features have received much less attention.",
+        "The authors build feature co-activation graphs, with SAE features as nodes and edges weighted by dependence between activation patterns, and study mutual exclusivity: features that are negatively coupled yet share similar co-activation neighborhoods, so they occur in similar contexts but not together. They construct these graphs across four language models and three SAE architectures and identify mutually exclusive pairs and cliques.",
+        "Mutually exclusive features form interpretable groups whose members represent alternative values of one semantic type, such as digits 0-9, pronouns, months and compass directions, and larger cliques are more readily described by a single concept. Their decoder directions are highly similar, placing alternative values in a narrow region of activation space, and for ordered concepts the first principal component of the differences between directions tracks the semantic ordering. Replacing an active feature with another member of its clique predictably moves the model's output toward the concept of the swapped feature. Takeaway: for SAE work, the graph of relationships among features can expose higher-level variables and their possible values that single-feature analysis misses, and mutually exclusive groups are candidate targets for controlled swaps. The abstract reports no numeric scores, and the study covers four models and three SAE architectures."
+      ]
+    },
+    {
+      "id": "arxiv:2612.24285",
+      "title": "Modular Representation Steering for Multi-Attribute LLM Alignment",
+      "authors": [
+        "Chaojian Shi",
+        "Renhong Huang",
+        "Xulan Qiu",
+        "Jiawei Zhou",
+        "Yunsong Zhou"
+      ],
+      "affiliations": [
+        "Shanghai AI Laboratory",
+        "Fudan University",
+        "Zhejiang University"
+      ],
+      "url": "https://arxiv.org/abs/2612.24285",
+      "pdf_url": "https://arxiv.org/pdf/2612.24285",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-15",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "POLAR trains steering interventions for single alignment attributes independently and composes them inside a frozen LLM with calibrated, compatibility-aware rules, improving average rank by 37.4% over the strongest multi-attribute baseline while keeping response quality and controllability.",
+      "summary": [
+        "Aligning an LLM with several behavioral goals at once is hard because jointly optimizing attributes such as truthfulness, bias mitigation, ethics and toxicity tends to cause interference and trade-offs. Representation steering offers lightweight control of individual behaviors through hidden-state interventions, but whether such interventions can be composed for multi-attribute alignment has not been studied much.",
+        "The authors propose POLAR (Poly-attribute Alignment via modular Representation steering), which trains an alignment intervention for each attribute separately and composes these modules inside a frozen LLM at inference time. To reduce conflicts between modules, the composition is calibrated and compatibility-aware, acting in hidden-state space; the paper describes the rule as demand-first, selecting high-demand candidate modules and then filtering them by directional compatibility.",
+        "Across heterogeneous alignment attributes, POLAR gives the best overall trade-off, with a 37.4% improvement in average rank over the strongest multi-attribute baseline, while preserving response quality and controllability. Takeaway: steering modules trained for single attributes can be combined when composition accounts for conflicts between their directions, which is relevant to work on steering geometry and multi-objective control. The authors note that each module is trained independently, so scaling to many attributes, and more efficient module storage and selection, remain open; they say the code and data will be released but do not say they are available yet."
+      ]
+    },
+    {
+      "id": "arxiv:2612.23653",
+      "title": "Beyond Voting: Learning Internal Correction from Answer Competition",
+      "authors": [
+        "Xu Tang",
+        "Kun Wang",
+        "Haolang Lu",
+        "Wenbing Tao"
+      ],
+      "affiliations": [
+        "Huazhong University of Science and Technology",
+        "Nanyang Technological University",
+        "Beijing University of Posts and Telecommunications"
+      ],
+      "url": "https://arxiv.org/abs/2612.23653",
+      "pdf_url": "https://arxiv.org/pdf/2612.23653",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-15",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Mean Branch-Contrast Correction turns the competition between a target answer and a recurring wrong answer into a fixed steering direction from target-over-competitor gradients, improving Pass@10 in all 12 context-grounded settings and beating matched endpoint-difference and probe-based steering controls.",
+      "summary": [
+        "Sampling an LLM many times for one question often shows a reachable correct answer next to a recurring wrong competitor, and this variation is usually exploited by voting, verification or reranking. It is less clear whether the same variation exposes reusable internal competition that could be used to correct the model from within, rather than only supplying candidates to choose from.",
+        "The authors propose Mean Branch-Contrast Correction (MBCC). It contrasts a target with a competitor, takes the gradient of the target-over-competitor likelihood margin at the prompt-final post-block residual state, and averages these gradients over training examples into one fixed correction direction. At test time the frozen model gets a single prefill intervention: a small relative-additive update at each layer of a frozen five-layer window, after which the sampled continuations reuse the intervened prompt cache.",
+        "Across four context-grounded datasets and three models, MBCC consistently improves Pass@10 and substantially outperforms strictly matched Endpoint Activation Difference and Probe-based Residual Steering baselines; the conclusion reports gains in all 12 context-grounded settings. Internal analyses find that target and competitor answers are separably readable in endpoint residuals, but directions that read this structure do not necessarily control generation, whereas the gradients give a more effective intervention signal. Takeaway: gradient-based directions built from answer competition can steer better than directions that merely decode the target-competitor contrast, which is a useful readout-versus-control distinction for steering work. The authors note that gains on question-only settings are smaller and inconsistent, and that the direction is reusable within a task and regime rather than a universal steering direction."
+      ]
+    },
+    {
+      "id": "arxiv:2612.20913",
+      "title": "InVEST: Steering from Internal Visual Evidence to Mitigate Hallucinations in Large Vision-Language Models",
+      "authors": [
+        "Zhenyu Ding",
+        "Tengyue Xiao",
+        "Fengyuan Li",
+        "Dengpeng Wu",
+        "Zixuan Chen",
+        "Yuechen Lin",
+        "Haoying Wang",
+        "Ning Ding"
+      ],
+      "affiliations": [
+        "Xi'an Jiaotong University"
+      ],
+      "url": "https://arxiv.org/abs/2612.20913",
+      "pdf_url": "https://arxiv.org/pdf/2612.20913",
+      "source": "arXiv cs.CV, accepted at AAAI 2027",
+      "published": "2026-12-13",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "InVEST builds a sample-specific evidence subspace from the visual states a vision-language model already encodes and steers generation within that subspace only when evidence support drops, improving MME by 23.90 points on LLaVA-1.5-7B without extra multimodal forward passes.",
+      "summary": [
+        "Visual hallucination, where a vision-language model describes content that is not in the image, is a major reliability problem. Existing fixes either repeat multimodal computations or depend on control signals from outside the input, so the authors ask whether hallucination can be reduced using visual evidence already present in the model's own internal trajectory.",
+        "Their analysis finds two patterns: LM-head semantics locate query-conditioned visual coordinates more reliably than raw attention, and correct predictions recover evidence support across decoder depth more strongly than hallucinated ones. Based on this, InVEST is a training-free method that grounds query-relevant semantics in the current visual states to build a sample-specific evidence subspace, monitors prompt-calibrated evidence support during generation, and intervenes only when the support deficit worsens. Each update stays within the evidence span and has a closed-form minimum-norm solution, so no iterative optimization or extra multimodal forward passes are needed.",
+        "On hallucination and general multimodal benchmarks, InVEST consistently improves visual faithfulness while preserving broad multimodal abilities across diverse LVLMs, including a 23.90-point MME gain on LLaVA-1.5-7B. Takeaway: steering restricted to a subspace defined by the model's own internal evidence is a selective alternative to fixed steering directions, and the idea of gating an intervention on a measured support deficit could carry over to other steering settings. The authors state that InVEST targets failures where encoded visual information is underused, so it cannot recover evidence the visual encoder never captured, for example for very small, occluded or low-resolution content, and it needs white-box access to intermediate states."
+      ]
+    },
+    {
+      "id": "arxiv:2612.21562",
+      "title": "SAEVoting: Auditable Feature-Level Cross-Lingual Safety Alignment via Sparse Autoencoders",
+      "authors": [
+        "Han Zheng",
+        "Jiaqi Weng",
+        "Xuekun Zhang",
+        "Jialing Tao",
+        "Yitong Yang",
+        "Hui Xue",
+        "Zhixuan Chu"
+      ],
+      "affiliations": [
+        "Zhejiang University",
+        "Alibaba Group"
+      ],
+      "url": "https://arxiv.org/abs/2612.21562",
+      "pdf_url": "https://arxiv.org/pdf/2612.21562",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "SAEVoting uses sparse autoencoders and cross-lingual voting to pick safety features shared across languages and aligns target languages on those features, cutting average attack success on MultiJail-Plus to 1.50% on Qwen2.5-7B and 3.00% on LLaMA-3.1-8B across 11 languages.",
+      "summary": [
+        "Safety alignment of LLMs is uneven across languages: attack success rates can stay near zero in English but exceed 50% in low-resource languages such as Swahili. Earlier methods address this at the output level or through multilingual similarity of hidden states, which makes it hard to see which internal components drive the improvement.",
+        "SAEVoting decomposes hidden states with a frozen sparse autoencoder and uses cross-lingual voting over parallel reference-language queries to select safety-related features that are shared across languages. Target languages are then aligned on these features, in two pipelines that apply voting after SFT or after DPO. The authors audit the selected features with concept-contrast analysis and test them causally with ablation.",
+        "On Qwen2.5-7B and LLaMA-3.1-8B across 11 languages, SAEVoting lowers average attack success rate on MultiJail-Plus to 1.50% on Qwen2.5 and 3.00% on LLaMA-3.1, beating existing baselines while preserving general capabilities. The audit finds that voting selectively strengthens safety-relevant features while leaving unrelated ones largely untouched. Takeaway: SAE features can serve as an auditable unit for transferring a behavior across languages, a useful pattern for SAE-based steering and alignment work. The authors describe the causal evidence from ablation as initial and propose extending the analysis to more model families and languages."
+      ]
+    },
+    {
+      "id": "arxiv:2612.19921",
+      "title": "Predictive Sparse Autoencoders: A JEPA Objective for Mechanistic Interpretability of Time-Series Foundation Models",
+      "authors": [
+        "Mohamed Zaouidi",
+        "Amel Bouzeghoub",
+        "Sophie Chabridon"
+      ],
+      "affiliations": [
+        "Télécom SudParis",
+        "Institut Polytechnique de Paris"
+      ],
+      "url": "https://arxiv.org/abs/2612.19921",
+      "pdf_url": "https://arxiv.org/pdf/2612.19921",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-12",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "JEPA-SAE trains a sparse autoencoder together with a latent predictor so its features capture temporally predictive structure in time-series foundation models, making temporal concepts more linearly decodable and more cleanly isolated than in reconstruction-only dictionaries without hurting reconstruction.",
+      "summary": [
+        "Time-series foundation models forecast well zero-shot, but how they represent temporal concepts such as trends, seasonality or regime is poorly understood. Sparse autoencoders can decompose activations into interpretable features, yet standard SAEs reconstruct one position at a time and ignore the temporal structure a forecaster's internal state is meant to carry.",
+        "The authors introduce JEPA-SAE, a Joint-Embedding Predictive Sparse Autoencoder that trains the sparse encoder jointly with a latent predictor, so the code must support predicting the next latent state and is pushed toward temporally predictable structure. They adapt the SAE interpretability toolkit to time series, combining reconstruction and behavior-preservation checks, sparse probing of domain identity and temporal factors, and targeted interventions that test whether a concept is isolated.",
+        "The resulting dictionary surfaces temporal semantics ranging from local slopes, extrema and spikes to the trend and seasonal regime of a whole series. Joint-embedding prediction improves interpretability without compromising reconstruction fidelity, with temporal concepts more linearly decodable and more cleanly isolated than in reconstruction-only dictionaries. Takeaway: adding a predictive objective to SAE training is a way to recover features defined by how activations evolve rather than by a single activation, which may be relevant for SAEs on other sequential or structured models. The abstract gives no numeric results; in the paper, the headline configuration is on the Moirai 2.0 residual stream, and the authors note that a longer prediction horizon favors slow structure at a cost in fidelity."
+      ]
+    },
+    {
+      "id": "arxiv:2612.20531",
+      "title": "Look Then Write: How Attention Heads Turn Temporal Evidence into Decisions in Vision-Language Models",
+      "authors": [
+        "Qirui Chen",
+        "Jie Zhao",
+        "Si Chen",
+        "Ruiqing Yang",
+        "Jingxian Shuai",
+        "Tao Fu",
+        "Xin Liu",
+        "Feng Tang",
+        "Shuangwu Chen",
+        "Xiaobin Tan",
+        "Jian Yang"
+      ],
+      "affiliations": [
+        "University of Science and Technology of China",
+        "Hefei University of Technology"
+      ],
+      "url": "https://arxiv.org/abs/2612.20531",
+      "pdf_url": "https://arxiv.org/pdf/2612.20531",
+      "source": "arXiv cs.CV, accepted at AAAI 2027",
+      "published": "2026-12-13",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "By patching the query-key read and output-value write pathways of attention heads separately on counterfactual video pairs, the authors find separate look and write head populations that act in sequence, and fixed write directions that steer temporal decisions in displayed-option coordinates.",
+      "summary": [
+        "Vision-language models used for video search and multimodal assistants need to recognize temporal order, yet a model can attend to the right event and still give the wrong answer. Explaining such decisions therefore requires tracing both where the model looks and how that evidence is turned into an answer.",
+        "The authors build counterfactual video pairs that reverse temporal order while keeping the same sampled frames, and intervene separately on each attention head's query-key (QK) read pathway and output-value (OV) write pathway. They study three vision-language models with different temporal encodings on two temporal benchmarks, and test causal roles on held-out videos.",
+        "The decomposition reveals separate look and write head populations whose causal roles persist on held-out videos, and these populations act in sequence: after perturbing look heads, restoring mixed values at later write heads recovers more answer margin than same-layer random controls, and injecting look-induced shifts at those heads into clean runs weakens correct answers. Fixed write directions steer held-out decisions across the boundary, but action and option-swapping controls show they operate in displayed-option coordinates rather than encoding the earlier event alone. Takeaway: separating read and write pathways of attention heads is a useful way to trace how evidence becomes an answer, and steering directions found this way should be checked for option-coordinate shortcuts. The authors note the experiments cover pairwise temporal order in 4B-7B models, and that turning the findings into larger accuracy gains remains open."
+      ]
+    },
+    {
+      "id": "arxiv:2612.23920",
+      "title": "Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models",
+      "authors": [
+        "Yihao Liang",
+        "Niraj K. Jha"
+      ],
+      "affiliations": [
+        "Princeton University"
+      ],
+      "url": "https://arxiv.org/abs/2612.23920",
+      "pdf_url": "https://arxiv.org/pdf/2612.23920",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-15",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "In hybrid language models, swapping the final recurrent state flips no exact-retrieval answers, but replacing recurrent-block contributions during prefill flips all of them, because recurrence writes into the KV cache; keeping only the modified KV cache preserves 70-93% of the prefill shift.",
+      "summary": [
+        "Hybrid language models interleave recurrent and attention layers, so they keep both a fixed-size recurrent state and a key-value (KV) cache. Understanding what each memory holds matters for interpreting these models and for editing or compressing their caches.",
+        "The authors study exact retrieval across four hybrid models. They compare swapping the final recurrent state at query time with replacing recurrent-block contributions during prefill by counterfactual ones, recomputing both the KV cache and the state and then keeping only one modified memory before the query.",
+        "Swapping the final state flips none of the answers, while replacing recurrent-block contributions during prefill flips all of them, which supports a compute-commit-retrieve pathway: recurrent blocks compute, attention layers commit to the KV cache, and the query retrieves. Keeping only the modified KV cache preserves 70-93% of the prefill shift in answer margin, while keeping only the modified state flips no answer; on exact retrieval the KV-carried shift lies mainly at the evidence token in the value vectors of a few deep attention KV heads. Overwriting only the KV entries of an edited SQuAD name and its next token recovers 84-93% of edited answers while recomputing four tokens instead of about 100. Takeaway: to evaluate a memory in a multi-memory model, trace what it writes during prefill, not only what it holds at query time. The authors note they tested public checkpoints on controlled or lightly edited contexts, not open-ended generation on uncurated documents."
+      ]
+    },
+    {
+      "id": "arxiv:2612.22368",
+      "title": "DescripTok: Making Vision Tokens Human-Readable",
+      "authors": [
+        "Amin Parchami-Araghi",
+        "Sukrut Rao",
+        "Thomas Wimmer",
+        "Jonas Fischer",
+        "Bernt Schiele"
+      ],
+      "affiliations": [
+        "Max Planck Institute for Informatics",
+        "ETH Zurich"
+      ],
+      "url": "https://arxiv.org/abs/2612.22368",
+      "pdf_url": "https://arxiv.org/pdf/2612.22368",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "DescripTok inserts a learnable text bottleneck that represents each vision token as a free-form natural language description, enabling fine-grained inspection and open-vocabulary steering of visual representations while keeping competitive downstream performance on Qwen2.5-VL-7B and InternVL3.5-8B.",
+      "summary": [
+        "Large vision-language models perform well on visual understanding but their visual representations are opaque, which matters because these models can hallucinate or give unsafe answers. Existing ways to interpret these representations, such as concept probes or mapping tokens to bags of words, give explanations of limited interpretability and limited use for controlling the representation.",
+        "DescripTok is a learnable text bottleneck made of a token describer and a token encoder, trained so that each visual token is represented as a free-form natural language description. It is applied to the vision encoders of Qwen2.5-VL-7B and InternVL3.5-8B, and also to vision encoders such as DINOv3 for tasks like open-vocabulary segmentation.",
+        "DescripTok gives much finer inspection of individual visual tokens and supports open-vocabulary steering of visual representations, while keeping competitive downstream performance on the tested LVLM vision encoders. Beyond LVLMs, it can be combined with vision foundation models for language-level tasks such as open-vocabulary segmentation. Takeaway: a natural-language bottleneck is an alternative to SAE or lens-style decompositions for reading and editing visual tokens, and could be compared against SAE features in interpretability work on vision models. The abstract gives no numeric results; the authors note that descriptions can contain minor grammatical errors or repeated words, mainly introduced in the refinement stage."
+      ]
+    },
+    {
+      "id": "arxiv:2612.24054",
+      "title": "A Shared Vocabulary for Latent Thoughts: Training-Free Cross-Model Transfer of Intermediate Representations via Jacobian-Lens Directions",
+      "authors": [
+        "Julian Serdyuk",
+        "Roman Ischenko"
+      ],
+      "affiliations": [
+        "Lomonosov Moscow State University"
+      ],
+      "url": "https://arxiv.org/abs/2612.24054",
+      "pdf_url": "https://arxiv.org/pdf/2612.24054",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-15",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Expressing one language model's activation in Jacobian-lens directions named by country words and copying those coefficients into another model, with no fitted cross-model map, makes the recipient answer with the source's entity in 23-48% of cases across 16 model pairs, versus at most 1.35% for random bases.",
+      "summary": [
+        "If intermediate representations of different language models could be exchanged, one model could supply a latent entity that another uses to answer a different question. Existing cross-model transfer usually needs a trained mapping between activation spaces.",
+        "The authors express a source activation in a fixed dictionary of country names using Jacobian-lens (J-lens) directions, then replace the corresponding coefficients at the last prompt position in a second model, without fitting any cross-model map. They test synthetic two-hop questions that both models answer correctly, across directed pairs from four model families, with random bases and logit-lens coordinates as comparisons.",
+        "The recipient switches to the source country's attribute in 23-48% of cases across 16 directed model pairs, while random bases reach at most 1.35%; when the two questions ask for different attributes, transfer succeeds in 21-35% of cases across six pairs. Permuting the word correspondence redirects answers toward the country assigned the source's coefficient, and J-lens transfer beats logit-lens transfer in 15 of 16 pairs on a held-out split, with one tie. On Compositional Celebrities, transferring J-coordinates from a larger model improves the recipient's next-token score by 3.2-6.2 percentage points, though logit-lens coordinates give similar gains and a text hint usually helps more. Takeaway: a shared, word-named lens basis can act as a common coordinate system across models, which is relevant to studying representation geometry across models, but the effect is partial and specific to named entities. The authors report no advantage for arithmetic intermediates or for using J-space as a distillation target."
+      ]
+    },
+    {
+      "id": "arxiv:2612.21758",
+      "title": "TFM as Policy: Learning to Act in Context with Tabular Foundation Models",
+      "authors": [
+        "Xiao-Wen Yang",
+        "Jin Ye",
+        "Miao Zhou",
+        "Bei-Ning Ruan",
+        "Peng-Yu Hua",
+        "Ya-Jie Li",
+        "Bo-Wen Shi",
+        "Yu-Feng Li",
+        "Lan-Zhe Guo"
+      ],
+      "affiliations": [
+        "Nanjing University"
+      ],
+      "url": "https://arxiv.org/abs/2612.21758",
+      "pdf_url": "https://arxiv.org/pdf/2612.21758",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "Frozen tabular foundation models (TabPFN-3.5 and TabICLv2) can act as fast System 1 policies by treating behavioral demonstrations as tabular in-context data, and pairing them with an LLM as System 2 cuts LLM calls, though benefits depend on the task.",
+      "summary": [
+        "Using LLMs as policies supports reasoning and planning, but calling autoregressive inference for every local action is expensive. Fast System 1 policies are attractive for System 1 plus System 2 setups, yet existing approaches mostly rely on LLMs.",
+        "The authors propose TFM-as-Policy, where frozen tabular foundation models acquire policies through in-context learning: behavioral demonstrations become a tabular context for action selection, with outcome conditioning where applicable, and new interaction experience updates this context without gradient updates. For complex tasks an LLM acts as System 2 for high-level decisions while the TFM executes local actions. They evaluate TabPFN-3.5 and TabICLv2 on Atari and Meta-World, and dual-system collaboration on Pokémon, DoorKey, Catan and Slay the Spire 2.",
+        "Context adaptation improves aggregate success for both models on their Meta-World tasks, while on Atari both improve in some games and regress in others. Collaboration reduces LLM calls and input tokens on the first three dual-system tasks, keeping the LLM-only success rate on DoorKey and Catan while lowering the Pokémon win rate from 9/10 to 8/10. In Slay the Spire 2, collaboration raises the mean floor reached from 9.8 with the PFN alone to 15.9 and cuts token use and active execution time by 74.8% and 76.1% relative to Codex alone, but its Act 1 clear rate stays at 10% versus 100% for Codex alone. Takeaway: tabular in-context learning can be reused as a cheap policy learner whose context is updated without training, but the gains are task-dependent and can trade off against success on harder tasks."
+      ]
+    }
+  ]
+}
