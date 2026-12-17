@@ -1,0 +1,380 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T06:24:47-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.27167",
+      "title": "Object-side Representation Engineering: Social Representations and their Function in Large Language Models",
+      "authors": [
+        "Jiaxing Wu",
+        "Wenqi Zhang",
+        "Yucheng Wang",
+        "Rui Lin",
+        "Guancheng Zhou",
+        "Junping Zhang",
+        "Min Zhang",
+        "Xipeng Qiu"
+      ],
+      "affiliations": [
+        "Fudan University",
+        "Shanghai Innovation Institute",
+        "OpenMOSS Team"
+      ],
+      "url": "https://arxiv.org/abs/2612.27167",
+      "pdf_url": "https://arxiv.org/pdf/2612.27167",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "steering"
+      ],
+      "score": 5,
+      "tldr": "Object-side representation engineering (ORepE) extracts linear directions that encode how a language model perceives another entity, recovering structured social impressions of 170 traits in three open models, and steering these directions changes whom the model turns to for help, biases its code reviews, and can sustain or break tacit collusion.",
+      "summary": [
+        "As language models interact more with humans and other AI agents, multi-agent safety depends partly on how models internally represent the other parties they deal with. Little is known about these internal social impressions of other entities or about how such representations influence model behaviour.",
+        "The authors introduce object-side representation engineering (ORepE), which extracts linear directions in activation space that encode how a model perceives a given object. They use it to recover social representations of 170 traits, such as helpfulness and competence, in three open models with up to 70B parameters, and they compare these representations with human impressions and test them with interventions.",
+        "The recovered representations match human impressions of specific characters and share a human-like structure dominated by valence and dominance. They are entity-bound: intervening on one entity changes how the model perceives that entity while leaving other entities present in the context largely untouched. Steering these representations changes whom a model turns to for help, biases an LLM auditor's code reviews, and can sustain or break tacit collusion in strategic games. Takeaway: for steering and representation-geometry work, directions tied to a specific entity in the context can be isolated and manipulated separately from other entities, which is a useful handle for studying multi-entity settings. The abstract gives no numeric effect sizes, and the study covers three open models."
+      ]
+    },
+    {
+      "id": "arxiv:2612.25911",
+      "title": "Grounding One Object at a Time: History Heads Read Generated Boxes to Avoid Repeating Objects in Vision-Language Models",
+      "authors": [
+        "Yuya Masuda",
+        "Tatsuya Harada"
+      ],
+      "affiliations": [
+        "University of Tokyo",
+        "RIKEN"
+      ],
+      "url": "https://arxiv.org/abs/2612.25911",
+      "pdf_url": "https://arxiv.org/pdf/2612.25911",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "Vision-language models avoid repeating already grounded objects through a small set of 'history heads' that read previously generated boxes and suppress the localization heads' attention to those regions; a training-free contrastive decoding intervention based on this cuts non-terminating outputs from 25% to 2% in Qwen3-VL-2B.",
+      "summary": [
+        "Vision-language models ground all objects of a category by writing bounding boxes as text, one at a time, without an explicit duplicate-removal step, and on crowded images they sometimes keep writing the same box. Earlier mechanistic studies found localization heads that read object locations from the image, but the image does not change during generation, so the information needed to skip already covered objects must come from the model's own output.",
+        "The authors rank attention heads by causal effect in Qwen3-VL-2B and InternVL3.5-2B and study the top 16 of 448 heads in each model. They analyse what these heads read from previously generated boxes and how they influence localization heads, and they turn the finding into a training-free intervention that applies contrastive decoding against a forward pass in which the history heads cannot read the generated boxes.",
+        "The history heads are distinct from localization heads: before each new box they read all previously generated boxes and lower the localization heads' attention to the regions those boxes point to, and their reading accounts for most of the model's ability to avoid already grounded objects. The information they read is formed at the text of each box in the context of the image and represents the region the box points to, so generated boxes act as the model's own memory. The intervention reduces non-terminating outputs from 25% to 2% for Qwen3-VL-2B and from 8% to 1% for InternVL3.5-2B and raises F1 for both. Takeaway: for mechanistic interpretability, generated output tokens can serve as a working memory read by specific heads, and identifying those heads can yield a targeted inference-time fix. The analysis covers two models of about 2B parameters."
+      ]
+    },
+    {
+      "id": "arxiv:2612.25904",
+      "title": "How Synthetic Sounds Steer Chain-of-Thought in Large Audio-Language Models",
+      "authors": [
+        "Xiutian Zhao",
+        "Fengtong Du",
+        "Ismail Rasim Ulgen",
+        "Aurosweta Mahapatra",
+        "Philipp Koehn",
+        "Berrak Sisman"
+      ],
+      "affiliations": [
+        "Johns Hopkins University",
+        "HHMI Janelia Research Campus"
+      ],
+      "url": "https://arxiv.org/abs/2612.25904",
+      "pdf_url": "https://arxiv.org/pdf/2612.25904",
+      "source": "arXiv eess.AS (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "A one-second synthetic sound placed before the input can make large audio-language models produce chain-of-thought reasoning without a text instruction, acting through a late-layer direction that a text reasoning instruction elicits, and intervening along that direction reproduces or removes much of the effect.",
+      "summary": [
+        "Unrelated audio is usually treated as a disturbance that harms textual reasoning in large audio-language models. If non-speech audio can instead change how these models reason, it becomes a way to probe and control their internal reasoning representations.",
+        "Across 10 open-weight audio-language models, the authors compare prepending one second of silence with prepending a selected one-second synthetic sound, without any text reasoning instruction. They analyse hidden states to find how effective sounds move late-layer representations, intervene along the resulting direction, and use a gradient-free evolution strategy scored only by forward passes along that direction to search for sounds that elicit chain-of-thought.",
+        "Silence often suppresses chain-of-thought, whereas a selected synthetic sound can restore or further encourage it in most evaluated settings and frequently improves accuracy, with the effect acting largely through the first response token. Effective sounds shift late-layer representations along a direction elicited by a text chain-of-thought instruction, and intervening along this direction reproduces or removes much of the effect. The evolution strategy finds chain-of-thought-eliciting sounds in every searched setting where a selected sound does. Takeaway: for steering work, a non-text input can move activations along the same internal direction as a text instruction, so cross-modal inputs are worth testing as steering signals. The abstract gives no accuracy numbers, and the experiments use open-weight audio-language models only."
+      ]
+    },
+    {
+      "id": "arxiv:2612.22788",
+      "title": "Recognition Without Refusal: Latent-Gated Safety Repair for Romanized Hindi and Hinglish in Tiny Aya",
+      "authors": [
+        "Divyam Gupta"
+      ],
+      "url": "https://arxiv.org/abs/2612.22788",
+      "pdf_url": "https://arxiv.org/pdf/2612.22788",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Tiny Aya encodes harmful Roman-Hindi and Hinglish requests in its activations and shares its English refusal direction across scripts, but fails to trigger refusal; LATENTGATE uses a small probe on those activations to route flagged requests through the model's English safety behaviour, cutting average attack success on the three Hindi forms from 50.0% to 12.8%.",
+      "summary": [
+        "Hindi is written in Devanagari, in Roman script and as Hinglish code-mixing, yet safety alignment is trained mostly in English. Whether safety failures on romanized or code-mixed inputs come from the model failing to recognise harm, or from failing to act on it, determines what kind of fix is appropriate.",
+        "The author audits Tiny Aya Global on semantically matched requests in five forms, scoring replies with a three-judge panel validated against human labels, and probes whether the activations encode harmfulness and share the English refusal direction. The proposed repair, LATENTGATE, uses a 12k-parameter probe on the model's own activations to detect harmful requests in any form; only flagged requests are re-answered through the model's English safety behaviour, with refusal-direction steering as a fallback.",
+        "Attack success is 10.7% in English and 21.4% in Devanagari Hindi, but 82.1% in Roman Hindi and 55.4% in Hinglish, even though the model separates harmful from benign requests well when asked and encodes harmfulness as strongly as in English. On held-out request families, LATENTGATE lowers attack success averaged over the three Hindi forms from 50.0% to 12.8% and English from 15.4% to 0%, with a 3.8 percentage point rise in benign failures and no change on Global-MMLU or IFEval; it beats conditional steering and LoRA fine-tuning, and applied frozen to five unseen Indic languages it lowers pooled attack success from 28.6% to 5.6%. Takeaway: for steering and probing work, a concept can be linearly readable while the behaviour it should trigger is not activated, so probe readouts and steering effects should be checked separately. The study covers a single model, Tiny Aya Global, and the paper lists no institutional affiliation."
+      ]
+    },
+    {
+      "id": "arxiv:2612.19679",
+      "title": "Matched Activations, Matched Scores, Different Clamp Effects",
+      "authors": [
+        "Alireza Bagheri"
+      ],
+      "affiliations": [
+        "Independent Researcher"
+      ],
+      "url": "https://arxiv.org/abs/2612.19679",
+      "pdf_url": "https://arxiv.org/pdf/2612.19679",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-12",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Prompts matched on a neuron's activation and an output score can still respond very differently when that neuron is clamped, so the author proposes causal fidelity-aware steering, which corrects for baseline score and clamp-effect discrepancies when constructing matched prompts.",
+      "summary": [
+        "Activation steering and neuron-level interventions assume that controlling an internal activation controls the behaviour that depends on it. If prompts that agree on an activation and an output score can still differ in how they respond to clamping that neuron, matching activations alone may be a weak guarantee for intervention-based methods.",
+        "In frozen language models, the author optimises continuous prompt embeddings so that an edited prompt matches the target-clamped original prompt in the neuron's unclamped activation and in its answer-versus-foil score. Both prompts are then evaluated under shared clamps at the original activation and at the target activation, in Qwen3-4B and SmolLM3-3B, and a predictor-corrector method called causal fidelity-aware steering (CFAS) adds corrections for baseline score and clamp-effect discrepancies.",
+        "Among held-out joint matches, target-clamped scores agreed within tolerance even though clamp-effect discrepancies exceeded 20% of the reference effect magnitude in 18 of 29 Qwen3-4B and 44 of 59 SmolLM3-3B conditions, because baseline score offsets can cancel changes in clamp effect. Under a shared model-call ceiling, the offset-and-interaction variant of CFAS raised the fraction of qualified conditions meeting all matching and fidelity criteria over tuned weighted-loss optimisation by about 35 percentage points in Qwen3-4B and 17 in SmolLM3-3B, although the SmolLM3 gain weakened under sentiment-topic clustering; close scalar agreement could still coexist with substantial next-token distribution discrepancies. Takeaway: for steering and intervention studies, agreement on activations and scalar scores does not establish that an intervention will have the same causal effect, so clamp effects and full output distributions should be compared directly. The work is by a single independent researcher and covers two models of 3B to 4B parameters."
+      ]
+    },
+    {
+      "id": "arxiv:2612.19760",
+      "title": "Towards Traceable Reasoning for MLLM-based Segmentation via Sparse Circuit Attribution",
+      "authors": [
+        "Zhenyu Lu",
+        "Liupeng Li",
+        "Haoqian Kang",
+        "Ying Luo",
+        "Ke Chen",
+        "Jinpeng Wang",
+        "Yaowei Wang"
+      ],
+      "affiliations": [
+        "Pengcheng Laboratory",
+        "Shenzhen Institutes of Advanced Technology, CAS",
+        "Harbin Institute of Technology, Shenzhen"
+      ],
+      "url": "https://arxiv.org/abs/2612.19760",
+      "pdf_url": "https://arxiv.org/pdf/2612.19760",
+      "source": "arXiv cs.CV, accepted at AAAI 2027",
+      "published": "2026-12-12",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "Spark-Seg uses sparse autoencoders plus attribution to find sparse circuits linking chain-of-thought reasoning to mask prediction in multimodal segmentation, and trains with circuit-tracing reinforcement learning, matching or surpassing established methods on five benchmarks.",
+      "summary": [
+        "Multimodal large language models can produce explicit chains of thought, but these textual rationales are only weakly tied to dense visual perception, so it is hard to tell how reasoning contributes to spatial localisation. Existing reasoning segmentation methods either rely on opaque latent alignment or generate rationales without an explicit link to the predicted mask.",
+        "Spark-Seg discovers task-aware sparse circuits across selected layers of a multimodal LLM. Sparse autoencoders decompose hidden states into sparse features, while activation-gradient attribution and gradient-weighted attention identify pathways tied to reasoning and to grounding of reference tokens; circuit-tracing reinforcement learning then encourages task-relevant internal pathways beyond supervision of the chain-of-thought format, jointly with segmentation losses.",
+        "Across five benchmarks, Spark-Seg consistently matches or surpasses established methods at comparable inference cost. Controlled ablations, circuit interventions, feature-activation and sparsification analyses, and qualitative and efficiency analyses are reported as support for the performance and for the functional relevance of the discovered circuits. Takeaway: for SAE work on vision-language models, SAE features combined with gradient attribution can define circuits that are then reinforced during training, linking interpretability to a dense prediction task. The abstract reports no numeric scores, and the method is evaluated on segmentation benchmarks only."
+      ]
+    },
+    {
+      "id": "arxiv:2612.18756",
+      "title": "MechAudit: Mechanistic Auditing of Gender Bias in AI-assisted Asylum Adjudication using Sparse Autoencoders",
+      "authors": [
+        "Strahinja Klem",
+        "Stergios Aidinlis",
+        "Noura Al Moubayed"
+      ],
+      "affiliations": [
+        "Durham University"
+      ],
+      "url": "https://arxiv.org/abs/2612.18756",
+      "pdf_url": "https://arxiv.org/pdf/2612.18756",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-11",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "MechAudit trains Batch Top-K sparse autoencoders on a BERT asylum-decision model to isolate gender-related features, builds a steering vector that inverts gender signals while keeping more task accuracy than counterfactual baselines, and defines a Gender-Neutrality Window to flag borderline predictions for human review.",
+      "summary": [
+        "Automated systems used in asylum adjudication risk embedding historical prejudices, and mitigations that mask protected characteristics often fail to separate highly non-linear biases from the predicted outcome. Auditing such systems needs a way to inspect and intervene on the internal signals that carry a protected attribute.",
+        "The authors apply Batch Top-K sparse autoencoders to a BERT model trained on the Asylex corpus of refugee status determinations, extracting interpretable internal features. From these features they construct a steering vector that isolates and inverts gender signals at inference time, and they define the Gender-Neutrality Window as the probability range between the original and steered predictions.",
+        "On borderline cases where gender disproportionately influences outcomes, the feature-steering intervention changes gender predictions while preserving significantly higher task accuracy than counterfactual baselines. The Gender-Neutrality Window is proposed as an auditable metric that flags predictions which cross a decision boundary and should get mandatory human review. Takeaway: for SAE work, SAE features can supply steering directions for auditing a sensitive attribute in a domain classifier, with the gap between original and steered outputs used as a review flag. The abstract gives no numeric results, and the study uses one BERT model on one corpus."
+      ]
+    },
+    {
+      "id": "arxiv:2612.26375",
+      "title": "Looking One Row Ahead: Posterior Uncertainty within Tabular Foundation Models",
+      "authors": [
+        "Simon Strebl",
+        "Tim Jahn"
+      ],
+      "affiliations": [
+        "Technische Universität Berlin"
+      ],
+      "url": "https://arxiv.org/abs/2612.26375",
+      "pdf_url": "https://arxiv.org/pdf/2612.26375",
+      "source": "arXiv stat.ML (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "A one-row look-ahead with a tabular foundation model yields the posterior covariance of the regression function that martingale posteriors would otherwise need costly predictive resampling to estimate, giving fast uncertainty estimates that are best on real binary classification in the evaluated benchmark.",
+      "summary": [
+        "Martingale posteriors replace the Bayesian prior and likelihood with a predictive rule that imputes unobserved data, and tabular foundation models are strong predictive rules for small tables. Predictive resampling with such a model needs one network call per imputed row, so a single posterior can take minutes.",
+        "The authors show that looking one row ahead is enough to obtain the first two moments of the regression function, through which regression coefficients depend on the population, and that for a coherent predictive rule this look-ahead gives the posterior covariance exactly. The method needs no extra training and applies to any non-copying tabular foundation model; an additional look-back measures how far the centre moves when rows are left out and widens the covariance to correct the posterior width.",
+        "On an established benchmark and against various baselines, the method is best in real binary classification, and in real regression it comes close to costly or specially trained methods. The authors also argue that the look-ahead is robust to drift in the tabular foundation model. Takeaway: for tabular foundation model work, uncertainty estimates can be read from a few extra forward passes instead of long predictive resampling, which is useful when a downstream analysis needs posterior covariance. The abstract reports no numeric scores, so the size of the gains has to be checked in the paper."
+      ]
+    },
+    {
+      "id": "arxiv:2612.26234",
+      "title": "Knowledge or Memorisation? Weight-Space Programming on Post-Cutoff Tabular Data",
+      "authors": [
+        "Luis Sobrecueva Menéndez"
+      ],
+      "affiliations": [
+        "Independent Researcher"
+      ],
+      "url": "https://arxiv.org/abs/2612.26234",
+      "pdf_url": "https://arxiv.org/pdf/2612.26234",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "On nine post-cutoff tabular tasks, LLM-written neural network weights benefit from named columns (ROC AUC 0.046 higher) and are level with TabPFN v2, but the same LLM predicting directly does better and simpler LLM-derived designs match the written networks.",
+      "summary": [
+        "In weight-space programming, a large language model writes the weights of a small neural network by hand, without gradient descent. Earlier tabular results found such networks competitive with fitted learners, but they used public benchmarks the LLM may have memorised, so domain knowledge could not be separated from recognising the dataset.",
+        "The author builds 9 binary classification tasks from data recorded after the model's training cutoff (July to November 2026), each in a named version and a blind version with scrambled, anonymous columns, plus a negative control. With 32 training rows, networks written by Claude Opus 5.5 are compared with TabPFN v2, with the same LLM predicting test rows directly, and with two simpler LLM-based designs.",
+        "Named columns raise ROC AUC by 0.046 over blind columns on 8 of 9 tasks, and the negative control stays at chance, indicating that the description carries usable knowledge even when memorisation is impossible. The written networks are level with TabPFN v2, but direct LLM prediction does better on 9 of 9 tasks (+0.043 AUC), and LLM-written rules weighted by logistic regression and logistic regression on 200 LLM-labelled rows are level with the written networks at or below their cost. Takeaway: for tabular foundation model comparisons, evaluate LLM-based tabular methods on post-cutoff data and against simple LLM-derived baselines, since hand-written weights are competitive but not superior. The study uses one LLM, 9 tasks and 32-row training sets, and the named-column gain has p = 0.086 after Holm correction over all 14 reported comparisons."
+      ]
+    },
+    {
+      "id": "arxiv:2612.26318",
+      "title": "Controlling Feature Reliance in Radiology Foundation Models through Representation Shaping",
+      "authors": [
+        "Tristan Gallent",
+        "Ching Fang",
+        "Vera Sorin",
+        "Maxwell Reynolds",
+        "Jack Wessell",
+        "Gian Marco Conte",
+        "Matthew Kowal",
+        "Jatin Nainani",
+        "Fatih Dinc",
+        "Neehar Kondapaneni",
+        "Satchel Grant",
+        "Ryo Yamamoto",
+        "Matt Feiszli",
+        "Chris Earls",
+        "Andrew Lee",
+        "Thomas Fel",
+        "Thomas McGrath",
+        "Owen Lewis",
+        "Archa Jain",
+        "Matt Redlon",
+        "Panos Korfiatis",
+        "Nicholas K. Wang"
+      ],
+      "affiliations": [
+        "Goodfire",
+        "Mayo Clinic"
+      ],
+      "url": "https://arxiv.org/abs/2612.26318",
+      "pdf_url": "https://arxiv.org/pdf/2612.26318",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Concept-invariant fine-tuning locates a named confound in a radiology foundation model's internal representations and penalises how much predictions depend on it, improving balanced diagnostic discrimination in 214 of 222 confounded chest X-ray tasks while preserving median overall performance.",
+      "summary": [
+        "Foundation models used in radiology as image encoders or report generators can inherit confounding associations, such as treating a chest tube as evidence of pneumothorax instead of the pleural air itself. Rebalancing training data needs scarce counterexamples, and erasing concepts from internal features discards shared clinical anatomy and cannot target generative pathways.",
+        "The authors introduce concept-invariant fine-tuning (CIFT), which locates a named confound inside internal representations and penalises how much a decision relies on it, separating what a model encodes from what a prediction depends on. They evaluate it on 222 naturally confounded chest X-ray classification tasks, compare it with erasure and adversarial baselines, test transfer across hospitals and paired confounds, and apply it to two clinical report generators, one of them a reasoning model.",
+        "CIFT improves balanced diagnostic discrimination in 214 of the 222 tasks while preserving median overall performance, outperforms erasure and adversarial baselines, transfers across hospitals and mitigates paired confounds, and the gains can be predicted beforehand. In the two report generators, CIFT reduces text- and prompt-driven confounds. Takeaway: for interpretability in medical imaging, a concept direction found inside a model can be used to reduce reliance on that concept without deleting the encoded information, which is relevant to shortcut and confound control in diagnostic models. The abstract gives no numeric effect sizes beyond the task counts, and the classification experiments are on chest X-rays rather than other modalities."
+      ]
+    },
+    {
+      "id": "arxiv:2612.25743",
+      "title": "Numeral Base Determines the Fourier Features of Language Models",
+      "authors": [
+        "Alper Yıldırım",
+        "Patrick Lutz",
+        "Atticus Geiger"
+      ],
+      "affiliations": [
+        "Pr(Ai)2R Group",
+        "Boston University",
+        "Goodfire"
+      ],
+      "url": "https://arxiv.org/abs/2612.25743",
+      "pdf_url": "https://arxiv.org/pdf/2612.25743",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Language models pretrained on corpora rewritten in bases 6 to 10 learn Fourier features whose periods match the numeral base, and patching the full harmonic family or a sparse set of about 1% of MLP neurons controls the sum the model outputs.",
+      "summary": [
+        "Language models trained on base-10 numbers learn Fourier features with periods tied to that base, such as 10, 5, 10/3, 10/4 and 2. Whether this structure is a general property of the models or is shaped by how numbers are written in the pretraining data is an open question about learned representations.",
+        "The authors rewrite every number in a pretraining corpus in an alternative base and train models for bases 6, 7, 8, 9 and 10. For each model they input an addition problem, identify residual-stream subspaces containing the harmonics of the sum, and patch in counterfactual representations from a different addition problem; they also identify MLP neurons by their contribution to the sum's harmonics and study how the models implement carrying.",
+        "Across all five bases, patching the full harmonic family gives the strongest control over which sum the model outputs. A sparse set of MLP neurons, about 1% per layer, controls the predicted digit when patched in all five models, and when the sum of the units digits reaches the base, the phase encoding the next digit shifts to reflect the carry. Takeaway: for mechanistic interpretability, the structure of internal numeric representations tracks a property of the pretraining data, and causal patching of harmonic subspaces and sparse neuron sets can test such hypotheses. The study is limited to addition and to models trained on rewritten corpora."
+      ]
+    },
+    {
+      "id": "arxiv:2612.23259",
+      "title": "BRUSH: Bottleneck Retrieval Using Stain-level Human-interpretable concepts",
+      "authors": [
+        "Sebastian Musiał",
+        "Michał Szymocha",
+        "Matthias Zeppelzauer",
+        "Bartosz Zieliński",
+        "Tomasz Danel",
+        "Dawid Rymarczyk"
+      ],
+      "affiliations": [
+        "Jagiellonian University",
+        "AGH University of Krakow",
+        "University of Applied Sciences St. Pölten"
+      ],
+      "url": "https://arxiv.org/abs/2612.23259",
+      "pdf_url": "https://arxiv.org/pdf/2612.23259",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-14",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "BRUSH retrieves molecules from Cell Painting images and images from molecules through a shared space of interpretable concepts, each tied to chemical fragments and prototypical cells in one fluorescence channel, and outperforms black-box retrieval models with a fraction of their parameters.",
+      "summary": [
+        "Retrieving molecules from Cell Painting images, and images from molecules, is used to link chemistry to cell biology, but a match alone does not show which chemical group causes which cellular change. Current retrieval models cannot answer that question or let scientists steer the search toward an effect they care about.",
+        "BRUSH represents molecules and cells in a shared space of interpretable concepts. Each concept is expressed on the molecular side by chemical fragments and on the image side by prototypical cells in a single fluorescence channel, so each retrieval can be traced to fragments, concepts and individual cells; a user can steer retrieval by removing a fragment from the query molecule or excluding cells that carry a concept from the query well.",
+        "BRUSH outperforms black-box retrieval models while using a fraction of their parameters, and on a synthetic screen with predefined causes it recovers the true fragment, cellular change and affected cells. Takeaway: for interpretable and prototype-based models in biomedical imaging, tying concepts to prototypes within individual channels gives traceable retrieval and lets users intervene on specific concepts. The abstract gives no numeric scores, and the causal recovery test uses a synthetic screen."
+      ]
+    },
+    {
+      "id": "arxiv:2612.25620",
+      "title": "In search of a definition of importance: Do attributions capture it?",
+      "authors": [
+        "Antonia Marcu",
+        "Jonathon Hare",
+        "Annika Catulli",
+        "Damian Smith",
+        "Srinandan Dasmahapatra"
+      ],
+      "affiliations": [
+        "University of Southampton"
+      ],
+      "url": "https://arxiv.org/abs/2612.25620",
+      "pdf_url": "https://arxiv.org/pdf/2612.25620",
+      "source": "arXiv cs.LG, accepted at NeurIPS 2026",
+      "published": "2026-12-15",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "By formalising the implicit assumptions behind attribution methods and defining two types of input contribution, the authors show that current attribution methods struggle to reliably capture input contributions and that attribution performance differs starkly between model behaviours.",
+      "summary": [
+        "Attribution methods are widely used to identify which parts of an input matter for a model's decision, yet there is still no consensus on what exactly they capture or how to evaluate them. Without a clear definition of importance, attribution maps are hard to trust or compare.",
+        "The authors explicitly model the implicit assumptions underlying attribution methods and define two types of importance contribution that an input region can have. They build a framework that separates verifiably establishing these contributions from evaluating the attributions themselves.",
+        "The framework shows that current attribution methods struggle to reliably capture input contributions, and further analysis reveals a stark difference in attribution performance between different model behaviours, which the authors describe as previously overlooked. Takeaway: for interpretability work that relies on attribution or saliency maps, state which notion of contribution is being measured and evaluate against verifiable contributions, since reliability can depend on the model's behaviour. The abstract reports no numeric results."
+      ]
+    }
+  ]
+}
