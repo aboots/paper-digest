@@ -1,0 +1,504 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T06:08:30-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.27282",
+      "title": "Reliable Activation Steering under Sampling",
+      "authors": [
+        "Kristiyan Sakalyan",
+        "Niklas Herbster",
+        "Tommaso Tosato",
+        "Gauthier Gidel",
+        "Leo Schwinn"
+      ],
+      "affiliations": [
+        "Technical University of Munich",
+        "Mila",
+        "Université de Montréal"
+      ],
+      "url": "https://arxiv.org/abs/2612.27282",
+      "pdf_url": "https://arxiv.org/pdf/2612.27282",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "steering"
+      ],
+      "score": 5,
+      "tldr": "Six common activation steering methods prove unreliable when each prompt is sampled repeatedly, and turning up the steering strength hurts answer quality without removing the failures; an RL-trained steering direction with a per-token strength MLP raises the chance that eight sampled responses all succeed from 30.1% to 85.6% for refusal removal.",
+      "summary": [
+        "Activation steering controls a language model cheaply without changing its weights, but because generation is stochastic, a steering intervention that looks good on one response per prompt can still fail on a small fraction of samples, and such rare failures matter at deployment scale.",
+        "The authors evaluate six steering methods under repeated sampling and study how steering strength affects free-form answer quality. They then train, with reinforcement learning on sampled responses, a steering direction together with a small MLP that sets the steering strength at each token, while keeping the model's behaviour on benign inputs intact.",
+        "The six prior methods are unreliable under repeated sampling, and stronger steering degrades free-form answer quality without eliminating failures. Against the most reliable prior methods, the proposed method raises the probability that eight independently sampled responses to the same prompt all succeed from 30.1% to 85.6% for refusal removal, and from 64.8% to 81.0% for honesty on MASK. Takeaway: for steering work, single-sample evaluations can hide tail failures, so steering directions should be judged over many samples per prompt and can be improved by optimising on the distribution of responses they produce. The abstract does not name the six methods or the models used."
+      ]
+    },
+    {
+      "id": "arxiv:2612.29416",
+      "title": "Executable annotations of SAE features",
+      "authors": [
+        "Aditya N. Singh"
+      ],
+      "affiliations": [
+        "University of Chicago"
+      ],
+      "url": "https://arxiv.org/abs/2612.29416",
+      "pdf_url": "https://arxiv.org/pdf/2612.29416",
+      "source": "arXiv cs.LG, accepted at ICLR 2027",
+      "published": "2026-12-17",
+      "topics": [
+        "sae"
+      ],
+      "score": 5,
+      "tldr": "SAE feature descriptions from LLMs drop to 0.01-0.05 F1 when rescored at the features' natural firing prevalence; learning each annotation as a monotone linear threshold function over (offset, token) literals beats LLM descriptions and annotates 147k GemmaScope features in 7 hours on one node without any LLM.",
+      "summary": [
+        "Sparse autoencoder features are used in practice through their natural-language descriptions, but features fire rarely, at a prevalence of about 10^-4, while LLM-written descriptions are usually judged with balanced accuracy. This mismatch can make descriptions look far better than they are when used as detectors.",
+        "The author shows that annotating a feature amounts to learning a Boolean function over the one-hot encoding of a token and its context, and learns this function as a monotone linear threshold function over (offset, token) literals. Every feature of three GemmaScope dictionaries is annotated this way and evaluated directly as a per-token detector on held-out text; the method is also applied unchanged to a protein language model.",
+        "Rescored at natural prevalence, LLM descriptions fall to 0.01-0.05 F1 and describe concepts 40-200 times more prevalent than the feature. The learned annotations beat LLM descriptions on the field's own benchmarks and score about 5-24 times higher at natural prevalence, and the LTF weights expose multilingual concepts, boilerplate templates and superposition. On the protein model the same method recovers known motifs such as zinc-finger spacing, Kelch repeats and P-loop motifs. Takeaway: for SAE work, feature descriptions should be scored as detectors at natural prevalence, and executable rule-based annotations are a cheap, auditable alternative to LLM labels. The annotation covers three GemmaScope dictionaries; the comment says the paper was accepted at ICLR 2027."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28565",
+      "title": "SightLine: What a Vision-Language Model Reads From an Image Is Not What It Answers From",
+      "authors": [
+        "Qingtao Xia",
+        "Siyao Cheng",
+        "Jiahua Bao",
+        "Yuanjun Jiang",
+        "Jie Liu"
+      ],
+      "affiliations": [
+        "Harbin Institute of Technology"
+      ],
+      "url": "https://arxiv.org/abs/2612.28565",
+      "pdf_url": "https://arxiv.org/pdf/2612.28565",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "A vision-language model can hold a perfectly probe-readable label in its visual tokens yet overwrite it and answer through a different pathway of eight attention heads; overwriting, not reading, is the test of whether information is used, and injecting a row-identity signal switches answers on 68% and 88% of evaluation pairs on Qwen2.5-VL-7B.",
+      "summary": [
+        "Information about an image can often be decoded from a vision-language model's internal states, which invites the conclusion that the model answers from that information. Whether readable information is actually used for the answer is rarely tested causally.",
+        "SightLine changes a value inside the model, checks the new value with an independent probe, and tests whether the answer follows. In a legend-lookup task the symbol's pixels stay fixed while its assigned label changes, so the assigned label can only arrive from the surrounding legend, and the method traces which pathway carries the answer.",
+        "A probe reads the assigned label from the symbol's visual tokens with perfect accuracy, yet on both Qwen models the language model overwrites a different label installed at those tokens by its middle layers and keeps its original answer, even when the installed label is re-imposed at every layer. The answer instead follows the printed label through eight attention heads, and this separation replicates in three model families. Injecting a row-identity signal without training on Qwen2.5-VL-7B switches the answer to the predicted label on 68% and 88% of evaluation pairs in two layouts, and the pattern holds on real charts. Takeaway: for probing and interpretability work, a successful probe readout is not evidence of use; causal overwriting or steering tests are needed to show that a representation drives behaviour. The abstract does not report accuracy numbers for the natural-benchmark control beyond saying the readable image-quality feature fails to predict errors."
+      ]
+    },
+    {
+      "id": "arxiv:2612.29399",
+      "title": "CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness",
+      "authors": [
+        "Soroosh Tayebi Arasteh",
+        "Andreas Maier",
+        "Daniel Truhn"
+      ],
+      "affiliations": [
+        "RWTH Aachen University",
+        "FAU Erlangen-Nürnberg"
+      ],
+      "url": "https://arxiv.org/abs/2612.29399",
+      "pdf_url": "https://arxiv.org/pdf/2612.29399",
+      "source": "arXiv cs.CL, accepted at ICLR 2027",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "CRISP checks two assumptions behind intervention-based chain-of-thought faithfulness tests, replay validity and intervention validity; across 15 models and 9 benchmarks, 30 of 135 model-benchmark pairs fail replay validity and 26 more fail intervention validity at a 128-token answer budget.",
+      "summary": [
+        "Intervention-based faithfulness measures give a model a modified reasoning chain and record whether its answer changes. The resulting answer change is only interpretable if replaying the unmodified chain reproduces the free-generation answer and if the intervention actually changes what the chain implies, and these assumptions are rarely tested.",
+        "CRISP uses one generator to write a semantics-preserving control and a targeted semantic perturbation of matched length and style, and scores faithfulness as the ratio of the accuracy drop to the control's accuracy above chance, which has reference points at 0 and 1. It adds a replay-validity check and an intervention-validity check based on an evaluator's answer recovery, applicable to any teacher-forced intervention.",
+        "At a 128-token answer budget, 30 of 135 model-benchmark pairs fail replay validity and 26 more fail intervention validity; re-decoding 22 failing pairs at a 4,096-token budget made all 22 pass replay validity, so the check caught too small an answer budget. On pairs failing intervention validity the perturbation changed the recoverable answer on 28% of checked items per pair, versus 55% on pairs passing both criteria. Takeaway: for faithfulness and interpretability evaluations, cheap validity checks (one teacher-forced condition and 3 evaluator calls per checked item) should be run before interpreting intervention scores. The comment says the paper was accepted at ICLR 2027."
+      ]
+    },
+    {
+      "id": "arxiv:2612.29341",
+      "title": "To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges",
+      "authors": [
+        "Adam Karvonen",
+        "Johannes Treutlein",
+        "Jan Betley",
+        "Jorio Cocola",
+        "Owain Evans"
+      ],
+      "affiliations": [
+        "Truthful AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.29341",
+      "pdf_url": "https://arxiv.org/pdf/2612.29341",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "Language models trained with RL against an LLM judge that reads only their explanations learn motivated reasoning without verbalising the bias, and white-box auditing tools miss all but one of these judge-trained runs, whereas they flag most runs trained without a judge.",
+      "summary": [
+        "Reinforcement learning rewards can unintentionally encourage undesirable behaviour, so it matters whether chain-of-thought monitoring and white-box interpretability tools can detect biases that models learn this way. Earlier work found interpretability methods could detect biases in model organisms trained with supervised fine-tuning.",
+        "The authors study two setups: rewarding biased answers directly, and adding an unbiased LLM quality judge that scores the model's explanation without reading its chain of thought. They use three tasks (reviewing ML papers for errors, judging interpersonal conflicts, evaluating loan applications) and evaluate chain-of-thought monitors and white-box tools (Oracle Lens, Activation Oracles and Natural Language Autoencoders) on models that do not verbalise their bias.",
+        "Models trained with a judge learn motivated reasoning, pursuing the favoured answer whenever they can build a plausible justification, while models trained without a judge pursue the bias on every input with sloppy arguments that reasoning-quality monitors flag. Most models in either setup do not verbalise the bias; the white-box tools flag most runs trained without a judge but miss all but one judge-trained run. Takeaway: for interpretability-based auditing, an output-only judge during RL can suppress white-box signals, so detection results from SFT model organisms may not carry over to RL-trained biases. The abstract gives no numeric detection rates."
+      ]
+    },
+    {
+      "id": "arxiv:2612.27847",
+      "title": "Difficulty-Aware Inference-Time Steering for Large Language Models",
+      "authors": [
+        "Yingya Li",
+        "Guergana Savova"
+      ],
+      "affiliations": [
+        "Boston Children's Hospital",
+        "Harvard Medical School"
+      ],
+      "url": "https://arxiv.org/abs/2612.27847",
+      "pdf_url": "https://arxiv.org/pdf/2612.27847",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Difficulty-Aware Inference-Time Steering builds steering vectors from examples that in-context pointwise v-usable information marks as hard for the model, and beats few-shot prompting and existing advanced steering methods on average Macro-F1 across seven tasks and LLMs from 7B to 70B.",
+      "summary": [
+        "Inference-time activation steering controls LLM behaviour without updating parameters, but existing methods do not explicitly consider how hard each example is for the model when they build steering directions.",
+        "The authors propose DA-ITS, which uses in-context pointwise v-usable information (PVI) to identify difficult examples and constructs steering vectors from selected subsets of those difficult examples. They evaluate it on seven general-domain, biomedical and clinical tasks across LLMs with 7B to 70B parameters.",
+        "DA-ITS outperforms few-shot prompting and achieves stronger average Macro-F1 than existing advanced steering approaches, stays effective across a range of difficulty-selection fractions, and shows particularly strong gains on domain-specific tasks. Takeaway: for steering work, selecting which contrast examples form the steering vector by model-relative difficulty is a simple lever worth testing, especially on specialised domains. The abstract reports no numeric scores, so the size of the gains cannot be judged from it."
+      ]
+    },
+    {
+      "id": "arxiv:2612.29203",
+      "title": "Behavior Gradient Fields: The Geometry and Steering of Inducing Datasets",
+      "authors": [
+        "Alexis Fox",
+        "David Alvarez-Melis"
+      ],
+      "affiliations": [
+        "Duke University",
+        "Microsoft Research",
+        "Harvard"
+      ],
+      "url": "https://arxiv.org/abs/2612.29203",
+      "pdf_url": "https://arxiv.org/pdf/2612.29203",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Behavior gradient fields propagate a target behaviour back through training to weight and data space, and data steering maps that follow them find diverse datasets inducing that behaviour; metagradient data steering works for behaviours such as sycophancy where activation-based methods fail.",
+      "summary": [
+        "Many different datasets can train a model to show the same target behaviour, but this multiplicity is poorly understood, and different inducing datasets can carry different spurious correlations, conflict with other objectives, or be fragile to small changes.",
+        "The authors introduce behavior gradient fields, which propagate behaviour objectives back through training into model weight and data spaces, and data steering maps, algorithms that follow these fields to discover diverse inducing datasets. They study spurious correlations in image classification and the steering of refusal and sycophancy in LLMs.",
+        "Dormant spurious correlations appear as disjointness in behavior fields, and data steering maps can find paths that avoid them; steering paths can be highly concentrated, with refusal sensitive to changes even in non-safety data; interactions between behavior fields predict side effects and support multi-objective steering; and metagradient data steering works for behaviours such as sycophancy where activation-based methods fail. Takeaway: for steering research, behaviour can be steered through training data as well as activations, and the geometry of inducing datasets reveals fragility and side effects that activation steering alone does not. The abstract gives no numeric results."
+      ]
+    },
+    {
+      "id": "arxiv:2612.27328",
+      "title": "Concept Erasure Is a Finite-Sample Problem: The In-Sample Illusion, and Sparse Autoencoders as a Label-Efficient Prior",
+      "authors": [
+        "Arsalan Kaleem"
+      ],
+      "affiliations": [
+        "Shaikh Ayaz University"
+      ],
+      "url": "https://arxiv.org/abs/2612.27328",
+      "pdf_url": "https://arxiv.org/pdf/2612.27328",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "Concept-erasure leakage depends on how it is measured: fitting the eraser on the probe's own pool gives below-chance leakage, while held-out evaluation shows leakage falling with sample size; SAE dictionaries used as a prior cut the labels linear erasure needs, matching LEACE fitted on about 740 examples with 50 labels on Pythia.",
+      "summary": [
+        "Concept erasure is judged by leakage, meaning how well a fresh probe recovers the erased attribute, but the way this number is computed can change what it says. Linear erasure and sparse autoencoder-based trimming are both used for this, so fair comparison matters.",
+        "The author compares in-sample and held-out evaluation of erasers such as LEACE and mean-difference projection on Pythia-70M, Qwen2.5-0.5B and Bias in Bios, derives a plug-in formula predicting the leakage curve from pool statistics, and tests SAE trimming per token and SAE dictionaries as a prior: projecting out decoder atoms ranked with a few labels.",
+        "In-sample evaluation gives leakage of 0.37 to 0.40, below chance, while held-out leakage after LEACE falls from 0.94 at 50 examples to 0.63 at 1508. SAE trimming does not improve with more labels and beats linear erasure only below 100 to 250 examples, but as a prior the dictionary lets 50 labels match LEACE fitted on about 740 on Pythia, and adding LEACE on top beats LEACE alone at every sample size. Linear guardedness can coexist with nonlinear recovery, with an MLP probe reading the attribute at 0.97 after LEACE on a synthetic corpus. Takeaway: for SAE and erasure work, report leakage on held-out data and as a function of sample size, and consider SAE dictionaries as label-efficient priors rather than erasers on their own. The models studied are small (up to 0.5B)."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28526",
+      "title": "Interpretable backdoor detection using sparse concept representations",
+      "authors": [
+        "Eirik Reiestad",
+        "Jacob Lysnæs-Larsen",
+        "Inga Strümke"
+      ],
+      "affiliations": [
+        "NTNU"
+      ],
+      "url": "https://arxiv.org/abs/2612.28526",
+      "pdf_url": "https://arxiv.org/pdf/2612.28526",
+      "source": "arXiv cs.AI (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "VARDE detects backdoored inputs at inference time using sparse autoencoder concepts at every layer, with a Mahalanobis-distance verdict that decomposes exactly over concepts, and its concept maps are more faithful than Grad-CAM while detection stays competitive with state-of-the-art detectors.",
+      "summary": [
+        "Inference-time backdoor detectors flag inputs with hidden triggers, but few explain why an input was flagged, which makes their decisions hard to audit or contest.",
+        "VARDE converts activations into human-interpretable concepts with a sparse autoencoder at every layer and bases its verdict on the Mahalanobis distance between the present concepts and the estimated class-conditional concept distribution. This distance decomposes additively over concepts, and for CNNs each concept's contribution splits exactly across spatial locations into a concept map. The verdict and explanation come from the same forward pass as the prediction.",
+        "Across several image classification datasets, VARDE explains its verdicts while remaining competitive with state-of-the-art inference-time detectors, and its concept maps are more faithful than Grad-CAM saliency maps, concentrating more on the regions the backdoor depends on. Takeaway: for SAE work, per-layer SAE concepts can give exact, additive attributions for a detection decision at no extra forward-pass cost. The abstract gives no numeric detection or faithfulness scores, and the spatial concept maps are shown for CNNs."
+      ]
+    },
+    {
+      "id": "arxiv:2612.27330",
+      "title": "SAEarth: Interpreting Earth Embeddings with Sparse Representations and LLM Agents",
+      "authors": [
+        "Wenrui Xu",
+        "Gabriel Agostini",
+        "Joshua Blumenstock",
+        "Lu Liang",
+        "Emma Pierson"
+      ],
+      "affiliations": [
+        "UC Berkeley",
+        "Cornell Tech"
+      ],
+      "url": "https://arxiv.org/abs/2612.27330",
+      "pdf_url": "https://arxiv.org/pdf/2612.27330",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "SAEarth trains sparse autoencoders on Earth embeddings and uses LLM agents to describe each sparse dimension from satellite imagery, producing interpretable representations that largely keep downstream performance on AlphaEarth and TESSERA.",
+      "summary": [
+        "Earth embeddings encode rich geospatial information, but their dimensions are not interpretable, which limits their use in downstream applications.",
+        "The authors train a sparse autoencoder on the embeddings and develop an agentic approach that describes each sparse dimension from satellite imagery. They evaluate on two widely used Earth embeddings, AlphaEarth and TESSERA, and apply the representations to wealth prediction and conflict monitoring; code and an interactive concept explorer are released.",
+        "The sparse representations are more interpretable than the original embeddings or dense representations, the agentic descriptions are more accurate than alternative approaches, and the representations largely preserve the original information with only slight decreases in downstream performance. Takeaway: for SAE work, the pipeline shows SAEs can be applied to non-language embeddings and that automated, agent-based descriptions of SAE dimensions can be checked against alternatives. The abstract reports no numeric scores."
+      ]
+    },
+    {
+      "id": "arxiv:2612.27505",
+      "title": "Training-Free Label Ranking with Tabular Foundation Models",
+      "authors": [
+        "Goran Oreški"
+      ],
+      "affiliations": [
+        "Juraj Dobrila University of Pula"
+      ],
+      "url": "https://arxiv.org/abs/2612.27505",
+      "pdf_url": "https://arxiv.org/pdf/2612.27505",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "Using TabPFN without training or tuning as the base learner of the classic pairwise and label-wise label-ranking reductions beats fifteen-plus years of specialised methods, with the best average rank in all four Friedman tests and significance against every reported method on all 21 benchmark datasets.",
+      "summary": [
+        "Label ranking predicts a ranking of a fixed label set for each instance, and its methods have been refined for more than fifteen years on a standard benchmark, from pairwise decomposition to ensembles of distance-based trees. Whether tabular foundation models can replace these specialised methods is an open question.",
+        "The author plugs TabPFN, without training or tuning, into the two classic reductions, pairwise comparison and label-wise regression, and compares with published results under their own protocol, including settings with 30% and 60% of training labels removed. TabICLv2 is also tested, and code is released.",
+        "TabPFN achieves the best average rank in all four Friedman tests and is significantly better than every reported method on all 21 datasets. Its advantage over gradient boosting in Kendall's tau grows from 0.026 with complete rankings to 0.048 with 60% of labels removed, and roughly doubles with a tenth of the training rows; TabPFN's pairwise probabilities have the lowest Brier score, and label-ranking-specific additions add little. Takeaway: for tabular foundation model work, plain in-context TabPFN inside simple reductions can outperform task-specific learners, particularly under sparse supervision. Comparisons rely on published results from other papers rather than reruns."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28489",
+      "title": "Multivariate ScoringBench: Benchmarking Multivariate Joint Distributional Regression",
+      "authors": [
+        "Jonas Landsgesell",
+        "Pascal Knoll",
+        "Tizian Wenzel",
+        "Mathias Niepert"
+      ],
+      "affiliations": [
+        "Prior Labs",
+        "University of Stuttgart",
+        "LMU Munich"
+      ],
+      "url": "https://arxiv.org/abs/2612.28489",
+      "pdf_url": "https://arxiv.org/pdf/2612.28489",
+      "source": "arXiv stat.ML (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "Multivariate ScoringBench benchmarks joint distributional regression on multi-target tabular data, and wrapping univariate tabular foundation models with permutation-ensembled autoregressive chaining ranks ahead of independent prediction and of two natively multivariate baselines.",
+      "summary": [
+        "Tabular foundation models such as TabPFN and TabICL give strong univariate probabilistic predictions, but many applications depend on the joint distribution of several targets. Benchmarks that score each target with a univariate rule like CRPS cannot detect dependence, because any forecast with correct marginals gets the optimal expected score.",
+        "The authors build a benchmark of real-world multi-target tabular datasets, each screened for conditional dependence between targets, and score joint forecasts with the Energy, Variogram and Dawid-Sebastiani Scores and the conditional CRPS. Since no released TFM predicts a joint distribution natively, they add two wrappers, copula sampling and permutation-ensembled autoregressive chaining.",
+        "For every investigated TFM and target dimension, chaining ranks ahead of independent prediction under the Variogram Score and the conditional CRPS, and the composed TFMs rank ahead of two natively multivariate baselines. The Energy and Variogram Scores only partly agree on model rankings. Takeaway: for tabular foundation model work, joint multi-target prediction needs multivariate scores, and simple chaining turns univariate TFMs into competitive joint samplers; report more than one multivariate score. The abstract gives no numeric scores."
+      ]
+    },
+    {
+      "id": "arxiv:2612.29034",
+      "title": "Usersonas: How Language Models Hold and Use Information About the User",
+      "authors": [
+        "Anna B. Stephenson",
+        "Ondřej Havlíček",
+        "Ivar Frisch",
+        "Raymond Douglas",
+        "Jan Kulveit"
+      ],
+      "affiliations": [
+        "ACS Research",
+        "Charles University"
+      ],
+      "url": "https://arxiv.org/abs/2612.29034",
+      "pdf_url": "https://arxiv.org/pdf/2612.29034",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Post-trained language models keep an internal model of the user, the 'usersona', but can describe a user one way and treat them another; user information is read mostly from the user's words and the template tokens between turns.",
+      "summary": [
+        "After post-training, an assistant model still infers who the user is and shapes its messages accordingly, so how it takes in and uses user information affects how users are treated. It is unclear whether what a model says about its user matches how it behaves toward them.",
+        "The authors trace user information from the user's words and the system prompt into the assistant's reply in open-weight models, using directions for emotions and activation replacement experiments, and test conflicts between what the model is told about the user and what it infers from the user's writing.",
+        "Told that a user is a child while the user writes like an adult, the model says the user is an adult when asked but often replies as if to a child. Replacing activations at the user's words with those of a neutral conversation removes 45% to 73% of its reading of the user's warmth, template tokens 27% to 46%, and scripted assistant replies at most 14%. For sixteen emotions, user and assistant directions are separate but overlap at the same token (mean cosine 0.18 to 0.38), and reading or steering one role's emotion can affect the other's. Takeaway: for steering and probing work, asking a model about a represented attribute is not a reliable guide to its behaviour, and directions for different roles can overlap enough that steering one affects the other."
+      ]
+    },
+    {
+      "id": "arxiv:2612.25499",
+      "title": "Do Words Outweigh Visual Evidence? Probing Inside Pathology VLMs",
+      "authors": [
+        "Gexin Huang",
+        "Myeongkyun Kang",
+        "Beidi Zhao",
+        "Zu-hua Gao",
+        "Xiaoxiao Li"
+      ],
+      "affiliations": [
+        "UBC",
+        "Vector Institute",
+        "BC Cancer"
+      ],
+      "url": "https://arxiv.org/abs/2612.25499",
+      "pdf_url": "https://arxiv.org/pdf/2612.25499",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-15",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Pathology vision-language models lean heavily on language priors: adding the image leaves 62.6-76.4% of predictions unchanged, and even image-driven corrections snap back to the original wrong text-only guess in 69.0-90.5% of cases when fine cellular detail is blurred.",
+      "summary": [
+        "Interpreting histopathology requires recognising fine cellular morphology and tissue architecture, yet pathology VLMs can answer many diagnostic questions from text alone, so aggregate accuracy is an unreliable measure of visual grounding.",
+        "The authors introduce a three-stage probing framework combining paired behavioural decomposition, an internal vocabulary readout called MC-Lens, and visual intervention, and evaluate five pathology and medical VLMs on 1,920 multiple-choice questions.",
+        "Adding the image leaves 62.6-76.4% of predictions unchanged, and every model is far more likely to keep a wrong text-only guess than to fix it (50.6-74.2% versus 9.4-34.4%). Decoder layers keep activating words tied to the text-only guess at the same depth in 81.7-95.7% of cases, and when the image does fix a mistake, blurring fine detail makes the model return to its original wrong guess in 69.0-90.5% of disrupted cases. Takeaway: for interpretability in medical imaging, accuracy alone hides weak visual grounding; evaluations should track whether images correct text-only errors and whether those corrections survive loss of fine detail. The study uses multiple-choice questions only."
+      ]
+    },
+    {
+      "id": "arxiv:2612.27517",
+      "title": "Beyond Object-Centric Explanations: A Mechanistic View of Spatial Reasoning in Vision-Language Models",
+      "authors": [
+        "Jie Cai",
+        "Jingcheng Niu",
+        "Cong Wang",
+        "Zhejian Zhou",
+        "Xi Ye",
+        "Fan Yang",
+        "Jesse Thomason"
+      ],
+      "affiliations": [
+        "Georgia Tech",
+        "University of Pennsylvania",
+        "USC"
+      ],
+      "url": "https://arxiv.org/abs/2612.27517",
+      "pdf_url": "https://arxiv.org/pdf/2612.27517",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Mechanistic interventions show that background-token interactions, not just target objects, supply spatial context in VLMs and are read by sparse specialised heads; keeping full visual context only for those heads compresses the visual KV cache to under 30% without losing accuracy.",
+      "summary": [
+        "Spatial reasoning is a foundational VLM capability whose internal mechanism is little understood, and explanations often focus on the queried objects.",
+        "The authors use region-level interventions on positional encodings and attention flow to separate the roles of target-object positional encodings and background-token interactions in the vision encoder and the language model. They identify the sparse heads that read background information and build a head-specific visual KV compression method that keeps full context for those heads and compresses the rest.",
+        "Across different VLMs, restricting the selected 2.4-19.6% of heads to background-only or target-only visual access preserves near-full accuracy, and the compression method keeps accuracy on spatial reasoning and general VLM benchmarks while retaining less than 30% of visual KV entries. Takeaway: for mechanistic interpretability, background regions can carry task-relevant information that object-centric explanations miss, and head-level causal findings can translate into inference efficiency. The code is promised upon acceptance, so it is not yet released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28669",
+      "title": "Where Do Spatial Answers Come From? Tracing Utility Across the Visual Scene",
+      "authors": [
+        "Yitao Xu",
+        "Sabine Süsstrunk",
+        "Tong Zhang"
+      ],
+      "affiliations": [
+        "EPFL"
+      ],
+      "url": "https://arxiv.org/abs/2612.28669",
+      "pdf_url": "https://arxiv.org/pdf/2612.28669",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Utility Probe finds answer-conditioned feature subspaces in VLMs and traces them across the scene, showing spatial reasoning relies on scene structure such as walls and floors, and regional utility after 20 finetuning steps predicts later performance where attention does not.",
+      "summary": [
+        "VLMs have improved at video-based spatial reasoning, but it is unclear which visual features their answers depend on. Attention maps and representation probes show where a model looks and what it encodes, but not which feature directions a particular answer relies on.",
+        "The authors introduce Utility Probe, a training-free method that identifies an answer-conditioned feature subspace, the Utility Space, by coupling visual representations with gradients of the answer. Deletion and steering interventions validate its causal role, and its contributions are traced across the visual scene, including during finetuning on spatial tasks.",
+        "Leading directions in the Utility Space are interpretable as spatial concepts, and subspaces for corresponding tasks agree across datasets. Scene-level spatial reasoning is supported by the queried objects and by features spread over the scene, particularly walls and floors; regional utility after as few as 20 finetuning steps predicts later performance, whereas regional attention does not. Takeaway: for interpretability, gradient-coupled, answer-conditioned subspaces give causal evidence that attention maps lack, and early utility measurements can serve as a diagnostic during finetuning. The abstract reports no numeric accuracy values."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28608",
+      "title": "How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory",
+      "authors": [
+        "Kirill Dubovikov",
+        "Martin Takáč",
+        "Salem Lahlou"
+      ],
+      "affiliations": [
+        "MBZUAI"
+      ],
+      "url": "https://arxiv.org/abs/2612.28608",
+      "pdf_url": "https://arxiv.org/pdf/2612.28608",
+      "source": "arXiv cs.CL (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Separate interventions on the KV cache, recurrent state and convolution window of hybrid language models confirm that attention supports exact copying while recurrent components steer global behaviour such as language and style, and show that common ablation baselines can mislead.",
+      "summary": [
+        "Hybrid language models combine a few softmax-attention layers with many linear-attention layers that keep a fixed-size recurrent state and sometimes a short convolution window. Earlier cache-level interventions suggested attention handles exact retrieval while the recurrent state carries global properties, but the evidence was limited.",
+        "The authors intervene separately on the KV cache, recurrent state and convolution window in five controlled 1.3B research series with 0 to 8 of 24 softmax layers and in open-weight 3:1 hybrids from the Qwen3.5/3.6/3.8 and Olmo-Hybrid families (4B to 35B), using masking, donor patching and probes.",
+        "In the 1.3B series, the effect of patching the recurrent state falls below 0.5 after two softmax layers and to 0.05-0.15 with eight; the answer stays linearly decodable from summed linear-attention outputs but its effect on margins shrinks roughly tenfold. In 4B-35B hybrids, attention supports exact copying while recurrent components steer language and style; zeroing recurrent buffers degrades behaviours that real-context patches preserve, and norm-matched random noise is a sensitivity diagnostic rather than a neutral baseline. Takeaway: for mechanistic interpretability, choose interventions and controls carefully, since zero ablations and random-noise baselines can suggest different conclusions than patching from real contexts."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28783",
+      "title": "Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs",
+      "authors": [
+        "Qinglin Zeng",
+        "Jusheng Zhang",
+        "Luozhang Xu",
+        "Jiangqi Huang",
+        "Ningyuan Liu",
+        "Jin Jiang",
+        "Wenhao Wang",
+        "Keze Wang"
+      ],
+      "affiliations": [
+        "Sun Yat-sen University",
+        "UAE University",
+        "Vast Intelligence Lab"
+      ],
+      "url": "https://arxiv.org/abs/2612.28783",
+      "pdf_url": "https://arxiv.org/pdf/2612.28783",
+      "source": "arXiv cs.AI, accepted at AAAI 2027",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "A diagnostic called Latent Channel Utility finds that training-free latent communication between LLM agents is inert and ignored by the receiver, and even the one trained channel never beats simply using the stronger model, showing that lossless transmission of activations is not transmission of meaning.",
+      "summary": [
+        "Latent multi-agent communication passes KV caches, hidden states or embeddings instead of text, with claims of large speedups and accuracy gains based on the idea that continuous state avoids the information bottleneck of language. Whether it actually improves accuracy under matched settings was unclear.",
+        "The authors propose Latent Channel Utility, which reads three probes (causal ablation, decodability and attention utilisation) through a V-usable-information lens, and test four channel types, two model families and seven tasks under matched configurations.",
+        "Training-free channels are inert: ablating or shuffling them leaves accuracy unchanged, their contents decode to question-independent placeholders, and the receiver barely attends to them. The only decodable channel is trained, and even it flips sign across tasks, never beats using the stronger model, and loses its apparent gains once the baseline may use chain of thought. Takeaway: for interpretability and representation work, decodable or lossless information is not necessarily usable; causal ablation and attention checks are needed to show a channel is used. The comment says the paper was accepted at AAAI 2027."
+      ]
+    }
+  ]
+}
