@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T06:10:24-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.28081",
+      "title": "The Supervision Ladder for Tabular Foundation Models",
+      "authors": [
+        "Tobias Maringgele"
+      ],
+      "affiliations": [
+        "Technical University of Munich"
+      ],
+      "url": "https://arxiv.org/abs/2612.28081",
+      "pdf_url": "https://arxiv.org/pdf/2612.28081",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "Using richer simulator targets, from hard labels up to the posterior predictive distribution, can cut the updates a tabular foundation model needs by up to 5.9x on a discrete prior, but a per-row target that lowers per-query gradient variance by 22% raised table-level gradient variance by 57-61%, and the gains did not consistently carry over to 38 real datasets.",
+      "summary": [
+        "Tabular foundation models are pretrained on tables drawn from simulators, and those simulators can provide supervision that averages over hidden variables, such as latent features or the generating mechanism, rather than only a hard label. Whether such richer targets actually make pretraining more efficient, and when they instead add noise, had not been analysed carefully.",
+        "The author arranges possible targets as a supervision ladder that runs from the hard label to the posterior predictive distribution, and shows how to estimate higher rungs cheaply by reusing the simulator's own draw. The analysis focuses on the gradient averaged over the query rows of a table, and derives conditions under which a target that is less noisy for every single row still makes that averaged gradient noisier.",
+        "Averaging over hidden variables cannot raise variance when every row's target keeps the full model input and averages over the same simulator variables, but rowwise posterior predictive targets can raise it by up to a factor of (q+1)^2/(4q) for q queries. On a discrete prior, richer targets reduced the updates needed by up to 5.9x before their own cost was counted, yet on 1,000-row tables a rowwise target cut per-query gradient variance by 22% while raising table-gradient variance by 57-61%, and the gains did not consistently transfer to 38 real datasets. Takeaway: for people pretraining or analysing tabular foundation models, a lower-variance target per row is not the same as a lower-variance training signal per table, so targets should be judged on the table-averaged gradient. The authors note that the bounds cover raw gradients at fixed weights, the transfer comparisons use small models with three initialisations per target, and whether richer targets save time on real data at larger scales is still open."
+      ]
+    },
+    {
+      "id": "arxiv:2612.29214",
+      "title": "Logical Distillation of Transformer Encoders",
+      "authors": [
+        "Matteo Forasassi",
+        "Thomas Gärtner",
+        "Thomas Lukasiewicz",
+        "Sagar Malhotra"
+      ],
+      "affiliations": [
+        "TU Wien",
+        "University of Oxford"
+      ],
+      "url": "https://arxiv.org/abs/2612.29214",
+      "pdf_url": "https://arxiv.org/pdf/2612.29214",
+      "source": "arXiv cs.LG, accepted at NeurIPS 2026",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Transformer encoders can be distilled layer by layer into iterated temporal decision trees, which express linear temporal logic formulas; the method recovers succinct, accurate formulas on LTL learning benchmarks and extracts readable rules for protein sequence tasks from ESM-2-T6.",
+      "summary": [
+        "Interpretable stand-ins for transformers matter for safety and for scientific discovery. Sparse latent features extracted from transformer activations describe what is represented, but they do not show how information is combined across positions in a sequence.",
+        "Building on known links between what transformers can express and linear temporal logic (LTL), the authors define iterated temporal decision trees (ITDTs), sequences of decision trees in which each tree builds on the previous ones and adds temporal depth, and which can express any LTL formula. Their algorithm distills a transformer encoder into an ITDT. They test it on established LTL learning benchmarks and distill rules from ESM-2-T6, a protein language model, on several protein sequence datasets, with code released.",
+        "The algorithm recovers succinct and accurate formulas on the LTL learning benchmarks, and the distilled rules for the protein tasks are interpretable. Takeaway: for interpretability work, this is a way to turn a sequence encoder into a global symbolic rule rather than a list of features, which suits tasks where order or position matters. The authors note that ITDT features grow quadratically as formulas expand, which makes large-vocabulary domains such as natural language difficult for the current implementation; the abstract does not report numeric accuracies."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28628",
+      "title": "TRACE: Temporal Relevance Attribution for Clinical Explanations",
+      "authors": [
+        "He-Kai Cheng",
+        "Joyce Tzu-Yu Liu"
+      ],
+      "affiliations": [
+        "National Taiwan University"
+      ],
+      "url": "https://arxiv.org/abs/2612.28628",
+      "pdf_url": "https://arxiv.org/pdf/2612.28628",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "TRACE co-designs an ICU time-series model so that each prediction is an affine function of its inputs for a fixed input, giving exact signed per-variable, per-timestep attributions in one backward pass; it matches Integrated Gradients in top-k degradation while running 49-78x faster.",
+      "summary": [
+        "ICU risk prediction relies on irregularly sampled multivariate clinical time series, and models used in practice need both high accuracy and faithful explanations. Current options trade these off: inherently interpretable designs often depend on attention heuristics without faithfulness guarantees, while rigorous post-hoc methods such as Integrated Gradients are expensive to compute.",
+        "The authors propose TRACE, which designs the architecture and the attribution together. For any fixed input the model reduces to an affine map, so a single backward pass splits the prediction logit exactly into signed contributions per variable and per timestep, with a completeness gap at floating-point round-off; the temporal coefficients are unique and need no choice of reference input or linearisation rule. They evaluate on PhysioNet-2012, PhysioNet-2019 and MIMIC-III, including a graded remove-and-retrain (gROAR) test with trend and equivalence testing.",
+        "TRACE gets the best AUROC and AUPRC among interpretable models and the highest AUPRC of all baselines, and it is the only interpretable model whose ranking beats a random mask at every retention budget in gROAR. Its top-k degradation is comparable to Integrated Gradients while it runs 49-78x faster, with a mean relative completeness gap below 10^-13 in double precision. Takeaway: for interpretable medical models, including prototype-style designs, building the attribution into the architecture can give exact, cheap explanations without giving up accuracy. The authors note that attention weights are held fixed rather than attributed, experiments use binary outcomes over 48-hour ICU windows, gROAR sweeps cover only P12 and P19, and the evaluation is retrospective on public benchmarks, so clinical utility is not established."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28819",
+      "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
+      "authors": [
+        "Ziwen Zhao",
+        "Haowei He",
+        "Shuangyong Song",
+        "Menglin Yang"
+      ],
+      "affiliations": [
+        "HKUST (Guangzhou)",
+        "China Telecom (Xingchen AGI Lab)"
+      ],
+      "url": "https://arxiv.org/abs/2612.28819",
+      "pdf_url": "https://arxiv.org/pdf/2612.28819",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "A compact-SVD split of a latent chain-of-thought links its principal direction to core logical form and its orthogonal subspace to semantic transitions; an auxiliary loss built on this split gives 12.7%-35.5% average relative Pass@1 gains over outcome-reward objectives on hard math reasoning with Llama 3 and Qwen 3.",
+      "summary": [
+        "Latent chain-of-thought methods let LLMs reason in continuous states instead of long text chains, saving tokens. Many of them are trained only with outcome rewards, which check whether the latent chain ends at the right answer but give little guidance about the shape of the reasoning space itself.",
+        "The authors study latent reasoning through its global geometry. Using compact singular value decomposition, they split the latent reasoning chain into a principal direction and an orthogonal subspace, and empirically link the principal direction to the core logical form and the orthogonal subspace to semantic transitions in the reasoning. They then add an auxiliary objective for distillation-based latent reasoning that aligns the latent chain with the principal direction of the language chain-of-thought and spreads it out evenly in the orthogonal subspace, and they analyse and test it on Llama 3 and Qwen 3 models.",
+        "They show theoretically and empirically that outcome-reward training can make intermediate states collapse toward an ideal exit in the reasoning space, which hurts performance on difficult problems, while the geometric objective reduces this collapse and widens the orthogonal subspace. On difficult mathematical reasoning settings it gives 12.7%-35.5% average relative Pass@1 improvement over outcome-reward methods, and code is released. Takeaway: for interpretability and representation work, decomposing latent trajectories into principal and orthogonal subspaces is a concrete geometric lens, and shaping those subspaces can improve reasoning. The authors note that the link between the geometric components and reasoning logic is hard to verify directly in text, so the decomposition currently serves as a geometric interpretation of the method."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28433",
+      "title": "Variance Versus Relevance in Class Activation Maps",
+      "authors": [
+        "Ahmet Haydar Ornek",
+        "Ahmet Emin Yetkin",
+        "Murat Ceylan"
+      ],
+      "affiliations": [
+        "Huawei Türkiye R&D Center",
+        "Konya Technical University"
+      ],
+      "url": "https://arxiv.org/abs/2612.28433",
+      "pdf_url": "https://arxiv.org/pdf/2612.28433",
+      "source": "arXiv cs.CV (preprint)",
+      "published": "2026-12-17",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "PCA-based class activation maps use no class information and agree with Grad-CAM only when the most variable feature component is also the most class-relevant one; on VOC, the variance-based map's pointing accuracy falls from 84-87% to 34-38% when that condition fails.",
+      "summary": [
+        "Class activation maps built from the leading principal component of a convolutional feature map are often read as showing where the object is, even though no class information goes into building them. It is unclear when that reading is justified.",
+        "The authors show that the pre-ReLU Grad-CAM map decomposes exactly into a sum of principal components of the activations, each weighted by how much it projects onto the class gradient. The leading component is picked by variance alone, while each component's contribution to Grad-CAM depends on its relevance to the class, so the two maps should match only when the most variable component is also the most relevant. They formalise this in an idealised two-source model, check it on synthetic data, and test it on Pascal VOC 2007 and MS COCO 2017 with four ImageNet-pretrained CNNs.",
+        "The condition holds for about three quarters of VOC pairs and half of COCO pairs, and on VOC the pointing accuracy of the variance-based map drops from 84-87% to 34-38% when it is violated. They also show that centering before the ReLU is the same as thresholding the map at its spatial mean, which moves energy-based and box-based localisation metrics in opposite directions. Takeaway: for explanation and saliency work, a high-variance direction is not necessarily the class-relevant one, so PCA-style maps should be checked against class-conditioned evidence. The authors note that the evaluation depends on their mapping from VOC and COCO classes to ImageNet labels, covers four CNNs at one layer and resolution, and does not include vision transformers."
+      ]
+    },
+    {
+      "id": "arxiv:2612.28320",
+      "title": "Where Does the Alignment Lie? What Language Models and Reading Brains Actually Share",
+      "authors": [
+        "Maria K. Tzevelekou",
+        "Alexandros Barmperis",
+        "George K. Matsopoulos"
+      ],
+      "affiliations": [
+        "National Technical University of Athens",
+        "Archimedes Research Unit"
+      ],
+      "url": "https://arxiv.org/abs/2612.28320",
+      "pdf_url": "https://arxiv.org/pdf/2612.28320",
+      "source": "arXiv cs.CL, accepted at the NewInML Workshop at NeurIPS 2026",
+      "published": "2026-12-17",
+      "topics": [
+        "sae"
+      ],
+      "score": 3,
+      "tldr": "Using SAEs to decompose how well Pythia and Gemma-3 predict word-level reading EEG, the authors find a language-free position-and-word-rate baseline predicts the EEG at least as well as every model, and the alignment that survives confound controls reflects sentence boundaries and function words rather than semantics.",
+      "summary": [
+        "Language models can predict brain activity recorded while people read, and this is often taken as evidence that models and brains process language in similar ways. Prediction alone, however, does not say what the two actually share.",
+        "The authors ask which model features drive the alignment, working at the word level so semantic effects can be separated from sentence-level topic. They compare Pythia and Gemma-3 with word-level EEG from natural reading (ZuCo 2.0), use sparse autoencoders to decompose the alignment, and apply confound controls, permutation tests, held-out validation and a language-free baseline.",
+        "A position-and-word-rate baseline with no linguistic content predicts the EEG at least as well as every model tested, and the band with the best raw score, beta2 (r = 0.19), loses 76% of that score after confound control, pointing to word position rather than linguistic processing. The features left after all controls are structural, tied to sentence boundaries and grammatical function words; ablating them lowers the score while ablating random features does not, and within Gemma-3 this structural part grows with model size before levelling off but never becomes semantic or beats the baseline. Takeaway: SAE decompositions can reveal what an alignment is made of, but brain-model alignment claims need confound controls and language-free baselines before they are read as shared meaning. The authors list limits: one dataset, models up to 12B parameters, coarse band-power targets, a cross-family comparison that mixes SAE hook with scale, ablations that show dependence rather than use, and surviving-feature counts from one run per model."
+      ]
+    },
+    {
+      "id": "arxiv:2612.25964",
+      "title": "Tabular Foundation Models Across Data Regimes: A Multi-Dimensional Comparison with Traditional Learners",
+      "authors": [
+        "Srivarsha Inkollu",
+        "I. Sreedhar",
+        "A. Arjuna Rao"
+      ],
+      "affiliations": [
+        "American Express",
+        "BITS Pilani, Hyderabad Campus"
+      ],
+      "url": "https://arxiv.org/abs/2612.25964",
+      "pdf_url": "https://arxiv.org/pdf/2612.25964",
+      "source": "arXiv cs.LG (preprint)",
+      "published": "2026-12-16",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 3,
+      "tldr": "TabPFN-v2's edge over tuned conventional learners is clearest when labels are scarce and shrinks by about 75% from the smallest to the full-data setting, while it also uses more memory and has higher inference latency; the authors release the Tabular-Gauge-Benchmark evaluation suite.",
+      "summary": [
+        "Tabular foundation models use patterns learned in pretraining to predict from small labelled contexts, but their advantage may change as more task-specific labelled data become available. Single-score comparisons can also miss differences in calibration and deployment cost.",
+        "The authors run a two-stage benchmark of binary classification. Stage I compares tabular foundation models and conventional baselines on 15 datasets, and Stage II compares TabPFN-v2 with tuned XGBoost, LightGBM, CatBoost and an MLP on eight datasets across nine training sizes and five seeds, measuring predictive performance, calibration, memory use and inference latency, plus a label-permutation control.",
+        "TabPFN-v2 has the highest aggregate ROC-AUC across training sizes, but its gap over the best conventional baseline narrows overall by about 75% from the smallest to the full-data setting. It needs more memory and has higher inference latency than conventional learners, and calibration rankings vary with training size; permuting labels drops performance to near chance, which supports the role of real feature-label links in the context. Takeaway: for tabular foundation model work, the benefit of pretraining depends on how many labels are available, and comparisons should report calibration and compute cost alongside accuracy. The study is limited to binary classification, eight datasets in Stage II, and TabPFN-v2 as the only foundation model carried into Stage II."
+      ]
+    }
+  ]
+}
