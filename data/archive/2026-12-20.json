@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T06:17:43-07:00",
+ "papers": [
+  {
+   "id": "doi:10.64898/2026.12.11.773303",
+   "title": "Mechanistic Interpretability for Recurrent Computation: Time-Resolved Circuit Discovery in RNNs",
+   "authors": [
+    "Aishwarya Balwani"
+   ],
+   "affiliations": [
+    "St. Jude Children's Research Hospital"
+   ],
+   "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773303v1",
+   "pdf_url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773303v1.full.pdf",
+   "source": "bioRxiv preprint, Mechanistic Interpretability Workshop at ICML 2026",
+   "published": "2026-12-18",
+   "topics": [
+    "interpretability"
+   ],
+   "tldr": "A circuit-discovery method for RNNs pairs windowed causal ablations with Jacobian linearization of hidden trajectories to find which neurons matter, when, and how they interact; it recovers known circuits in synthetic tasks (mean F1 91% for static ring-attractor positions) and ties VIP interneuron timing to prediction-error signals in a model of mouse visual cortex.",
+   "summary": [
+    "Recurrent neural networks are widely used to model neural circuits, but their computations are spread across neurons, time steps and hidden states, so static summaries of weights or average activity rarely show the transient causal interactions behind a behavior. Mechanistic interpretability has built causal tools such as ablations and activation patching for language models, but these have not been adapted to reveal time-resolved, neuron-level circuits in recurrent networks.",
+    "The author proposes a two-stage pipeline. First, targeted ablations applied within time windows score how much each neuron's hidden state matters for the task at each time step. Second, a Jacobian-based linearization of the hidden-state trajectories estimates the effective connectivity among the selected neurons as it changes over time. The method is tested on synthetic ring-attractor and hidden Markov model (HMM) inference tasks with known mechanisms, on a context-dependent flip-flop task in RNNs that obey Dale's law, and on anatomically constrained RNNs trained on the Allen Institute Visual Behavior dataset.",
+    "On ring attractors the method recovers the ground-truth position-encoding clusters with a mean F1 of 91% for static positions and 92% for jumping bumps, but only 68% for continuously traveling bumps, and 83.67% averaged over all trajectory types and positions. In the 128-neuron HMM task, circuits of 5 neurons per state match the full network's 100% classification accuracy with 8.5 times fewer parameters, and under added noise they keep an average accuracy of 77.7% versus 68.3% for correlation-based Baum-Welch neuron selection. In the visual cortex model, VIP neurons are causally important early and dispensable late, with a crossover around 300-400 ms after stimulus, which time-averaged measures miss. Takeaway: windowed interventions plus linearized effective connectivity give a way to ask when a component is causally involved, not just whether, which transfers to studying temporal circuits in other sequence models. The author notes the linearization is first-order and may miss cooperative nonlinear interactions, the window size is chosen by hand, and the V1 analysis uses one architecture restricted to layer 2/3; this is a workshop paper posted as a bioRxiv preprint."
+   ],
+   "score": 3
+  },
+  {
+   "id": "doi:10.64898/2026.12.17.26370556",
+   "title": "Comparing Quantile Regressions and a Tabular Foundation Model for Estimating Expected Future Clinical Laboratory Test Ranges",
+   "authors": [
+    "Ruiqi Huang",
+    "Melissa D. Aczon",
+    "Long V. Ho",
+    "Timothy T. Cornell",
+    "Reid W. D. Farris",
+    "Akira Nishisaki",
+    "Daniel Tawfik",
+    "Tellen D. Bennett",
+    "Randall C. Wetzel",
+    "Lazaro Nelson Sanchez-Pinto",
+    "Adam C. Dziorny",
+    "Sareen S. Shah"
+   ],
+   "affiliations": [
+    "Children's Hospital Los Angeles",
+    "Stanford University",
+    "University of Washington"
+   ],
+   "url": "https://www.medrxiv.org/content/10.64898/2026.12.17.26370556v1",
+   "source": "medRxiv preprint",
+   "published": "2026-12-18",
+   "topics": [
+    "tabular_fm"
+   ],
+   "tldr": "On pediatric ICU lab data from 8 sites, TabPFN-3 predicted future laboratory test ranges better than quantile XGBoost and quantile extremely randomized trees on all nine targets at three external sites, with the largest advantage over quantile XGBoost when training data were small.",
+   "summary": [
+    "Clinical prediction models are more useful when they report how confident a prediction is, for example as a prediction interval that is wider when confidence is lower. It is unclear whether pretrained tabular foundation models estimate such intervals better than established quantile regression methods on real clinical tabular data.",
+    "The study uses pediatric intensive care encounters with more than one complete blood count or basic metabolic panel from 8 ICUs in the PICU Data Collaborative (2012-2020), with nine laboratory components as targets. Models trained on five sites, namely quantile regression forest with extremely randomized trees (QRET), XGBoost with quantile loss (QR-XGBoost), and TabPFN-3, predict a prediction interval for each later test after the first, and are compared on three external sites using the Winkler score, where lower is better.",
+    "Across all nine targets, TabPFN-3 had lower Winkler scores than QR-XGBoost and QRET, with median paired differences of 1.8%-7.1% and 10.3%-29.8% respectively, and all comparisons were significant (p < 0.001). Its advantage over QR-XGBoost was largest with smaller training sets, while larger training sets raised TabPFN-3's inference cost with minimal performance gains. Takeaway: this is external-site evidence that a tabular foundation model can give better-calibrated prediction intervals than tuned quantile regressors on clinical tables, especially in low-data settings, which is relevant when judging tabular foundation models beyond point-accuracy benchmarks. The evaluation covers one pediatric population and nine lab targets, reports relative Winkler-score differences rather than coverage, and the underlying data are not publicly available; it is a medRxiv preprint."
+   ],
+   "score": 3
+  }
+ ]
+}
