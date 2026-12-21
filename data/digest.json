@@ -1,66 +1,166 @@
 {
- "date": "2026-12-20",
- "generated_at": "2026-12-20T06:17:43-07:00",
+ "date": "2026-12-21",
+ "generated_at": "2026-12-21T06:24:42-07:00",
  "papers": [
   {
-   "id": "doi:10.64898/2026.12.11.773303",
-   "title": "Mechanistic Interpretability for Recurrent Computation: Time-Resolved Circuit Discovery in RNNs",
+   "id": "arxiv:2612.29686",
+   "title": "ActivationSMC: Sequential Monte Carlo for Optimizing Activation Steering",
    "authors": [
-    "Aishwarya Balwani"
+    "Yuhao Huang",
+    "Drake Brown",
+    "Xin Tong",
+    "Bao Wang"
    ],
    "affiliations": [
-    "St. Jude Children's Research Hospital"
+    "University of Utah",
+    "National University of Singapore"
    ],
-   "url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773303v1",
-   "pdf_url": "https://www.biorxiv.org/content/10.64898/2026.12.11.773303v1.full.pdf",
-   "source": "bioRxiv preprint, Mechanistic Interpretability Workshop at ICML 2026",
+   "url": "https://arxiv.org/abs/2612.29686",
+   "pdf_url": "https://arxiv.org/pdf/2612.29686",
+   "source": "arXiv cs.LG, accepted for publication at ICLR 2027",
+   "published": "2026-12-17",
+   "topics": [
+    "steering"
+   ],
+   "tldr": "ActivationSMC treats the choice of steering layers and strengths as a black-box search and solves it with sequential Monte Carlo over whole steering configurations; it beats native tuning of operators such as CAA and Spherical Steering, improving collapsed baselines by up to 28.9% and compositional text-to-image alignment by 20-30%.",
+   "summary": [
+    "Activation steering changes model behavior at inference time by modifying internal activations, but how well it works depends on jointly choosing which layers to intervene on and how strongly. That is a mixed discrete-continuous optimization problem with coupled layer choices and often non-differentiable rewards, which fixed grids or greedy searches that tune one choice at a time handle poorly.",
+    "The authors propose ActivationSMC, a derivative-free framework based on sequential Monte Carlo that keeps a population of full steering configurations. The population is moved toward high-reward regions by reweighting, resampling and stochastic mutation that keeps configurations diverse, and a multi-fidelity schedule explores cheaply on small data subsets before refining on larger ones. It configures existing steering operators, including COLD-Steer, AUSteer, CAA and Spherical Steering, without changing model weights.",
+    "Across TruthfulQA, R-Bench and AMBER, and in Stable Diffusion text-to-image generation, ActivationSMC consistently outperforms the operators' native tuning. It improves collapsed baselines by up to 28.9% and raises compositional text-to-image alignment by 20-30% across four steering operators, with its lead growing when several layers are optimized jointly and decoupled heuristics break down. Takeaway: for steering work, the intervention layers and strengths can be optimized together as a black-box search rather than by hand or per layer, and the paper's analysis shows the reward landscape can be multimodal, so a single tuned configuration may miss other good modes. The abstract gives no model sizes or compute cost for the search, so the overhead relative to a simple sweep is not clear from it."
+   ],
+   "score": 5
+  },
+  {
+   "id": "arxiv:2612.31107",
+   "title": "SAE-Locked LoRA: Edit-Specific Sparse-Feature Gradient Routing for Low-Interference Knowledge Editing",
+   "authors": [
+    "Rifat Rafiuddin",
+    "Faria Zarin Subah"
+   ],
+   "affiliations": [
+    "Oklahoma State University",
+    "University of Asia Pacific",
+    "University of Cambridge"
+   ],
+   "url": "https://arxiv.org/abs/2612.31107",
+   "pdf_url": "https://arxiv.org/pdf/2612.31107",
+   "source": "arXiv cs.AI, accepted at ICLR 2027",
+   "published": "2026-12-18",
+   "topics": [
+    "sae"
+   ],
+   "tldr": "SAE-Locked LoRA uses a frozen sparse autoencoder to pick the sparse features tied to a requested knowledge edit and routes only the edit gradient through that fixed feature set; on CounterFact it keeps edit success near vanilla LoRA (99.6 vs 99.8) while raising locality from 63.7 to 89.5.",
+   "summary": [
+    "Knowledge editing should change a requested behavior without disturbing unrelated behavior, but a low-rank adapter can still move activations along many behaviorally relevant directions even though it updates few parameters. The open question is which internal feature directions should carry the optimization signal for a particular edit.",
+    "SAE-Locked LoRA uses a frozen sparse autoencoder as an edit-specific coordinate system for LoRA optimization. Normalized edit-loss gradients select the smallest bounded set of SAE latents that covers a target attribution mass; only the edit gradient is routed through this fixed set, while preservation gradients pass through unmasked. The SAE is treated as an operational coordinate system rather than assumed to be perfectly monosemantic.",
+    "On CounterFact, edit success stays comparable to vanilla LoRA (99.6 versus 99.8), locality rises from 63.7 to 89.5, and KL drift falls from 0.65 to 0.16. In an objective-matched comparison it gains 7.5 locality points over PCA (95% CI [6.7, 8.3]); it reaches 49.8 exact match and 28.5 micro correct_flip on matched ReCoE, and keeps 91.8% success after 100 sequential edits, versus 18.2% for MEMIT and 8.4% for vanilla LoRA. Takeaway: SAE latents can serve as a routing basis that constrains where an update acts, a use of SAE features beyond interpretation. The authors caution that attribution scores may miss weak but jointly necessary features or pick redundant split latents, that the feature-count bounds trade capacity against locality, and the main setting uses a 32,768-feature SAE on a 7B model."
+   ],
+   "score": 4
+  },
+  {
+   "id": "arxiv:2612.30827",
+   "title": "A Wrong Turn in Addition: Generation, Routing, and Correction of Arithmetic Errors in LLMs",
+   "authors": [
+    "Liuyuan Wen",
+    "Haotian Zhang",
+    "Wenya Wang",
+    "Wenbin Li",
+    "Yang Gao"
+   ],
+   "affiliations": [
+    "Nanjing University",
+    "Nanyang Technological University"
+   ],
+   "url": "https://arxiv.org/abs/2612.30827",
+   "pdf_url": "https://arxiv.org/pdf/2612.30827",
+   "source": "arXiv cs.AI, accepted by ICLR 2027",
    "published": "2026-12-18",
    "topics": [
     "interpretability"
    ],
-   "tldr": "A circuit-discovery method for RNNs pairs windowed causal ablations with Jacobian linearization of hidden trajectories to find which neurons matter, when, and how they interact; it recovers known circuits in synthetic tasks (mean F1 91% for static ring-attractor positions) and ties VIP interneuron timing to prediction-error signals in a model of mouse visual cortex.",
+   "tldr": "A mechanistic study of multi-operand addition errors in LLMs separates how an off-by-one carry error is generated, how the emitted digit routes later steps onto a wrong continuation, and how downstream states still carry a delayed signal of the error, which supports a training-free correction method.",
    "summary": [
-    "Recurrent neural networks are widely used to model neural circuits, but their computations are spread across neurons, time steps and hidden states, so static summaries of weights or average activity rarely show the transient causal interactions behind a behavior. Mechanistic interpretability has built causal tools such as ablations and activation patching for language models, but these have not been adapted to reveal time-resolved, neuron-level circuits in recurrent networks.",
-    "The author proposes a two-stage pipeline. First, targeted ablations applied within time windows score how much each neuron's hidden state matters for the task at each time step. Second, a Jacobian-based linearization of the hidden-state trajectories estimates the effective connectivity among the selected neurons as it changes over time. The method is tested on synthetic ring-attractor and hidden Markov model (HMM) inference tasks with known mechanisms, on a context-dependent flip-flop task in RNNs that obey Dale's law, and on anatomically constrained RNNs trained on the Allen Institute Visual Behavior dataset.",
-    "On ring attractors the method recovers the ground-truth position-encoding clusters with a mean F1 of 91% for static positions and 92% for jumping bumps, but only 68% for continuously traveling bumps, and 83.67% averaged over all trajectory types and positions. In the 128-neuron HMM task, circuits of 5 neurons per state match the full network's 100% classification accuracy with 8.5 times fewer parameters, and under added noise they keep an average accuracy of 77.7% versus 68.3% for correlation-based Baum-Welch neuron selection. In the visual cortex model, VIP neurons are causally important early and dispensable late, with a crossover around 300-400 ms after stimulus, which time-averaged measures miss. Takeaway: windowed interventions plus linearized effective connectivity give a way to ask when a component is causally involved, not just whether, which transfers to studying temporal circuits in other sequence models. The author notes the linearization is first-order and may miss cooperative nonlinear interactions, the window size is chosen by hand, and the V1 analysis uses one architecture restricted to layer 2/3; this is a workshop paper posted as a bioRxiv preprint."
+    "Large language models remain brittle on elementary arithmetic even as their mathematical reasoning improves, which makes addition a useful setting for studying internal computation because the algorithm and its intermediate variables are explicit. The paper asks how a local arithmetic error turns into a persistent wrong autoregressive trajectory, and whether evidence of the error survives after the model has committed to it.",
+    "The authors use matched counterfactuals that preserve digits while changing carries, together with causal interventions, to split multi-operand addition errors into three stages: generation, read-back routing, and downstream compatibility. They then turn the identified mechanism into a training-free inference-time correction that lets the lower- and higher-carry continuation routes propose two candidates and uses next-pass uncertainty to choose which branch to continue. Code is released at github.com/RL-MIND/Wrong-Turn-in-Addition.",
+    "Natural off-by-one carry errors are marked by weakened carry-sensitive influence, and the emitted digit then selects between local lower- and higher-carry continuation routes through a localized query-key interaction. Error propagation and error representation coexist: the model can continue on a wrong route while downstream states stay sensitive to whether the read-back digit fits its context, visible in next-token behavior, entropy and representation geometry. The correction method substantially improves exact-answer accuracy and beats most baselines that require training, although the abstract gives no numbers. Takeaway: a model can internally represent that it made an error even while propagating it, so delayed internal signals can be read out and used for correction; the study is limited to addition, and exact gains need to be checked in the paper."
    ],
-   "score": 3
+   "score": 4
   },
   {
-   "id": "doi:10.64898/2026.12.17.26370556",
-   "title": "Comparing Quantile Regressions and a Tabular Foundation Model for Estimating Expected Future Clinical Laboratory Test Ranges",
+   "id": "arxiv:2612.31026",
+   "title": "A Neuron Is Not a Feature, and a Feature Has No Edge: Building Elements in One Block of FLUX.2",
    "authors": [
-    "Ruiqi Huang",
-    "Melissa D. Aczon",
-    "Long V. Ho",
-    "Timothy T. Cornell",
-    "Reid W. D. Farris",
-    "Akira Nishisaki",
-    "Daniel Tawfik",
-    "Tellen D. Bennett",
-    "Randall C. Wetzel",
-    "Lazaro Nelson Sanchez-Pinto",
-    "Adam C. Dziorny",
-    "Sareen S. Shah"
+    "Daniel Koehler"
    ],
    "affiliations": [
-    "Children's Hospital Los Angeles",
-    "Stanford University",
-    "University of Washington"
+    "The University of Texas at Austin"
    ],
-   "url": "https://www.medrxiv.org/content/10.64898/2026.12.17.26370556v1",
-   "source": "medRxiv preprint",
+   "url": "https://arxiv.org/abs/2612.31026",
+   "pdf_url": "https://arxiv.org/pdf/2612.31026",
+   "source": "arXiv cs.LG preprint",
    "published": "2026-12-18",
    "topics": [
-    "tabular_fm"
+    "sae"
    ],
-   "tldr": "On pediatric ICU lab data from 8 sites, TabPFN-3 predicted future laboratory test ranges better than quantile XGBoost and quantile extremely randomized trees on all nine targets at three external sites, with the largest advantage over quantile XGBoost when training data were small.",
+   "tldr": "In one early MLP block of the FLUX.2 image generator, a marked building element (the chimney) is carried by a graded shift spread over many neurons rather than by chimney neurons; a single direction, a fitted set of neurons and one sparse-dictionary feature read it equally well, about twice as well as the best single neuron.",
    "summary": [
-    "Clinical prediction models are more useful when they report how confident a prediction is, for example as a prediction interval that is wider when confidence is lower. It is unclear whether pretrained tabular foundation models estimate such intervals better than established quantile regression methods on real clinical tabular data.",
-    "The study uses pediatric intensive care encounters with more than one complete blood count or basic metabolic panel from 8 ICUs in the PICU Data Collaborative (2012-2020), with nine laboratory components as targets. Models trained on five sites, namely quantile regression forest with extremely randomized trees (QRET), XGBoost with quantile loss (QR-XGBoost), and TabPFN-3, predict a prediction interval for each later test after the first, and are compared on three external sites using the Winkler score, where lower is better.",
-    "Across all nine targets, TabPFN-3 had lower Winkler scores than QR-XGBoost and QRET, with median paired differences of 1.8%-7.1% and 10.3%-29.8% respectively, and all comparisons were significant (p < 0.001). Its advantage over QR-XGBoost was largest with smaller training sets, while larger training sets raised TabPFN-3's inference cost with minimal performance gains. Takeaway: this is external-site evidence that a tabular foundation model can give better-calibrated prediction intervals than tuned quantile regressors on clinical tables, especially in low-data settings, which is relevant when judging tabular foundation models beyond point-accuracy benchmarks. The evaluation covers one pediatric population and nine lab targets, reports relative Winkler-score differences rather than coverage, and the underlying data are not publicly available; it is a medRxiv preprint."
+    "Whether hidden neurons in large networks can be read one by one is disputed: the superposition view says features are directions shared across polysemantic neurons, while another view holds that most neurons have a single job. The paper tests both on the native MLP neurons of an image generator, using a building element, the chimney, that can be marked in the image independently of the model.",
+    "The author studies one early block of FLUX.2 [dev] with 18,432 neurons. Neurons are examined both from their strongest-activating images and from 503 externally marked chimneys, and the activation shift at chimneys is compared across readouts: single neurons, one fitted direction, a hundred neurons fitted together, and one feature of a sparse dictionary. An intervention holds neurons or the direction at the image mean through denoising and has blind readers mark chimneys again.",
+    "Viewed from its strongest images a neuron looks like a chimney neuron, but counted from the marked chimneys no neuron exceeds its threshold on half of them. Half of the chimney shift lies on 65 of 18,432 neurons (223 for a random direction matched to the neurons' spreads), and about 51% of the shift is written by neurons whose activations fall. A direction, a hundred fitted neurons and one dictionary feature read the chimney equally well, twice as well as the best neuron; after the intervention, readers still mark 128 and 121 of 132 chimneys, against 118 to 127 for equal-size controls, so the readable signal is not needed for generation. Takeaway: counting a concept from a neuron's top images overstates how neuron-like it is, and features are better checked at externally marked examples across thresholds and against a random basis; the author notes the study covers one model, mainly one element, one block and one denoising step, and does not show whether the block holds more features than neurons."
    ],
-   "score": 3
+   "score": 4
+  },
+  {
+   "id": "arxiv:2612.30946",
+   "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
+   "authors": [
+    "Danial Namazifard",
+    "Peter Schneider-Kamp",
+    "Lukas Galke Poech"
+   ],
+   "affiliations": [
+    "University of Southern Denmark"
+   ],
+   "url": "https://arxiv.org/abs/2612.30946",
+   "pdf_url": "https://arxiv.org/pdf/2612.30946",
+   "source": "arXiv cs.CL preprint",
+   "published": "2026-12-18",
+   "topics": [
+    "interpretability"
+   ],
+   "tldr": "CoTWatch tests activation oracles as chain-of-thought monitors and finds they hold more information than their verbal answers reveal; a monitor trained on the new benchmark, MonitorAO, closes this readout gap and matches task-specific linear probes on average.",
+   "summary": [
+    "Activation oracles are models trained to answer natural-language questions about another model's activations, and monitoring chain-of-thought reasoning is a natural use as models reason in ways that may not be fully visible in text. It is unclear how well existing oracles work on reasoning-monitoring tasks, whether they extract more than the reasoning trace shows, and how robust trained monitors are under distribution shift.",
+    "The authors build CoTWatch, a benchmark of seven mid-reasoning monitoring tasks whose labels come from the monitored model's own behavior, with a multilingual split in Chinese, German, Persian and Swahili. They compare existing activation oracles, task-specific linear probes and trained transcript monitors that read the surfaced reasoning text, and train MonitorAO as a multi-task chain-of-thought monitor. Data and models are released on Hugging Face.",
+    "Existing activation oracles encode more information than their answers express, which the authors call the readout gap. MonitorAO is the strongest and best-calibrated oracle on CoTWatch, matches the average performance of task-specific linear probes, and beats a trained transcript monitor reading the trace at the same positions, though not one that reads the full trace; on existing oracle testbeds it scores similarly to or better than existing oracles. Takeaway: activations contain monitoring signal that a generic oracle's text answer can miss, so how the readout is trained matters as much as the activations themselves. The authors note labels come from resampling a single model, Qwen3-8B, that scoring is offline on selected prefixes rather than a streaming monitor, and that the study measures whether alarms are correct, not whether acting on them helps."
+   ],
+   "score": 4
+  },
+  {
+   "id": "arxiv:2612.29859",
+   "title": "Where Concepts Fire: Spatially Grounded Concept Bottleneck Models",
+   "authors": [
+    "Atharv Nair",
+    "Ge Yan",
+    "Tsui-Wei Weng"
+   ],
+   "affiliations": [
+    "University of California San Diego"
+   ],
+   "url": "https://arxiv.org/abs/2612.29859",
+   "pdf_url": "https://arxiv.org/pdf/2612.29859",
+   "source": "arXiv cs.CV preprint",
+   "published": "2026-12-18",
+   "topics": [
+    "interpretability"
+   ],
+   "tldr": "SpG-CBM adds concept heatmaps supervised by Grounding-DINO boxes to a concept bottleneck model, so users can see where each concept appears and intervene on the heatmaps; it gets the best accuracy among CBMs on CUB, ImageNet and Places365 and localizes concepts better against human part masks.",
+   "summary": [
+    "Concept bottleneck models explain predictions through human-interpretable concepts, but they usually do not show where in an image those concepts appear, which makes it hard to check the visual evidence behind a concept prediction. The authors also note that a prior spatially aware variant predicts concepts poorly and its maps often highlight regions that do not match the concept.",
+    "SpG-CBM jointly learns concept predictions and concept heatmaps, using bounding-box supervision from Grounding-DINO. A global branch estimates concept presence and a spatial branch learns a concept-specific map; pooled heatmaps are combined with the global concept predictions and passed to a sparse linear classifier. Users can inspect the spatial evidence and intervene on the native concept heatmaps to correct predictions. A project page is linked from the paper.",
+    "Across CUB, ImageNet and Places365, SpG-CBM reports the best classification accuracy among CBMs, improving over the strongest prior CBM by 0.51%, 1.11% and 3.97%. Against human-annotated parts it raises pixel average precision by 23.57% on CUB-70 and 5.39% on PartImageNet++, and under vision-language-model judges its grounded concept precision exceeds the next-best method by 21.3% on CUB and 3.9% on ImageNet. Takeaway: tying concept scores to spatial maps gives a checkable explanation and a handle for intervention, which is relevant to concept- and prototype-based interpretable imaging models. The authors note the maps depend on the accuracy and coverage of Grounding-DINO boxes, and that LLM-generated concept vocabularies include some concepts with no visual extent."
+   ],
+   "score": 4
   }
  ]
 }
