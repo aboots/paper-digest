@@ -1,0 +1,487 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T06:02:41-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.33654",
+      "title": "Affine Concept Fields: A Unified Framework for Activation Steering",
+      "authors": [
+        "Luqing Wang",
+        "Xinyue Xu",
+        "Lijie Hu"
+      ],
+      "affiliations": [
+        "MBZUAI",
+        "University of Oxford"
+      ],
+      "url": "https://arxiv.org/abs/2612.33654",
+      "pdf_url": "https://arxiv.org/pdf/2612.33654",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-20",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Affine Concept Fields models concept change in activations as an affine vector field organized around a pole or polar axis, which explains why concepts can lie on circles, helices or cones, and the resulting input-specific affine steering beats baselines on nearly every metric across 15 tasks on Llama 3.1 8B and Qwen2.5 7B.",
+      "summary": [
+        "Activation steering usually adds a constant vector to activations, but a constant shift can sometimes push an activation away from the target concept. Studies of representations suggest one reason: many concepts lie on nonlinear manifolds such as circles, helices and cones. Existing nonlinear steering methods tend to assume one specific geometry or fit local curves, and there has been no general model of how concepts change that would apply more broadly.",
+        "The authors build a theoretical framework from two assumptions, that concepts compose and that they can be read out linearly. Under these assumptions, concept change follows an affine vector field organized around a pole or polar axis, and the familiar manifolds arise as trajectories of that field's flow for different spectra and drifts. In this view the linear representation hypothesis is the limiting case where the pole moves to infinity, and existing steering methods are restricted fields whose bias can be quantified. Fitting the full field from paired activation states gives an affine steering method that moves each input along its own trajectory.",
+        "Across 15 steering tasks on Llama 3.1 8B and Qwen2.5 7B, the affine method leads the baselines on nearly every task metric under the same MMLU budget and has the lowest paired counterfactual error. Takeaway: for steering-geometry work, this gives a single model in which linear steering is a special case and nonlinear manifolds are trajectories, so the geometry of a concept direction can be estimated from paired states rather than assumed. The evaluation covers only two 7-8B models, and the abstract reports no comparison against compute or data cost of fitting the field."
+      ],
+      "score": 5
+    },
+    {
+      "id": "arxiv:2612.32584",
+      "title": "Beyond the Residual Stream: Concept Steering through Recurrent States",
+      "authors": [
+        "Stepan Epifantsev",
+        "Viacheslav Chaunin",
+        "Vladimir Luzin",
+        "Petr Tsyganov",
+        "Elena Tutubalina",
+        "Oleg Rogov",
+        "Kirill Afendulev"
+      ],
+      "affiliations": [
+        "AIRI",
+        "YSDA",
+        "ITMO University"
+      ],
+      "url": "https://arxiv.org/abs/2612.32584",
+      "pdf_url": "https://arxiv.org/pdf/2612.32584",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-19",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Hybrid Steering writes concept directions into the matrix-valued recurrent state of hybrid language models and clamps that state's projection at every token; compared with residual-stream CAA, it composes up to five concepts better and edits more selectively, for example changing the answer language while leaving generated code intact.",
+      "summary": [
+        "Activation steering usually adds a vector to the residual stream, but hybrid language models also carry a matrix-valued recurrent state that persists across tokens and is read out by the current query. Whether this state can serve as a control site, and whether it behaves differently from the residual stream, had not been studied.",
+        "The authors propose Hybrid Steering (HyS), which builds steering matrices as mean differences between the recurrent states of contrasting texts; these matrices turn out to be low-rank. Because a single additive write fades as the model reads more context, they add a clamp: a delta-rule write that keeps the state's projection onto the leading key directions fixed at every token. They compare HyS with Contrastive Activation Addition (CAA) in the residual stream, including when several concepts are steered at once.",
+        "HyS combines up to five concepts without retuning for each subset and preserves each concept's individual effect better than CAA. It is also more selective: when it changes the answer language, it rewrites the prose but leaves generated code intact. Takeaway: the choice of intervention site matters, and a persistent state with a per-token clamp can make multi-concept steering more composable than a residual-stream vector. The abstract gives no numeric effect sizes or model names, so the size of the gains over CAA cannot be judged from it."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.34443",
+      "title": "Causal Pathways of Residual Steering and Its Complementarity with Prompt Defenses Against Indirect Prompt Injection in Mixture-of-Experts Language Models",
+      "authors": [
+        "Takufumi Abe",
+        "Chonho Lee"
+      ],
+      "affiliations": [
+        "Okayama University of Science"
+      ],
+      "url": "https://arxiv.org/abs/2612.34443",
+      "pdf_url": "https://arxiv.org/pdf/2612.34443",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "steering"
+      ],
+      "tldr": "Adding a role direction to the residual stream lowers indirect prompt injection success in MoE and dense models (by 9.8 points on gpt-oss-20b), and causal tests show the effect runs mainly through attention patterns rather than MoE expert routing; combined with the sandwich prompt defense it cuts attack success by a further 7.4-15.2 points.",
+      "summary": [
+        "Indirect prompt injection makes language models follow instructions hidden in external data. Steering the residual stream can suppress such attacks, but it is unclear which internal pathway carries the effect, especially in mixture-of-experts models where routing could change, and whether steering adds anything beyond prompt-based defenses.",
+        "The authors add a role direction, the mean activation difference between the same text placed as data versus as instructions, at external-data tokens. They test two MoE models (gpt-oss-20b and Qwen3-30B-A3B) and one dense model (Qwen3-8B) on BIPIA, then freeze expert routing or attention patterns to see which mediates the reduction. They also combine steering with prompt defenses and test black-box adaptive attacks and AgentDojo. Apart from post hoc analyses, hypotheses, decision criteria and procedures were committed to Git before data generation.",
+        "Steering significantly lowers attack success in all three models, by 9.8 percentage points on gpt-oss-20b, and changes downstream expert selection in the MoE models. Yet freezing routing leaves the reduction intact: the routing-mediated proportion on gpt-oss-20b is -0.03 (90% CI [-0.16, 0.08]). Freezing attention patterns instead removes an estimated 72% of the reduction on gpt-oss-20b, and steering roughly halves the final prompt token's attention to external data. With the sandwich defense, steering lowers attack success by a further 7.4-15.2 points on BIPIA, though benign utility on AgentDojo fell by 10.7 points in the main run and not in a separate run. Takeaway: a change in routing or component usage after steering does not mean that component carries the effect, so causal freezing tests are needed; and steering can complement prompt defenses at some cost to benign utility."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.35258",
+      "title": "Reconstruct What Matters: Representation Cleaning for Sparse Autoencoders",
+      "authors": [
+        "Robin Hesse",
+        "Amin Parchami-Araghi",
+        "Umut Kaan Kavaklı",
+        "Bernt Schiele"
+      ],
+      "affiliations": [
+        "Max Planck Institute for Informatics"
+      ],
+      "url": "https://arxiv.org/abs/2612.35258",
+      "pdf_url": "https://arxiv.org/pdf/2612.35258",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "CLEARCUT changes the SAE training target by removing activation components that have little influence on the downstream output (CLEAR) and weighting samples by how much of their signal survives that cleaning (CUT), so the SAE spends its capacity on features that matter for the model's output and learns more task-relevant concepts.",
+      "summary": [
+        "Sparse autoencoders are trained to reconstruct neural activations as sparse combinations of features, which can make features more monosemantic. But the reconstruction objective ignores how the rest of the model uses those activations, so an SAE can learn interpretable features that barely affect the output. That limits their use for finding concepts that drive decisions or for steering.",
+        "The authors address this mismatch at two levels. CLEAR cleans the reconstruction target by removing components with little influence on downstream computation, so the SAE's limited capacity goes to components with more downstream influence. CUT then reweights samples using each sample's retained magnitude after CLEAR cleaning as a relevance signal, emphasizing samples that are more task-relevant. Together they are called CLEARCUT.",
+        "The experiments show that CLEARCUT improves existing SAEs in both downstream fidelity and the task relevance of the learned concepts. Takeaway: the SAE reconstruction target can be filtered by downstream influence, which is useful when SAE features are meant to support steering or decision analysis rather than just describe activations. The abstract gives no numbers, model names or datasets, so the size of the improvement and where it was measured are not clear from it."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.34516",
+      "title": "CoSAE: Teaching Sparse Autoencoders a Trick for Semantic Consistency",
+      "authors": [
+        "Eyad Alshami",
+        "Ada Görgün",
+        "Robin Hesse",
+        "Jonas Fischer",
+        "Wolfgang Stammer",
+        "Bernt Schiele"
+      ],
+      "affiliations": [
+        "Max Planck Institute for Informatics"
+      ],
+      "url": "https://arxiv.org/abs/2612.34516",
+      "pdf_url": "https://arxiv.org/pdf/2612.34516",
+      "source": "arXiv cs.CV, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "CoSAE adds a semantic contrastive loss, guided by patch affinities from a frozen DINO teacher, to patch-level Matryoshka SAE training so related image regions get similar sparse codes; it improves locality and representation consistency and lets downstream vision-language models be steered with fewer concept interventions.",
+      "summary": [
+        "Sparse autoencoders decompose activations into sparse features used for concept discovery, interpretation and steering. A common weakness is that they can assign different codes to regions that are semantically related, which makes concepts less consistent and interventions less reliable.",
+        "Consistent SAE (CoSAE) adds a semantic contrastive objective to patch-level SAE training. Patch affinities from a frozen DINO teacher act as a proxy for semantic relatedness, and the loss pulls sparse codes of related patches together and pushes unrelated patches in the same image apart. Inside a Matryoshka SAE, the objective is applied only to selected nested prefixes, leaving the last group of concepts without semantic supervision so it can keep patch-specific variation. Evaluation covers several datasets and tasks with measures of concept quality, spatial localization and representation consistency.",
+        "CoSAE improves Locality and Locality consistency over the baselines and substantially increases representation consistency within and across images. Its concepts also steer downstream vision-language models more successfully while intervening on fewer concepts than the baselines. Takeaway: an external semantic signal can shape what an SAE learns beyond reconstruction and sparsity, which is relevant when SAE features are used for steering; the abstract gives no numeric gains, so the size of the improvements is not clear from it."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.35140",
+      "title": "Are Feature Discovery Algorithms Geometrically Biased?",
+      "authors": [
+        "Se Eun Choi",
+        "Paul Breiding"
+      ],
+      "affiliations": [
+        "University of Osnabrück"
+      ],
+      "url": "https://arxiv.org/abs/2612.35140",
+      "pdf_url": "https://arxiv.org/pdf/2612.35140",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "sae"
+      ],
+      "tldr": "In synthetic settings with known features, feature discovery algorithms can split or merge poorly conditioned ground-truth features into better-conditioned arrangements, so a well-conditioned learned dictionary is not evidence that the network's underlying features are well conditioned.",
+      "summary": [
+        "Mechanistic interpretability uses feature discovery algorithms, such as sparse dictionary learning, to decompose neural activations into features. A basic question is whether the geometry recovered reflects structure learned by the network or the geometric preferences of the algorithm itself.",
+        "The authors study synthetic configurations where the true features are known, examine known feature discovery failures, and relate the results to the condition number of join decompositions. The experiments are guided by the geometry of that condition number. They also analyze a simplified linear encoder and compare decompositions on nonlinear feature manifolds with decompositions in their linear spans.",
+        "Even when the decomposition into the ground-truth features is unique, poorly conditioned feature arrangements can lead to feature splitting and merging, often producing smaller reported condition numbers. For the simplified linear encoder, under certain assumptions, the reconstruction loss contains a condition-dependent term, a possible mechanism favoring well-conditioned arrangements. When features are treated as nonlinear manifolds, decompositions on those manifolds can be substantially better conditioned than those in their linear spans. Takeaway: learned SAE or dictionary geometry should not be read directly as the geometry of the model's representations, and manifold-based views of features may be better conditioned. The results are on synthetic configurations and a simplified encoder, so behavior on real model activations is not established by the abstract."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.34434",
+      "title": "Detecting Contextual Hallucinations by Pooling and Probing Attention-Head Outputs",
+      "authors": [
+        "Steffen Castle",
+        "Maximilian Dustin Nasert",
+        "Christopher Ebert",
+        "Leonhard Hennig",
+        "Sebastian Möller",
+        "Nils Feldhus"
+      ],
+      "affiliations": [
+        "DFKI",
+        "TU Berlin",
+        "University of Groningen"
+      ],
+      "url": "https://arxiv.org/abs/2612.34434",
+      "pdf_url": "https://arxiv.org/pdf/2612.34434",
+      "source": "arXiv cs.CL, accepted at ICLR 2027",
+      "published": "2026-12-21",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "HeadAxis pools each attention head's value contributions across generated tokens into a response-level representation and trains a linear probe to find a hallucination-discriminating axis; it matches or beats strong white-box detectors across RAG hallucination benchmarks, and the axis generalizes across datasets.",
+      "summary": [
+        "Retrieval-augmented language models can make claims that the supplied context does not support. Earlier work showed that truthfulness and hallucination can be predicted from internal representations, which suggests these failures leave detectable signatures inside the model.",
+        "Building on linear probing for truthfulness, HeadAxis pools each attention head's current-value contributions across the generated positions into one response-level representation. A linear probe is then trained on that representation to learn an axis that separates hallucinated from supported responses.",
+        "Across multiple RAG hallucination benchmarks and model families, HeadAxis consistently matches or exceeds strong white-box hallucination detectors. Analysis shows the learned axes capture a hallucination signal that generalizes across datasets and can be decomposed across response tokens without extra supervision, and ablations show the representation is robust to alternative design choices. Takeaway: pooling head-level outputs before linear probing is a simple, competitive way to read hallucination from internals, and the cross-dataset generalization suggests the axis is not purely dataset-specific. The abstract reports no numeric scores, so the margin over baselines is not clear from it."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.35319",
+      "title": "Revisiting and Expanding Circuit Overlap Metrics via a Compositional Penguins Task",
+      "authors": [
+        "Daniel Palamarchuk",
+        "Zhongzheng Xu",
+        "Sarah Wiegreffe"
+      ],
+      "affiliations": [
+        "University of Maryland, College Park"
+      ],
+      "url": "https://arxiv.org/abs/2612.35319",
+      "pdf_url": "https://arxiv.org/pdf/2612.35319",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Using a controlled penguin-tracking benchmark with 144 minimum-difference task variants, the authors show that directed and importance-weighted circuit overlap metrics track cross-task faithfulness better than plain overlap when comparing variants, and that localized comparisons reveal shared components that whole-circuit metrics hide.",
+      "summary": [
+        "Whether LLMs reuse circuit components across tasks is a central question in mechanistic interpretability. But circuit overlap does not always predict whether the circuit for one task can perform another, called cross-task faithfulness, and comparing very different tasks makes it hard to tell whether a mismatch comes from task families, tasks within a family, or variants of one task.",
+        "The authors introduce a penguin tracking benchmark with two task families, four tasks and 144 minimum-difference variants to study circuit reuse under controlled changes. They extend overlap metrics to include importance-weighted and unweighted intersection-over-union, recall, and Graph Edit Distance, and use localized comparisons and cross-circuit stitching.",
+        "Directed and weighted metrics correlate more with cross-task faithfulness when comparing task variants, while IoU and Graph Edit Distance are indistinguishable. Localized comparisons reveal components responsible for cross-task performance that whole-circuit overlap and faithfulness hide. Differences such as output format and entity tracking direction change early- and late-layer overlap, and stitching identifies which layer-specific components causally affect cross-task performance. Takeaway: when measuring whether mechanisms are shared, compare controlled task variants and weight components by importance rather than relying on plain overlap. The abstract does not name the models studied."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.34997",
+      "title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
+      "authors": [
+        "Yixuan Tang",
+        "Yi Yang"
+      ],
+      "affiliations": [
+        "HKUST"
+      ],
+      "url": "https://arxiv.org/abs/2612.34997",
+      "pdf_url": "https://arxiv.org/pdf/2612.34997",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "OVHead reranks retrieved passages without training by measuring how much each passage contributes to the LLM's answer through the output-value circuit rather than by attention weights; it beats training-free baselines on BEIR and BRIGHT-Pro and surpasses strong supervised rerankers on dense retrieval candidates.",
+      "summary": [
+        "Training-free LLM rerankers usually estimate passage relevance from query-key attention scores, assuming that passages the model attends to more are more relevant. But attention only shows where the model looks and often favors passages that repeat query terms, while the information actually used to form the answer passes through the output-value (OV) circuit.",
+        "OVHead prompts a frozen LLM to generate a brief answer, obtains an answer direction by comparing hidden states with and without the passages, and scores each passage by the positive OV projections of selected attention heads. It needs no training and is evaluated with three open-weight LLMs.",
+        "On BEIR and BRIGHT-Pro, OVHead consistently outperforms training-free baselines in both single-turn reranking and multi-round agentic search, and it surpasses strong supervised rerankers on dense retrieval candidates. Takeaway: OV-circuit contributions can be a more faithful measure of what a model uses than attention weights, a distinction worth keeping in mind for attribution and probing analyses. The abstract gives no numeric scores, so the size of the gains is not clear from it."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.33942",
+      "title": "How Robust Are Activation Probes for LLM Monitors? Deployment Shifts and Adaptive Evasion",
+      "authors": [
+        "Yiqi Dong",
+        "Tom Yan",
+        "Natasha Jaques",
+        "Simon Shaolei Du"
+      ],
+      "affiliations": [
+        "Tsinghua University",
+        "University of Washington"
+      ],
+      "url": "https://arxiv.org/abs/2612.33942",
+      "pdf_url": "https://arxiv.org/pdf/2612.33942",
+      "source": "arXiv cs.AI, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Linear activation probes used to monitor LLMs often survive paraphrases and conversational framing, but lose accuracy on claims buried in long unrelated text, and after minimax adversarial model updates, even retrained probes detect untruthful answers less reliably, with median AUROC near chance at some FalseQA checkpoints.",
+      "summary": [
+        "Activation probes that monitor LLMs are usually fitted on benchmark data, while deployment brings rephrased requests, longer conversations and new model versions. It is unclear whether linear probes still detect factual errors and deception under these shifts, or when models are trained against their monitors.",
+        "The authors use a checklist of deployment shifts to test whether linear probes still detect factual errors and deception. Because such a checklist only covers anticipated shifts, they also use minimax training to search for adversarial model updates that keep untruthful answering while making it harder to detect.",
+        "Probes often generalize across paraphrases and conversational framing, but long contexts cause two problems: probes lose accuracy on factual claims buried in unrelated text, and a deception probe that still separates deceptive from honest answers also flags much of the surrounding text as deceptive. On TruthfulQA and FalseQA, adversarially updated models keep giving untruthful answers while even retrained probes detect them less reliably, and median probe AUROC approaches chance at selected FalseQA checkpoints; placing the same answers in new contexts can weaken detection further. Takeaway: robustness to common shifts does not imply robustness to adversarial ones, so probes should be tested under the contexts, scoring spans and thresholds of their actual use."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.32435",
+      "title": "A Concept-Based Interpretability Benchmark for Pathology Foundation Models",
+      "authors": [
+        "Xinhe Zhang",
+        "Bojan Karlaš",
+        "Minjun Kim",
+        "Arnau Marin-Llobet",
+        "Pengfei Jin",
+        "Yichen Wu",
+        "Na Li",
+        "Yevgeniy Semenov",
+        "Quanzheng Li"
+      ],
+      "affiliations": [
+        "Harvard University",
+        "Massachusetts General Hospital",
+        "Broad Institute"
+      ],
+      "url": "https://arxiv.org/abs/2612.32435",
+      "pdf_url": "https://arxiv.org/pdf/2612.32435",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-19",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "A model-independent benchmark scores 21 pathology foundation-model encoders on 23 predefined morphology concepts using factor probes and concept-direction removal; how well a concept can be read from an encoder is only weakly related to how much downstream predictions depend on it.",
+      "summary": [
+        "Pathology foundation models are usually compared by downstream accuracy, which can hide differences in what their representations encode and what downstream predictors use. Existing concept-based methods often rely on concepts or explanations tied to the model being analyzed, which makes direct comparison across models difficult.",
+        "The authors derive 23 morphology factors from structured pathology reporting standards and ground them in 9,672 caption-asserted factor-panel examples from 4,586 open-access articles. With factor-specific probes on 21 frozen encoders, both vision-only and vision-language, they measure factor accessibility, meaning how well each factor can be linearly recovered. They then remove factor-associated information along the corresponding directions and measure factor sensitivity, the change in downstream performance, across nine melanoma and colorectal prediction settings. They also build a factor concept bottleneck that predicts from the 23 factor scores alone.",
+        "Encoders differ in overall accessibility and in factor-level profiles, and models with similar overall accessibility can differ substantially in which factors are most accessible. Across the nine settings, accessibility is only weakly related to sensitivity, and sensitivity patterns are consistent across retraining but differ across encoders and tasks. Takeaway: for medical-imaging foundation models, linear decodability of a concept does not show that downstream predictions rely on it, so probing should be paired with removal tests; the same fixed concept space could be adapted to compare encoders in other imaging domains. The concept set is limited to 23 morphology factors from reporting standards."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.31979",
+      "title": "Towards Scalable Discovery and Explanation of Sparse Neurons That Shape Model Behavior",
+      "authors": [
+        "Yuejia Li",
+        "Chenhao Yang",
+        "Xiyuan Yang"
+      ],
+      "affiliations": [
+        "UC Berkeley",
+        "Wuhan University",
+        "UIUC"
+      ],
+      "url": "https://arxiv.org/abs/2612.31979",
+      "pdf_url": "https://arxiv.org/pdf/2612.31979",
+      "source": "arXiv cs.AI, preprint",
+      "published": "2026-12-19",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "DACE finds a small set of MLP neurons behind fine-tuning-induced behavior changes by combining activation shifts with their estimated effect on the behavior; editing at most 0.03% of MLP neurons can induce the behavior in the base model or suppress it in the fine-tuned model across 12 behaviors and models up to 70B.",
+      "summary": [
+        "Fine-tuning adapts LLMs to new tasks, but even fine-tuning on seemingly benign data can cause unexpected behaviors in unrelated settings. Mechanistic studies usually describe such shifts with coarse layer-wise residual vectors or with sparse autoencoders trained separately for each checkpoint, leaving open whether side effects can be localized and controlled in the model's native neuron basis.",
+        "DACE (Differential Attribution, Control, and Explanation) combines the activation shifts caused by fine-tuning with estimates of how those shifts affect a target behavior, identifying a small set of neurons that consistently contribute to the behavior across prompts. It is evaluated on 12 behaviors from DSSE-1.1 and EMERGE across four models with up to 70B parameters.",
+        "In most model-behavior pairs, the target behavior can be induced in the base model and suppressed in the fine-tuned model by editing at most 0.03% of the model's MLP neurons, and reversing the activation shifts keeps most fine-tuning gains. The suppressive effect can generalize to behaviors not used to select the neurons. Further analysis finds three overlapping neuron roles, discourse stance, general persona and topic-specific vocabulary, and separates neurons that change the meaning of a response from those that change its wording. Takeaway: fine-tuning side effects can be localized to a very small set of native neurons without training SAEs per checkpoint, which offers a cheaper alternative for behavior localization and control."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.34704",
+      "title": "Where Safety Lives in Joint Attention: Localizing and Suppressing Unsafe Content in Multimodal Diffusion Transformers",
+      "authors": [
+        "Wenchao Zhang",
+        "Dongjie Zhang",
+        "Wangjia Yu",
+        "Yimeng Zhou",
+        "Jizhong Han",
+        "Wei Mi",
+        "Xiaodan Zhang",
+        "Yangfan Zhou",
+        "Longtao Huang"
+      ],
+      "affiliations": [
+        "Institute of Information Engineering, CAS",
+        "Alibaba Group"
+      ],
+      "url": "https://arxiv.org/abs/2612.34704",
+      "pdf_url": "https://arxiv.org/pdf/2612.34704",
+      "source": "arXiv cs.CV, accepted by AAAI 2027",
+      "published": "2026-12-21",
+      "topics": [
+        "interpretability"
+      ],
+      "tldr": "Activation patching shows that control of unsafe generation in multimodal diffusion transformers is concentrated in the key-value projections of joint attention in a few blocks; fine-tuning only the text-side key-value projections there matches or beats global fine-tuning on three of five safety benchmarks on SD3-M.",
+      "summary": [
+        "Multimodal diffusion transformers can generate unsafe content. Existing safety methods were designed mainly for U-Net diffusion models, where cross-attention gives a natural place to locate and edit unsafe concepts. MM-DiTs instead mix text and image tokens through joint attention, so it is unclear where unsafe semantics are represented and which components should be edited.",
+        "The authors first use activation patching to find the joint-attention components that control unsafe generation, then restrict safety fine-tuning to those components. They compare intervention targets across joint-attention components and blocks, and evaluate localized fine-tuning across several MM-DiT backbones and harm categories.",
+        "Control over unsafe generation is highly localized: key-value (content-transport) projections are the most effective targets, and patching them in only a few critical blocks steers generation toward safe content nearly as well as patching all blocks. The text-side key-value projections are the most reliable alignment target. On SD3-M, this localized alignment matches or surpasses global fine-tuning on three of five safety benchmarks while better preserving benign quality with only a fraction of the trainable parameters. Takeaway: activation patching can locate where a behavior is controlled and guide targeted edits, though the abstract does not say how the critical blocks transfer across harm categories."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.35368",
+      "title": "Portable In-Context Sets for Tabular Foundation Models via Derivative-Free Evolutionary Prototype Generation",
+      "authors": [
+        "Oroel Ipas",
+        "Guillermo Gomez-Trenado",
+        "Rocío Romero-Zaliz",
+        "Isaac Triguero"
+      ],
+      "affiliations": [
+        "University of Granada"
+      ],
+      "url": "https://arxiv.org/abs/2612.35368",
+      "pdf_url": "https://arxiv.org/pdf/2612.35368",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "PICS uses differential evolution to distill a tabular training set into a small synthetic in-context set in the original feature space, guided only by the frozen model's class probabilities; at a 1% context budget with TabPFN it keeps on average 93.3% of full-context ROC AUC across 38 TabArena classification datasets, and transferred contexts keep 90.1% across models.",
+      "summary": [
+        "Tabular foundation models use labeled examples as context, and the cost of standard attention grows quadratically with context size. Smaller contexts cut inference cost, and synthetic examples can preserve accuracy better than selected training rows. Prior distillation methods relied on predictor gradients or model-specific context representations, leaving open whether class probabilities alone are enough to learn a compact synthetic context.",
+        "PICS (Portable In-Context Sets) is a derivative-free dataset distillation method that uses differential evolution to optimize the feature values of synthetic examples. Each candidate context is scored by comparing the frozen predictor's class probabilities under that context with the teacher's out-of-fold probabilities for every training instance, plus supervision from observed labels. The result is one global context in the original feature space that can be reused unchanged across compatible models.",
+        "At a 1% context budget, PICS with TabPFN retains an average of 93.3% of the full-context ROC AUC across all 38 classification datasets in TabArena v0.1. Transferred contexts retain an average of 90.1% of the target models' full-context AUC over nine source-target pairs. Reusing a context for batched inference can offset its construction cost compared with sequential query-specific nearest-neighbor retrieval. Takeaway: synthetic prototype rows can stand in for most of a TFM's context, and because PICS needs only predicted probabilities it can be applied to models without gradient access; code is released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.34571",
+      "title": "XPFN: Learning Zero-Shot Tabular Prediction and Explanation from Prior-Sampled Response Functions",
+      "authors": [
+        "Rui Deng",
+        "Ziqi Li",
+        "Mingshu Wang"
+      ],
+      "affiliations": [
+        "University of Glasgow",
+        "Florida State University"
+      ],
+      "url": "https://arxiv.org/abs/2612.34571",
+      "pdf_url": "https://arxiv.org/pdf/2612.34571",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "XPFN is a prior-data fitted network that outputs zero-shot regression predictions together with their Shapley attributions in one forward pass, using exact coalition labels drawn from the synthetic prior; its attributions correlate r=0.91 with Shapley values of its own predictions on 40 real datasets and are up to 88x faster than TreeSHAP on XGBoost.",
+      "summary": [
+        "Tabular foundation models predict in a single forward pass, but explaining those predictions still mostly depends on expensive post-hoc attribution. Extending the prior-data fitted network idea from prediction to explanation could let a TFM act as a cross-task Shapley estimator, but the cost and error of generating attribution supervision have kept such models far below TFM pretraining scale.",
+        "XPFN draws attribution supervision from the prior itself. A structural causal model generates the feature columns and a prior-sampled response function generates the target, so the function defining each synthetic task can be queried under any feature coalition. This gives exact coalition labels without fitting a surrogate model or re-evaluating the TFM, and allows pretraining on 11 million synthetic tabular tasks.",
+        "On 40 real datasets, XPFN's direct attributions agree with the Shapley values of its own predictions (r=0.91), and its predictions are competitive with tuned tree ensembles such as XGBoost and CatBoost. Its explanations are up to 88x faster than TreeSHAP on XGBoost and over 1,500x faster than KernelSHAP on TabPFN-v3 and TabICLv2. Ablations show the decoupled prior gives more accurate and cheaper supervision labels than existing methods. Takeaway: exact attributions from the generative prior make built-in explanations practical at TFM pretraining scale; the agreement is measured against Shapley values of the model's own predictions, and the abstract covers regression only. Code and weights are released."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.34981",
+      "title": "CoCoTab: Learning Column Correlations to Fine-Tune Tabular Foundation Models for Insurance Classification",
+      "authors": [
+        "Binqing Wu",
+        "Wanghui Qiu",
+        "Xinyi Fu",
+        "Tianyi Zheng",
+        "Xiaobo Qin",
+        "Yu Cheng",
+        "Ling Chen",
+        "Weiqiang Wang"
+      ],
+      "affiliations": [
+        "Ant Group"
+      ],
+      "url": "https://arxiv.org/abs/2612.34981",
+      "pdf_url": "https://arxiv.org/pdf/2612.34981",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "CoCoTab fine-tunes tabular foundation models by injecting column-correlation priors, an LLM-built consensus hypergraph for higher-order semantic correlations and an adaptive graph for pairwise correlations, and outperforms baselines in 73 of 82 cases across TALENT, TabArena and three Ant Group insurance datasets.",
+      "summary": [
+        "Tabular foundation models perform strongly zero-shot on public classification benchmarks, which makes them attractive for insurance tasks where labels are often scarce. Their performance often drops on real insurance tables, partly because those tables encode domain-specific correlations between columns that differ from the synthetic causal structures used in pretraining.",
+        "CoCoTab is a fine-tuning framework that captures pairwise and higher-order structural priors from semantic and statistical cues and injects them into pretrained TFMs. An LLM-driven consensus hypergraph models higher-order semantic correlations through column profiling and consensus grouping, and an adaptive graph captures dataset-level pairwise correlations through learnable column embeddings. These priors enter the TFM through hypergraph convolution, an auxiliary hypergraph objective and an attention bias.",
+        "Across TALENT, TabArena and three insurance datasets from Ant Group, CoCoTab outperforms the baselines in 73 of 82 cases. Takeaway: domain shift in TFMs can come from column relationships that differ from the pretraining prior, and adding explicit correlation structure during fine-tuning can help adapt them without, according to the authors, losing general-purpose ability. The abstract does not give the margin of improvement or say whether the LLM hypergraph adds cost at inference."
+      ],
+      "score": 4
+    },
+    {
+      "id": "arxiv:2612.31665",
+      "title": "When Does Fine-Tuning Help Tabular Foundation Models?",
+      "authors": [
+        "Justin Eduard Hulha",
+        "Alexander Möllers"
+      ],
+      "affiliations": [
+        "TU Berlin",
+        "BIFOLD"
+      ],
+      "url": "https://arxiv.org/abs/2612.31665",
+      "pdf_url": "https://arxiv.org/pdf/2612.31665",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-18",
+      "topics": [
+        "tabular_fm"
+      ],
+      "tldr": "Across eight tabular foundation models and 55 datasets, full supervised fine-tuning gives slight to moderate gains on most datasets, largest for Mitra and TabPFNv2 and smaller for newer TabPFN versions, but every model also loses on some datasets, so fine-tuning should be checked on validation data.",
+      "summary": [
+        "Fine-tuning is the standard way to adapt foundation models, but for tabular foundation models it is unclear whether updating the weights is worth the extra compute, especially for the newest models.",
+        "The authors evaluate eight tabular learners, TabPFNv2, TabPFN-2.5, TabPFN-3, TabPFN-3.5, TabPFN-3.5-Fast, TabICLv2, Mitra and Mitra-v2, with and without full supervised fine-tuning, across 55 classification and regression datasets. Code, configurations and per-run results are released.",
+        "Fine-tuning improves performance slightly to moderately on most datasets for all models. The clearest overall gains are for Mitra and TabPFNv2, while newer TabPFN models gain less and mostly on multiclass and regression tasks. With fine-tuning, the permissively licensed TabICLv2 and TabPFNv2 become more competitive, while the non-commercial TabPFN-3.5 remains ahead. Gains vary strongly between datasets, and every model loses performance on some of them. Takeaway: fine-tuning complements in-context learning for TFMs but is not a reliable improvement, and its benefit shrinks for newer TabPFN versions, so it should be validated per model and dataset. The abstract gives no numeric gains."
+      ],
+      "score": 4
+    }
+  ]
+}
