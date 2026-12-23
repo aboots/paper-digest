@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T06:10:38-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.36358",
+      "title": "What Do Linear Deception Probes Actually Detect?",
+      "authors": [
+        "Bo Ni",
+        "Ngoc N. Tran",
+        "Ryan A. Rossi",
+        "Franck Dernoncourt",
+        "Tyler Derr"
+      ],
+      "url": "https://arxiv.org/abs/2612.36358",
+      "pdf_url": "https://arxiv.org/pdf/2612.36358",
+      "source": "arXiv cs.AI, accepted at ICLR 2027",
+      "published": "2026-12-22",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "A common representation-engineering recipe for training deception probes mostly picks up an instruction-induced persona state rather than deception itself, and a matched-difference construction that contrasts true and false continuations under fixed framing reduces that sensitivity and improves mean AUROC on four of five Liars' Bench tasks.",
+      "summary": [
+        "Linear probes on activations are used to detect strategic deception in language models, but their accuracy varies a lot across tasks and layers. Because real deceptive examples are scarce, many probes are trained on representation-engineering pairs that contrast honest and deceptive instructions while the assistant's continuation stays fixed and truthful.",
+        "The authors test what such probes respond to with controlled interventions, and find the scores react far more to instruction framing than to whether the output is true; benign role-playing instructions explain much of the shift. They propose a matched-difference construction that instead contrasts true and false continuations while keeping the instruction framing fixed, and compare the two across 12 models from four families.",
+        "The matched-difference probe is less sensitive to framing, discriminates content better under instructions it has not seen before, and raises mean AUROC on four of five Liars' Bench tasks. Takeaway: for activation-probe work, including probe-based concept readouts in medical imaging, a contrast that changes the instruction rather than the content can encode the prompt's persona, so probes should be checked with framing-controlled counterfactuals. The abstract gives no AUROC numbers, and affiliations are not stated on the paper."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36331",
+      "title": "RidgeSteer: Ridge-Regularized Activation Steering for Large Language Models",
+      "authors": [
+        "Mingxu Zhang",
+        "Ying Sun",
+        "Dazhong Shen",
+        "Yuhan Li",
+        "Lujundong Li",
+        "Shan Huang",
+        "Hui Xiong"
+      ],
+      "affiliations": [
+        "HKUST (Guangzhou)",
+        "National University of Defense Technology"
+      ],
+      "url": "https://arxiv.org/abs/2612.36331",
+      "pdf_url": "https://arxiv.org/pdf/2612.36331",
+      "source": "arXiv cs.AI, preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "RidgeSteer turns the tradeoff between steering strength and side-effect distortion into a ridge-regularized objective with a closed-form steering matrix, and it is the only evaluated method with a mean defense rate above 94% on each of three models while keeping over-refusal and math accuracy close to the base model.",
+      "summary": [
+        "Adding steering vectors at inference time can change model behavior, but unconstrained methods need a manual search over steering strength to avoid distorting unrelated behavior. Hard null-space projections avoid some distortion but need many benign domain examples and push the worst-case distortion onto directions outside the benign reference subspace.",
+        "RidgeSteer formulates the gain-versus-distortion tradeoff as a regularized objective whose unique global maximizer is a closed-form steering matrix. The authors also prove that, under rank-k truncation, AlphaSteer's estimator is a degenerate limit of RidgeSteer, which explains why its hard constraint concentrates distortion on directions missing from the benign subspace.",
+        "On 7 jailbreak benchmarks and 3 models, with all metrics taken at one validation-selected operating point, RidgeSteer is the only steering method tested whose mean defense rate exceeds 94% on every model. Its full over-refusal stays at or below the base model's, and GSM8K and MATH-500 accuracy stay within 1.8 points of the base model. Takeaway: a soft ridge penalty is a simple alternative to hard projection when a steering direction must leave benign behavior intact, and it comes with a closed-form solution. The evaluation is limited to jailbreak defense, so the tradeoff for other steering targets is not shown."
+      ]
+    },
+    {
+      "id": "arxiv:2612.35187",
+      "title": "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding",
+      "authors": [
+        "John T. Halloran"
+      ],
+      "url": "https://arxiv.org/abs/2612.35187",
+      "pdf_url": "https://arxiv.org/pdf/2612.35187",
+      "source": "arXiv cs.AI, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Steering vectors and weight edits cannot move a hybrid reasoning model's non-thinking accuracy up to its thinking accuracy, but SAND uses agreement between a plain and a thinking-nudged non-thinking draft to decide when to invoke reasoning, closing 87-104% of the accuracy gap while generating up to 41% fewer tokens.",
+      "summary": [
+        "Hybrid reasoning models can answer directly or reason first, and reasoning often helps accuracy but can cost thousands of extra tokens. Weight-space programming (WSP) edits model weights without training to fix reasoning failures, but it was unknown whether it could give the non-thinking mode the accuracy of reasoning.",
+        "The author evaluates 42 WSP configurations, covering steering vectors and weight edits. He then introduces SAND, a training-free decoding method that produces two non-thinking drafts, one nudged toward thinking, and starts full reasoning only when the two drafts disagree. QuickSAND is a hardware-aware version for Apple silicon.",
+        "None of the 42 WSP configurations closes the gap; for Qwen3-1.7B on GSM8K the best adds just 2 points to non-thinking accuracy, versus 8 points from reasoning. Across three hybrid models on GSM8K and MATH-500, SAND closes 87-104% of the gap between modes while generating up to 41% fewer tokens than reasoning, and QuickSAND runs 1.4 to 2.9 times faster than reasoning. Takeaway: a steering nudge can serve as a cheap disagreement signal for routing rather than as a replacement for reasoning. The token savings shrink for models with larger thinking gaps, and the study is a single-author preprint."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36745",
+      "title": "Measuring and Improving Sparse Autoencoder Monosemanticity",
+      "authors": [
+        "Yunhang Yao",
+        "Shijie Ren",
+        "Haoyang Zhou",
+        "Xiting Wang",
+        "Zongwei Wang",
+        "Jialing Tao",
+        "Jiaqi Weng"
+      ],
+      "affiliations": [
+        "Renmin University of China",
+        "Chongqing University",
+        "Alibaba Group"
+      ],
+      "url": "https://arxiv.org/abs/2612.36745",
+      "pdf_url": "https://arxiv.org/pdf/2612.36745",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "CLSAE adds a contrastive objective on SAE latents so that polysemous units split into more semantically pure ones, and on Llama-3.2-1B-Instruct it raises a monosemanticity score based on embedding similarity among strongly activating tokens and gives more effective steering.",
+      "summary": [
+        "Sparse autoencoders are used to split dense LLM activations into more interpretable features, but most are trained only for reconstruction and sparsity. As a result, single features often respond to several unrelated patterns, which weakens interpretation and feature-level interventions.",
+        "The authors define a monosemanticity metric as the similarity among context-aware embeddings of all tokens that strongly activate a feature. They then propose the Contrastive Latents Sparse Autoencoder (CLSAE), which jointly optimizes reconstruction and a contrastive loss on the SAE latents, pushing polysemous latents to decompose into a larger set of purer ones.",
+        "On Llama-3.2-1B-Instruct, CLSAE is reported to extract more interpretable features, reach higher monosemanticity scores, and control model behavior more effectively in downstream steering, with code released. Takeaway: adding an explicit semantic objective to SAE training is a direct lever for feature purity, and the embedding-similarity metric is a simple check to reuse. The abstract gives no numeric results, and experiments cover only one 1B model."
+      ]
+    },
+    {
+      "id": "arxiv:2612.35534",
+      "title": "TiaoQi: A Solved Game as Exact Ground Truth for Concept Discovery and Its Validators",
+      "authors": [
+        "David Y. Liu"
+      ],
+      "affiliations": [
+        "Independent Researcher"
+      ],
+      "url": "https://arxiv.org/abs/2612.35534",
+      "pdf_url": "https://arxiv.org/pdf/2612.35534",
+      "source": "arXiv cs.LG, preprint; preliminary version at NeurIPS 2026 Interp4Discovery workshop",
+      "published": "2026-12-20",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "TiaoQi uses a strongly solved Chinese checkers game as exact ground truth for concept claims, where a standard SAE pipeline finds 39-62 features per agent that causally move play as the concept predicts versus 0-3.8 for random directions, and the same truth exposes validation practices that pass shuffled labels or random directions.",
+      "summary": [
+        "Concept-discovery methods label features, but validation usually checks a label against the model, its activations or human labels, not against whether the concept is actually true. A strongly solved game gives every position an exact value, so both a concept claim and the test that validated it can be checked against ground truth.",
+        "The author introduces TiaoQi, a benchmark on Chinese checkers that checks concept claims about a network against exact truth and uses that truth to grade validation tests by how often they pass random directions and how often a passing feature passes again.",
+        "A standard SAE pipeline returns 39-62 features per agent whose overwriting changes play as the concept predicts, where random directions would pass 0-3.8 times. A shuffled-label control passes every dictionary graded, a pass rule based on the value estimate lets 1.8% to 5.5% of random directions through, and a single feature's label survives a fresh draw of controls about half the time; readable and used information also come apart in both directions. Takeaway: for SAE evaluation, ground-truth benchmarks show that common controls can be misleading, and claims are safer at the level of feature counts than single labels. It is a single-author study on one game, so transfer to language models is not established."
+      ]
+    },
+    {
+      "id": "arxiv:2612.34948",
+      "title": "Mechanistic interpretability of a Gray–Scott emulator with sparse autoencoders",
+      "authors": [
+        "Simone Ciarella",
+        "Federica Riti"
+      ],
+      "affiliations": [
+        "Netherlands eScience Center"
+      ],
+      "url": "https://arxiv.org/abs/2612.34948",
+      "pdf_url": "https://arxiv.org/pdf/2612.34948",
+      "source": "arXiv physics.comp-ph, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "An SAE on a convolutional Gray-Scott emulator finds features tied to concentrations, derivatives and spot shape, and interventions show a feature can mark an event without causing it: removing the clearest splitting marker does little, while removing seven features prevents a third of spot splits.",
+      "summary": [
+        "Neural emulators can reproduce physical dynamics, but how they represent them internally is usually unknown. Sparse autoencoders rewrite activations as sums of a few features that can be interpreted and tested individually.",
+        "The authors train an SAE on the last layer of a convolutional emulator that predicts the Gray-Scott reaction-diffusion state 100 steps ahead, without access to the equations or physical quantities. They decompose each prediction exactly into feature contributions and test features by amplifying, reversing or removing them while the emulator runs.",
+        "Features follow local concentrations, spatial derivatives and spot shapes, and some mark spots about to split. Amplifying or reversing one feature moves spots right or left, but removing the clearest splitting marker has almost no effect, while removing seven features prevents a third of the splits; in a two-regime emulator, a feature that separates elongated from compact spots in one regime does not in the other, yet switching it on still creates elongated spots. Takeaway: interventional tests, not correlations, are needed to tell whether an SAE feature is causal, and feature meaning can depend on regime. The study covers one physical system and convolutional emulators."
+      ]
+    },
+    {
+      "id": "arxiv:2612.35760",
+      "title": "Evolutionary Search for Epistatic Circuits in LLMs",
+      "authors": [
+        "Aviral Chawla",
+        "Giorgio Boccarella",
+        "Juniper Lovato"
+      ],
+      "affiliations": [
+        "University of Vermont",
+        "KU Leuven"
+      ],
+      "url": "https://arxiv.org/abs/2612.35760",
+      "pdf_url": "https://arxiv.org/pdf/2612.35760",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Attribution-guided evolutionary search refines attribution-derived circuits by edge swaps and gets the lowest circuit-model distance on all nine MIB model-task pairs, raising held-out faithfulness on IOI in Qwen-2.5 from 0.33 to 0.83 with 0.1% of edges, showing edge importance depends on which other edges remain.",
+      "summary": [
+        "Attribution-based circuit discovery scores each edge while the model is mostly intact and then builds a circuit from the top edges. An edge's importance can change once other edges are removed, so circuits should be evaluated as a whole, but the space of subgraphs is too large to search exhaustively.",
+        "The authors propose attribution-guided evolutionary search (AES), which starts from attribution-derived circuits and refines them under a fixed edge budget through simple edge swaps. They evaluate it on nine model-task pairs from the Mechanistic Interpretability Benchmark and study the IOI circuit in Qwen-2.5.",
+        "AES achieves the lowest circuit-model distance among compared methods on all nine pairs, tied with EAP-IG on three, and stays robust to unseen prompt templates and name orderings. On IOI in Qwen-2.5 it raises held-out faithfulness from 0.33 to 0.83 while keeping 0.1% of edges, and independent runs find distinct but comparably faithful circuits; swaps that help late can hurt early, so isolated edge scores can mislead. Takeaway: whole-circuit search can recover faithful circuits that edge-wise attribution misses, which matters when interpreting component interactions. The abstract does not mention code availability."
+      ]
+    },
+    {
+      "id": "arxiv:2612.32943",
+      "title": "A Shared Causal Interface for Variable Binding Across Language Model Architectures",
+      "authors": [
+        "Xinlong Xu",
+        "Yoshua Y. Li"
+      ],
+      "affiliations": [
+        "Nanjing University of Information Science & Technology",
+        "Meituan"
+      ],
+      "url": "https://arxiv.org/abs/2612.32943",
+      "pdf_url": "https://arxiv.org/pdf/2612.32943",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-20",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "A role-contrast Procrustes map fitted to residual differences lets a donor model's binding edit substitute for a recipient's own intervention across five 7B-12B families and other architectures, with 53-77% flip rates on four binding tasks, suggesting a shared causal interface for dynamic working memory.",
+      "summary": [
+        "Independently trained language models share compatible geometry for static factual knowledge, but binding entities to changeable roles relies on low-rank representations whose circuits vary by architecture. It is unclear whether models still share a causal interface for updating this contextual state.",
+        "The authors fit role-contrast Procrustes alignment, a closed-form scaled-orthogonal map on residual differences for the same entity across roles, and test whether a mapped donor edit replaces the recipient's native counterfactual intervention. They test five 7B-12B families and scales from 1.7B to 30.5B, including models without self-attention, sparse MoE, looped depth and masked-diffusion models.",
+        "The mapped edits match recipient-native edits on four binding tasks with 53-77% flip rates, follow logical roles over surface order, and generalize zero-shot to a seen role with an unseen fourth role. The binding subspace saturates by rank 32, survives removing the top-128 semantic directions, and dissociates from entity-key alignment on factual versus contextual two-hop tasks. Takeaway: causal edits, not just probes, can transfer across architectures through a low-rank map, which supports comparing representation geometry across model families. The abstract does not mention code."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36559",
+      "title": "Who Modulates Verbatim Memorization? Identifying One Single Neuron to Reduce It yet Preserve LLM Capability",
+      "authors": [
+        "Zeyu Zhang",
+        "Yutong Ke",
+        "Yansu Wang",
+        "Weiwei Liu",
+        "Kaizhu Huang"
+      ],
+      "affiliations": [
+        "Wuhan University",
+        "Duke Kunshan University",
+        "Xi'an Jiaotong-Liverpool University"
+      ],
+      "url": "https://arxiv.org/abs/2612.36559",
+      "pdf_url": "https://arxiv.org/pdf/2612.36559",
+      "source": "arXiv cs.CL, preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "V-NERVE locates a single FFN neuron, the V-Neuron, whose intervention cuts verbatim memorization by over 70% across five models while raising LAMBADA perplexity by only 9.6% on average, versus 37.9% for the best attention-based intervention.",
+      "summary": [
+        "Verbatim memorization in LLMs creates privacy and copyright risks. Earlier work focused mainly on attention components, and the resulting fixes can cause excessive repetitive text.",
+        "The authors study verbatim memorization through FFN neurons with a mechanistic interpretability approach. Their framework, V-NERVE, identifies one neuron, the V-Neuron, and intervenes on it to reduce memorized output.",
+        "Across five models, intervening on this neuron reduces verbatim memorization by over 70% on semantically distinct datasets, while LAMBADA perplexity rises by 9.6% on average, about 4 times less than the 37.9% from the existing best attention-based intervention, and it generates 2-5 times fewer repetitive tokens. Takeaway: a behavior can be modulated by a single FFN neuron, so neuron-level localization is worth checking alongside attention-head analyses. The abstract does not say whether the same neuron index works across models or mention code."
+      ]
+    },
+    {
+      "id": "arxiv:2612.37326",
+      "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
+      "authors": [
+        "Hongjian Zhou",
+        "Sean Wu",
+        "Jinge Wu",
+        "Jaewon Lee",
+        "Junchi Yu",
+        "Fenglin Liu",
+        "Lei Clifton",
+        "David A. Clifton"
+      ],
+      "affiliations": [
+        "University of Oxford",
+        "Stanford University",
+        "University College London"
+      ],
+      "url": "https://arxiv.org/abs/2612.37326",
+      "pdf_url": "https://arxiv.org/pdf/2612.37326",
+      "source": "arXiv cs.LG, preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 3,
+      "tldr": "SafeJev-9B compresses a frozen model's activations once and answers a batch of trained yes/no monitoring questions, reaching mean AUROC 0.768 versus 0.692 for a prompted probe on Llama-3.3-70B, though the gain comes almost entirely from one knowledge-denial task.",
+      "summary": [
+        "A safety monitor may need to check one conversation for several behaviors, some hard to infer from the reply alone, and running a separate check per behavior is costly.",
+        "SafeJev-9B compresses the activations of a frozen target model a single time and scores a batch of trained yes/no questions on the resulting vectors. The authors compare it with a prompted probe and with linear and MLP classifier heads across six detection tasks on Llama-3.3-70B.",
+        "Mean AUROC is 0.768 versus 0.692 for the prompted probe, but the gain comes from knowledge denial (0.873 versus 0.378); without that task the means are 0.748 and 0.755, and SafeJev-9B is near chance on the related forced-choice task (0.541). MLP heads nearly match it (0.764), and scoring five questions together takes 69.7 ms versus 320.9 ms separately. Takeaway: a shared activation reader mainly saves compute when several checks are needed, and headline gains can hinge on one task. The evaluation uses one 70B target model."
+      ]
+    }
+  ]
+}
