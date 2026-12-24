@@ -1,279 +1,223 @@
 {
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T06:10:38-07:00",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T05:02:26-07:00",
   "papers": [
     {
-      "id": "arxiv:2612.36358",
-      "title": "What Do Linear Deception Probes Actually Detect?",
+      "id": "arxiv:2612.39630",
+      "title": "Finding the Zeitgeist in Time Series Foundation Models",
       "authors": [
-        "Bo Ni",
-        "Ngoc N. Tran",
-        "Ryan A. Rossi",
-        "Franck Dernoncourt",
-        "Tyler Derr"
+        "Felix Divo",
+        "Paul Rabich",
+        "Maurice Kraus",
+        "Ruben Härle",
+        "Simon Kohaut",
+        "Patrick Ahrend",
+        "Devendra S. Dhami",
+        "Kristian Kersting"
       ],
-      "url": "https://arxiv.org/abs/2612.36358",
-      "pdf_url": "https://arxiv.org/pdf/2612.36358",
-      "source": "arXiv cs.AI, accepted at ICLR 2027",
+      "affiliations": [
+        "TU Darmstadt",
+        "TU Eindhoven",
+        "hessian.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.39630",
+      "pdf_url": "https://arxiv.org/pdf/2612.39630",
+      "source": "arXiv cs.LG, accepted at ICLR 2027",
+      "published": "2026-12-23",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "Sparse autoencoders applied to time series foundation models reveal sparse features tied to interpretable temporal patterns, and Zeitgeist automatically turns each feature into an atlas entry (activating geometry, caption, frequency, locality, positional affinity) that can also guide targeted activation interventions.",
+      "summary": [
+        "Time series foundation models do well at zero-shot forecasting and transfer, but what their hidden representations encode is still poorly understood. Sparse autoencoders have become a standard tool for mechanistic interpretability in language and vision models, yet they had not been established for this model class.",
+        "The authors run a large-scale SAE analysis of time series foundation model activations and introduce Zeitgeist, an unsupervised procedure that characterizes each latent feature automatically. Zeitgeist builds an atlas describing activating geometries, captions, firing frequency, locality and positional affinity, and they apply it across 9 models from 3 architectural families.",
+        "The SAE features align with interpretable temporal patterns, and the atlas exposes systematic differences in representation structure between models. The paper reports that stronger sparsity favors local, geometrically concentrated features at the cost of reconstruction fidelity, and that sparse decoder edits can recover synthetic effects and steer forecasts without changing parameters or inputs. Takeaway: the atlas-style automatic labeling is reusable for describing SAE features in other domains, including medical encoders, but the authors note that the atlas describes observed activations rather than a full causal account, and that feature descriptions depend on the probing corpus."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36334",
+      "title": "Many-to-Many Sparse Routing between Interpretable Features",
+      "authors": [
+        "Frank Qiu"
+      ],
+      "url": "https://arxiv.org/abs/2612.36334",
+      "pdf_url": "https://arxiv.org/pdf/2612.36334",
+      "source": "arXiv cs.LG preprint",
       "published": "2026-12-22",
       "topics": [
         "interpretability"
       ],
-      "score": 5,
-      "tldr": "A common representation-engineering recipe for training deception probes mostly picks up an instruction-induced persona state rather than deception itself, and a matched-difference construction that contrasts true and false continuations under fixed framing reduces that sensitivity and improves mean AUROC on four of five Liars' Bench tasks.",
+      "score": 4,
+      "tldr": "A sparse linear router fit between input and output feature dictionaries of an MLP predicts how the MLP responds to targeted feature interventions, and its edges expose additive routing patterns such as semantic composition, although the router explains only a modest share of the MLP output.",
       "summary": [
-        "Linear probes on activations are used to detect strategic deception in language models, but their accuracy varies a lot across tasks and layers. Because real deceptive examples are scarce, many probes are trained on representation-engineering pairs that contrast honest and deceptive instructions while the assistant's continuation stays fixed and truthful.",
-        "The authors test what such probes respond to with controlled interventions, and find the scores react far more to instruction framing than to whether the output is true; benign role-playing instructions explain much of the shift. They propose a matched-difference construction that instead contrasts true and false continuations while keeping the instruction framing fixed, and compare the two across 12 models from four families.",
-        "The matched-difference probe is less sensitive to framing, discriminates content better under instructions it has not seen before, and raises mean AUROC on four of five Liars' Bench tasks. Takeaway: for activation-probe work, including probe-based concept readouts in medical imaging, a contrast that changes the instruction rather than the content can encode the prompt's persona, so probes should be checked with framing-controlled counterfactuals. The abstract gives no AUROC numbers, and affiliations are not stated on the paper."
+        "Mechanistic interpretability needs units that describe how computations combine, and sparse dictionary features are one candidate. How those features are routed through an MLP sublayer, from input features to output features, is hard to read off directly.",
+        "The paper fits a sparse linear map, called QAP, between fixed input and output feature dictionaries so that the map reconstructs the MLP output, giving a many-to-many routing description. The analysis covers MLPs at varying depths in Qwen2.5-1.5B and is extended to Gemma 3 1B and Qwen2.5-7B, with targeted feature interventions used to test whether individual router coefficients predict the MLP response.",
+        "The router's individual coefficients predict the direction and magnitude of the MLP response to targeted feature interventions, even when the corresponding output features stay inactive, and the structural and predictive properties persist across the model families and sizes tested. Two circuits illustrate additive combination of routing patterns: a pronoun-and-sentence-start circuit showing semantic composition, and an article-and-preposition circuit showing context-dependent reinforcement. Takeaway: a sparse linear router is a practical way to link SAE-style features across an MLP and to check edges with interventions. The authors state limitations: the router is linear and misses nonlinear interactions, it explains only a modest fraction of MLP output variance, learned connections depend on the chosen dictionaries, and the analysis is confined to individual MLPs."
       ]
     },
     {
-      "id": "arxiv:2612.36331",
-      "title": "RidgeSteer: Ridge-Regularized Activation Steering for Large Language Models",
+      "id": "arxiv:2612.38070",
+      "title": "Understanding Transformer Training Dynamics via Decompilation",
       "authors": [
-        "Mingxu Zhang",
-        "Ying Sun",
-        "Dazhong Shen",
-        "Yuhan Li",
-        "Lujundong Li",
-        "Shan Huang",
-        "Hui Xiong"
+        "Michael Y. Hu"
       ],
       "affiliations": [
-        "HKUST (Guangzhou)",
-        "National University of Defense Technology"
+        "New York University"
       ],
-      "url": "https://arxiv.org/abs/2612.36331",
-      "pdf_url": "https://arxiv.org/pdf/2612.36331",
-      "source": "arXiv cs.AI, preprint",
+      "url": "https://arxiv.org/abs/2612.38070",
+      "pdf_url": "https://arxiv.org/pdf/2612.38070",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-23",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Decompiling transformers into sparse executable programs lets circuits be compared across training runs, and the circuits studied are conserved up to head permutations and small rewrites, while data interventions mainly change when and how strongly those circuits form.",
+      "summary": [
+        "Changes to training data, such as adding datasets or altering mixtures, are usually judged by loss curves, which show how fast a model improves but not what changes inside it. Comparing circuits across runs, architectures and sizes is hard because different parts of a model can carry out the same computation.",
+        "The author decompiles transformers into executable programs: models are pruned into sparse RASP-like circuits, and attention heads are matched to a library of simple Python functions that specify where each head attends. The study covers formal-language pre-pretraining, synthetic and natural-language data mixing, and five model sizes from 70M to 1.4B parameters.",
+        "The circuits studied are conserved up to attention head permutations and small program rewrites. Data interventions mainly change when and how strongly these circuits form, and earlier formation tracks the points where loss and accuracy diverge between runs. Takeaway: program-level circuit descriptions offer a way to compare training recipes by the mechanisms that arise, not only by loss, which could be adapted to track when interpretable computations emerge during fine-tuning. The abstract gives no quantitative effect sizes, and the comparison depends on the library of attention-pattern functions used for matching."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36682",
+      "title": "More transparency on transparent image classification models",
+      "authors": [
+        "Robin Pujol",
+        "Celestin Meyer",
+        "Ronan Sicre"
+      ],
+      "affiliations": [
+        "IRIT",
+        "University of Toulouse",
+        "CNRS"
+      ],
+      "url": "https://arxiv.org/abs/2612.36682",
+      "pdf_url": "https://arxiv.org/pdf/2612.36682",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "A unifying framework for part- and prototype-based image classifiers makes backbones, part extraction and regularizations interchangeable, and shows that far fewer parts with binary or ternary activations can yield simple explanations while improving on standard fine-tuning on two fine-grained datasets.",
+      "summary": [
+        "Part- or prototype-based classifiers decide from a short latent vector that aggregates scores of latent concepts, which are activated by spatial image regions and can be inspected. Existing models are hard to compare, so the effect of architecture and constraint choices on both accuracy and explainability is unclear.",
+        "The authors build a unifying framework with interchangeable backbones, part-extraction methods and many regularizations. They evaluate configurations on accuracy and add visualizations and metrics inspired by explainable AI to quantify how explainable the learned parts are. They also introduce region-based part learning and binary or ternary part activations.",
+        "The unified part-based model improves on standard fine-tuning on two fine-grained image classification datasets, and decisions remain transparent because they are based on part activations. Reducing the number of parts drastically and constraining activations to be binary or ternary gives very simple explanations. Takeaway: for prototype-style medical imaging models, this is a checklist for comparing part extraction, regularization and activation quantization, and for measuring explanation quality rather than accuracy alone. The abstract does not name the datasets or report accuracy numbers, and the evaluation is on fine-grained natural-image classification rather than clinical images."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36174",
+      "title": "Confidence Has Parts: The Circuit Components Behind Verbalised Confidence in LLMs",
+      "authors": [
+        "Benjamin Wong",
+        "Lihu Chen",
+        "Francesca Toni"
+      ],
+      "affiliations": [
+        "Imperial College London",
+        "Inria Saclay"
+      ],
+      "url": "https://arxiv.org/abs/2612.36174",
+      "pdf_url": "https://arxiv.org/pdf/2612.36174",
+      "source": "arXiv cs.CL preprint, under review",
       "published": "2026-12-22",
       "topics": [
         "steering"
       ],
       "score": 4,
-      "tldr": "RidgeSteer turns the tradeoff between steering strength and side-effect distortion into a ridge-regularized objective with a closed-form steering matrix, and it is the only evaluated method with a mean defense rate above 94% on each of three models while keeping over-refusal and math accuracy close to the base model.",
+      "tldr": "Verbalised confidence in LLMs is computed by three kinds of circuit components, and Targeted Component Steering uses that decomposition to change the stated confidence while largely preserving the meaning of the answer.",
       "summary": [
-        "Adding steering vectors at inference time can change model behavior, but unconstrained methods need a manual search over steering strength to avoid distorting unrelated behavior. Hard null-space projections avoid some distortion but need many benign domain examples and push the worst-case distortion onto directions outside the benign reference subspace.",
-        "RidgeSteer formulates the gain-versus-distortion tradeoff as a regularized objective whose unique global maximizer is a closed-form steering matrix. The authors also prove that, under rank-k truncation, AlphaSteer's estimator is a degenerate limit of RidgeSteer, which explains why its hard constraint concentrates distortion on directions missing from the benign subspace.",
-        "On 7 jailbreak benchmarks and 3 models, with all metrics taken at one validation-selected operating point, RidgeSteer is the only steering method tested whose mean defense rate exceeds 94% on every model. Its full over-refusal stays at or below the base model's, and GSM8K and MATH-500 accuracy stay within 1.8 points of the base model. Takeaway: a soft ridge penalty is a simple alternative to hard projection when a steering direction must leave benign behavior intact, and it comes with a closed-form solution. The evaluation is limited to jailbreak defense, so the tradeoff for other steering targets is not shown."
+        "Language models can state how confident they are, but these verbalised confidences tend to be overconfident, and it is unclear how the scores are computed. Earlier work describes a confidence direction that appears in the residual stream after the answer and is read out later at the confidence token.",
+        "The authors refine that cached-retrieval account at the level of circuit components, studying two models and two datasets with ablations and activation steering. They separate context-processing components, confidence-direction components that form a high-level confidence direction, and confidence-converter components, almost all MLP blocks, that translate the direction into confidence tokens. They then introduce Targeted Component Steering to intervene on verbalised confidence.",
+        "Targeted Component Steering controllably changes the model's verbalised confidence with minimal impact on the semantic meaning of its answer, and the confidence direction transfers across expression formats. Takeaway: locating the components that write and read a direction, rather than steering the whole residual stream, is a useful pattern when a steering intervention should change one reported quantity and leave the content alone. The abstract gives no quantitative steering or calibration numbers. The authors note that both prompts use a structured answer-and-confidence format, and that the mechanism and the steering method were not tested in truly open-ended generation."
       ]
     },
     {
-      "id": "arxiv:2612.35187",
-      "title": "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding",
+      "id": "arxiv:2612.38784",
+      "title": "Steering Biased Neurons in Vision-Language Models across Multiple Tasks",
       "authors": [
-        "John T. Halloran"
+        "Yujie Lin",
+        "Min Zhang",
+        "Jinsong Su"
       ],
-      "url": "https://arxiv.org/abs/2612.35187",
-      "pdf_url": "https://arxiv.org/pdf/2612.35187",
-      "source": "arXiv cs.AI, preprint",
-      "published": "2026-12-21",
+      "affiliations": [
+        "Xiamen University",
+        "Harbin Institute of Technology"
+      ],
+      "url": "https://arxiv.org/abs/2612.38784",
+      "pdf_url": "https://arxiv.org/pdf/2612.38784",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-23",
       "topics": [
         "steering"
       ],
       "score": 4,
-      "tldr": "Steering vectors and weight edits cannot move a hybrid reasoning model's non-thinking accuracy up to its thinking accuracy, but SAND uses agreement between a plain and a thinking-nudged non-thinking draft to decide when to invoke reasoning, closing 87-104% of the accuracy gap while generating up to 41% fewer tokens.",
+      "tldr": "AttrDebias uses integrated-gradient attributions to find a sparse subset of vision-language representation neurons tied to sensitive attributes and intervenes on them at inference time, reducing biased behavior while keeping the pretrained model, prompts and downstream pipeline unchanged.",
       "summary": [
-        "Hybrid reasoning models can answer directly or reason first, and reasoning often helps accuracy but can cost thousands of extra tokens. Weight-space programming (WSP) edits model weights without training to fix reasoning failures, but it was unknown whether it could give the non-thinking mode the accuracy of reasoning.",
-        "The author evaluates 42 WSP configurations, covering steering vectors and weight edits. He then introduces SAND, a training-free decoding method that produces two non-thinking drafts, one nudged toward thinking, and starts full reasoning only when the two drafts disagree. QuickSAND is a hardware-aware version for Apple silicon.",
-        "None of the 42 WSP configurations closes the gap; for Qwen3-1.7B on GSM8K the best adds just 2 points to non-thinking accuracy, versus 8 points from reasoning. Across three hybrid models on GSM8K and MATH-500, SAND closes 87-104% of the gap between modes while generating up to 41% fewer tokens than reasoning, and QuickSAND runs 1.4 to 2.9 times faster than reasoning. Takeaway: a steering nudge can serve as a cheap disagreement signal for routing rather than as a replacement for reasoning. The token savings shrink for models with larger thinking gaps, and the study is a single-author preprint."
+        "Vision-language models can encode unwanted associations between semantic concepts and spurious attributes, which leads to biased downstream behavior. Common debiasing methods use global representation projection, prompt changes or fine-tuning, which may remove useful information or require parameter updates.",
+        "AttrDebias is an attribution-guided, inference-time intervention on a sparse subset of representation neurons. Bias integrated gradients attribute sensitive-attribute prediction to individual neurons; when task labels are available, semantic integrated gradients identify task-relevant neurons so useful information can be reinforced. The pretrained VLM parameters, prompts and downstream pipelines are left unchanged.",
+        "Across multiple VLM backbones and downstream settings, including zero-shot classification, image retrieval and text-to-image generation, the authors report that AttrDebias reduces biased behavior while preserving task utility and improves the fairness-utility trade-off over existing post-hoc debiasing methods. Takeaway: attributing a behavior to a small set of neurons before intervening is a lightweight alternative to global direction projection, and the same idea could be tested for shortcut attributes in medical vision models. The abstract reports no numeric results, so the size of the fairness and utility changes cannot be judged from it."
       ]
     },
     {
-      "id": "arxiv:2612.36745",
-      "title": "Measuring and Improving Sparse Autoencoder Monosemanticity",
+      "id": "arxiv:2612.35501",
+      "title": "Graph2Rule: Learning Behavioral Rules from Transformer Computation Graphs",
       "authors": [
-        "Yunhang Yao",
-        "Shijie Ren",
-        "Haoyang Zhou",
-        "Xiting Wang",
-        "Zongwei Wang",
-        "Jialing Tao",
-        "Jiaqi Weng"
+        "Homaira Huda Shomee",
+        "Dong Cao",
+        "Sourav Medya"
       ],
       "affiliations": [
-        "Renmin University of China",
-        "Chongqing University",
-        "Alibaba Group"
+        "University of Illinois Chicago"
       ],
-      "url": "https://arxiv.org/abs/2612.36745",
-      "pdf_url": "https://arxiv.org/pdf/2612.36745",
-      "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-22",
-      "topics": [
-        "sae"
-      ],
-      "score": 4,
-      "tldr": "CLSAE adds a contrastive objective on SAE latents so that polysemous units split into more semantically pure ones, and on Llama-3.2-1B-Instruct it raises a monosemanticity score based on embedding similarity among strongly activating tokens and gives more effective steering.",
-      "summary": [
-        "Sparse autoencoders are used to split dense LLM activations into more interpretable features, but most are trained only for reconstruction and sparsity. As a result, single features often respond to several unrelated patterns, which weakens interpretation and feature-level interventions.",
-        "The authors define a monosemanticity metric as the similarity among context-aware embeddings of all tokens that strongly activate a feature. They then propose the Contrastive Latents Sparse Autoencoder (CLSAE), which jointly optimizes reconstruction and a contrastive loss on the SAE latents, pushing polysemous latents to decompose into a larger set of purer ones.",
-        "On Llama-3.2-1B-Instruct, CLSAE is reported to extract more interpretable features, reach higher monosemanticity scores, and control model behavior more effectively in downstream steering, with code released. Takeaway: adding an explicit semantic objective to SAE training is a direct lever for feature purity, and the embedding-similarity metric is a simple check to reuse. The abstract gives no numeric results, and experiments cover only one 1B model."
-      ]
-    },
-    {
-      "id": "arxiv:2612.35534",
-      "title": "TiaoQi: A Solved Game as Exact Ground Truth for Concept Discovery and Its Validators",
-      "authors": [
-        "David Y. Liu"
-      ],
-      "affiliations": [
-        "Independent Researcher"
-      ],
-      "url": "https://arxiv.org/abs/2612.35534",
-      "pdf_url": "https://arxiv.org/pdf/2612.35534",
-      "source": "arXiv cs.LG, preprint; preliminary version at NeurIPS 2026 Interp4Discovery workshop",
-      "published": "2026-12-20",
-      "topics": [
-        "sae"
-      ],
-      "score": 4,
-      "tldr": "TiaoQi uses a strongly solved Chinese checkers game as exact ground truth for concept claims, where a standard SAE pipeline finds 39-62 features per agent that causally move play as the concept predicts versus 0-3.8 for random directions, and the same truth exposes validation practices that pass shuffled labels or random directions.",
-      "summary": [
-        "Concept-discovery methods label features, but validation usually checks a label against the model, its activations or human labels, not against whether the concept is actually true. A strongly solved game gives every position an exact value, so both a concept claim and the test that validated it can be checked against ground truth.",
-        "The author introduces TiaoQi, a benchmark on Chinese checkers that checks concept claims about a network against exact truth and uses that truth to grade validation tests by how often they pass random directions and how often a passing feature passes again.",
-        "A standard SAE pipeline returns 39-62 features per agent whose overwriting changes play as the concept predicts, where random directions would pass 0-3.8 times. A shuffled-label control passes every dictionary graded, a pass rule based on the value estimate lets 1.8% to 5.5% of random directions through, and a single feature's label survives a fresh draw of controls about half the time; readable and used information also come apart in both directions. Takeaway: for SAE evaluation, ground-truth benchmarks show that common controls can be misleading, and claims are safer at the level of feature counts than single labels. It is a single-author study on one game, so transfer to language models is not established."
-      ]
-    },
-    {
-      "id": "arxiv:2612.34948",
-      "title": "Mechanistic interpretability of a Gray–Scott emulator with sparse autoencoders",
-      "authors": [
-        "Simone Ciarella",
-        "Federica Riti"
-      ],
-      "affiliations": [
-        "Netherlands eScience Center"
-      ],
-      "url": "https://arxiv.org/abs/2612.34948",
-      "pdf_url": "https://arxiv.org/pdf/2612.34948",
-      "source": "arXiv physics.comp-ph, preprint",
-      "published": "2026-12-21",
-      "topics": [
-        "sae"
-      ],
-      "score": 4,
-      "tldr": "An SAE on a convolutional Gray-Scott emulator finds features tied to concentrations, derivatives and spot shape, and interventions show a feature can mark an event without causing it: removing the clearest splitting marker does little, while removing seven features prevents a third of spot splits.",
-      "summary": [
-        "Neural emulators can reproduce physical dynamics, but how they represent them internally is usually unknown. Sparse autoencoders rewrite activations as sums of a few features that can be interpreted and tested individually.",
-        "The authors train an SAE on the last layer of a convolutional emulator that predicts the Gray-Scott reaction-diffusion state 100 steps ahead, without access to the equations or physical quantities. They decompose each prediction exactly into feature contributions and test features by amplifying, reversing or removing them while the emulator runs.",
-        "Features follow local concentrations, spatial derivatives and spot shapes, and some mark spots about to split. Amplifying or reversing one feature moves spots right or left, but removing the clearest splitting marker has almost no effect, while removing seven features prevents a third of the splits; in a two-regime emulator, a feature that separates elongated from compact spots in one regime does not in the other, yet switching it on still creates elongated spots. Takeaway: interventional tests, not correlations, are needed to tell whether an SAE feature is causal, and feature meaning can depend on regime. The study covers one physical system and convolutional emulators."
-      ]
-    },
-    {
-      "id": "arxiv:2612.35760",
-      "title": "Evolutionary Search for Epistatic Circuits in LLMs",
-      "authors": [
-        "Aviral Chawla",
-        "Giorgio Boccarella",
-        "Juniper Lovato"
-      ],
-      "affiliations": [
-        "University of Vermont",
-        "KU Leuven"
-      ],
-      "url": "https://arxiv.org/abs/2612.35760",
-      "pdf_url": "https://arxiv.org/pdf/2612.35760",
-      "source": "arXiv cs.LG, preprint",
+      "url": "https://arxiv.org/abs/2612.35501",
+      "pdf_url": "https://arxiv.org/pdf/2612.35501",
+      "source": "arXiv cs.LG, accepted at ICLR 2027",
       "published": "2026-12-21",
       "topics": [
         "interpretability"
       ],
       "score": 4,
-      "tldr": "Attribution-guided evolutionary search refines attribution-derived circuits by edge swaps and gets the lowest circuit-model distance on all nine MIB model-task pairs, raising held-out faithfulness on IOI in Qwen-2.5 from 0.33 to 0.83 with 0.1% of edges, showing edge importance depends on which other edges remain.",
+      "tldr": "Graph2Rule represents a transformer's attention heads and feed-forward neurons as a computation graph, classifies behavior from that graph without the input text, and turns recurring explanation motifs into compact logical rules over transformer components.",
       "summary": [
-        "Attribution-based circuit discovery scores each edge while the model is mostly intact and then builds a circuit from the top edges. An edge's importance can change once other edges are removed, so circuits should be evaluated as a whole, but the space of subgraphs is too large to search exhaustively.",
-        "The authors propose attribution-guided evolutionary search (AES), which starts from attribution-derived circuits and refines them under a fixed edge budget through simple edge swaps. They evaluate it on nine model-task pairs from the Mechanistic Interpretability Benchmark and study the IOI circuit in Qwen-2.5.",
-        "AES achieves the lowest circuit-model distance among compared methods on all nine pairs, tied with EAP-IG on three, and stays robust to unseen prompt templates and name orderings. On IOI in Qwen-2.5 it raises held-out faithfulness from 0.33 to 0.83 while keeping 0.1% of edges, and independent runs find distinct but comparably faithful circuits; swaps that help late can hurt early, so isolated edge scores can mislead. Takeaway: whole-circuit search can recover faithful circuits that edge-wise attribution misses, which matters when interpreting component interactions. The abstract does not mention code availability."
+        "Language models show distinct internal computation patterns for different input types, but interactions among distributed attention heads and feed-forward neurons make those patterns hard to characterize. The question is whether component interactions contain behavior-specific patterns that can be written in an interpretable form.",
+        "Graph2Rule represents the computation of a pretrained transformer as a directed weighted graph, with nodes for selected attention heads and feed-forward neurons and edges for their forward interactions. Graph-based classifiers are tested on whether these graphs distinguish behavioral classes without the original input text, across three datasets and multiple transformer backbones. Sample-level explanation subgraphs are then mined for recurring class-discriminative motifs, which are converted into logical rules.",
+        "The graph-based classifiers achieve strong performance at distinguishing behavioral classes from the computation graphs alone, and the mined motifs become compact symbolic rules over transformer components. Takeaway: treating component interactions as a graph, then extracting rules from GNN explanations, is another route from internal computation to human-readable rules, complementary to SAE feature descriptions. The abstract says performance is strong but gives no accuracy figures, and it does not say whether the rules were checked by intervention."
       ]
     },
     {
-      "id": "arxiv:2612.32943",
-      "title": "A Shared Causal Interface for Variable Binding Across Language Model Architectures",
+      "id": "arxiv:2612.36266",
+      "title": "Three Domains, One Direction: Reasoning-Calibration Steering Transfers Across Domains",
       "authors": [
-        "Xinlong Xu",
-        "Yoshua Y. Li"
+        "Yung-Hsuan Yang",
+        "Wenyu Wang",
+        "Justin Tandon",
+        "Akhilesh Bitla",
+        "Kevin Zhu",
+        "Madhur Panwar",
+        "Anusha Mujumdar"
       ],
       "affiliations": [
-        "Nanjing University of Information Science & Technology",
-        "Meituan"
+        "Minerva University",
+        "Columbia University",
+        "Algoverse AI Research"
       ],
-      "url": "https://arxiv.org/abs/2612.32943",
-      "pdf_url": "https://arxiv.org/pdf/2612.32943",
-      "source": "arXiv cs.CL, preprint",
-      "published": "2026-12-20",
-      "topics": [
-        "interpretability"
-      ],
-      "score": 4,
-      "tldr": "A role-contrast Procrustes map fitted to residual differences lets a donor model's binding edit substitute for a recipient's own intervention across five 7B-12B families and other architectures, with 53-77% flip rates on four binding tasks, suggesting a shared causal interface for dynamic working memory.",
-      "summary": [
-        "Independently trained language models share compatible geometry for static factual knowledge, but binding entities to changeable roles relies on low-rank representations whose circuits vary by architecture. It is unclear whether models still share a causal interface for updating this contextual state.",
-        "The authors fit role-contrast Procrustes alignment, a closed-form scaled-orthogonal map on residual differences for the same entity across roles, and test whether a mapped donor edit replaces the recipient's native counterfactual intervention. They test five 7B-12B families and scales from 1.7B to 30.5B, including models without self-attention, sparse MoE, looped depth and masked-diffusion models.",
-        "The mapped edits match recipient-native edits on four binding tasks with 53-77% flip rates, follow logical roles over surface order, and generalize zero-shot to a seen role with an unseen fourth role. The binding subspace saturates by rank 32, survives removing the top-128 semantic directions, and dissociates from entity-key alignment on factual versus contextual two-hop tasks. Takeaway: causal edits, not just probes, can transfer across architectures through a low-rank map, which supports comparing representation geometry across model families. The abstract does not mention code."
-      ]
-    },
-    {
-      "id": "arxiv:2612.36559",
-      "title": "Who Modulates Verbatim Memorization? Identifying One Single Neuron to Reduce It yet Preserve LLM Capability",
-      "authors": [
-        "Zeyu Zhang",
-        "Yutong Ke",
-        "Yansu Wang",
-        "Weiwei Liu",
-        "Kaizhu Huang"
-      ],
-      "affiliations": [
-        "Wuhan University",
-        "Duke Kunshan University",
-        "Xi'an Jiaotong-Liverpool University"
-      ],
-      "url": "https://arxiv.org/abs/2612.36559",
-      "pdf_url": "https://arxiv.org/pdf/2612.36559",
-      "source": "arXiv cs.CL, preprint",
+      "url": "https://arxiv.org/abs/2612.36266",
+      "pdf_url": "https://arxiv.org/pdf/2612.36266",
+      "source": "arXiv cs.CL, accepted at the NeurIPS 2026 Workshop on Neural Network Artifacts as a New Data Modality",
       "published": "2026-12-22",
       "topics": [
-        "interpretability"
-      ],
-      "score": 4,
-      "tldr": "V-NERVE locates a single FFN neuron, the V-Neuron, whose intervention cuts verbatim memorization by over 70% across five models while raising LAMBADA perplexity by only 9.6% on average, versus 37.9% for the best attention-based intervention.",
-      "summary": [
-        "Verbatim memorization in LLMs creates privacy and copyright risks. Earlier work focused mainly on attention components, and the resulting fixes can cause excessive repetitive text.",
-        "The authors study verbatim memorization through FFN neurons with a mechanistic interpretability approach. Their framework, V-NERVE, identifies one neuron, the V-Neuron, and intervenes on it to reduce memorized output.",
-        "Across five models, intervening on this neuron reduces verbatim memorization by over 70% on semantically distinct datasets, while LAMBADA perplexity rises by 9.6% on average, about 4 times less than the 37.9% from the existing best attention-based intervention, and it generates 2-5 times fewer repetitive tokens. Takeaway: a behavior can be modulated by a single FFN neuron, so neuron-level localization is worth checking alongside attention-head analyses. The abstract does not say whether the same neuron index works across models or mention code."
-      ]
-    },
-    {
-      "id": "arxiv:2612.37326",
-      "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
-      "authors": [
-        "Hongjian Zhou",
-        "Sean Wu",
-        "Jinge Wu",
-        "Jaewon Lee",
-        "Junchi Yu",
-        "Fenglin Liu",
-        "Lei Clifton",
-        "David A. Clifton"
-      ],
-      "affiliations": [
-        "University of Oxford",
-        "Stanford University",
-        "University College London"
-      ],
-      "url": "https://arxiv.org/abs/2612.37326",
-      "pdf_url": "https://arxiv.org/pdf/2612.37326",
-      "source": "arXiv cs.LG, preprint",
-      "published": "2026-12-22",
-      "topics": [
-        "interpretability"
+        "steering"
       ],
       "score": 3,
-      "tldr": "SafeJev-9B compresses a frozen model's activations once and answers a batch of trained yes/no monitoring questions, reaching mean AUROC 0.768 versus 0.692 for a prompted probe on Llama-3.3-70B, though the gain comes almost entirely from one knowledge-denial task.",
+      "tldr": "A single steering vector pooled from mathematics, code and logic calibrates reasoning across all three domains, improving MATH-500 accuracy by 14.2 and 4.8 percentage points on 1.5B and 7B models, with the domain vectors sharing a dominant component.",
       "summary": [
-        "A safety monitor may need to check one conversation for several behaviors, some hard to infer from the reply alone, and running a separate check per behavior is costly.",
-        "SafeJev-9B compresses the activations of a frozen target model a single time and scores a batch of trained yes/no questions on the resulting vectors. The authors compare it with a prompted probe and with linear and MLP classifier heads across six detection tasks on Llama-3.3-70B.",
-        "Mean AUROC is 0.768 versus 0.692 for the prompted probe, but the gain comes from knowledge denial (0.873 versus 0.378); without that task the means are 0.748 and 0.755, and SafeJev-9B is near chance on the related forced-choice task (0.541). MLP heads nearly match it (0.764), and scoring five questions together takes 69.7 ms versus 320.9 ms separately. Takeaway: a shared activation reader mainly saves compute when several checks are needed, and headline gains can hinge on one task. The evaluation uses one 70B target model."
+        "Activation steering changes model behavior at inference time with directions taken from internal representations. For reasoning calibration, vectors from one domain can transfer to others, but the geometry behind that transfer, how it depends on the model, and whether pooling extraction data helps are not well characterized.",
+        "Using Steerable Reasoning Calibration (SEAL), the authors compare vectors extracted separately from mathematics, code and logic with a vector from pooled activations and a combined vector that averages normalized domain directions. All five vectors are evaluated on MATH-500, APPS and LogiQA2 with DeepSeek-R1-Distill-Qwen at 1.5B and 7B.",
+        "One pooled vector supports calibration across all three domains. Relative to the unsteered baseline, pooled steering improves MATH-500 accuracy by 14.2 and 4.8 percentage points and reduces mean generated tokens by 34.2% and 20.0% on the two models. On the 1.5B model, no accuracy difference is detected between the pooled vector and the domain-specific vectors, the leading singular component accounts for 87.0% of the domain vectors' squared singular-value mass, and the pooled and combined vectors have cosine similarity 0.981; a norm-matched random direction does not reproduce the effect. Takeaway: when steering directions from related settings align, pooling can replace separate domain vectors, and the singular-value check is a simple way to test that alignment. This is a workshop paper evaluated on only two Qwen distillations, and the no-difference result is reported for the 1.5B model."
       ]
     }
   ]
