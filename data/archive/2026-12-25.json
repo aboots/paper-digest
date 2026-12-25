@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T06:05:19-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.41246",
+      "title": "Dual-Contrastive Sparse Autoencoders Reveal Features of Musical Interpretation",
+      "authors": [
+        "Jan Chen",
+        "Manuel Cherep",
+        "Pattie Maes",
+        "Nikhil Singh"
+      ],
+      "affiliations": [
+        "Technical University of Munich",
+        "MIT",
+        "Dartmouth College"
+      ],
+      "url": "https://arxiv.org/abs/2612.41246",
+      "pdf_url": "https://arxiv.org/pdf/2612.41246",
+      "source": "arXiv cs.AI, published at NeurIPS 2026 (main track)",
+      "published": "2026-12-24",
+      "topics": [
+        "sae"
+      ],
+      "score": 5,
+      "tldr": "A two-branch dual-contrastive sparse autoencoder splits a frozen music transformer's residual stream into work-identity and performance-variation features, and steering single variation-branch features shifts generated music toward those features' descriptions.",
+      "summary": [
+        "Interpretability tools for music generators tend to recover flat dictionaries that mix what piece is being played with how it is performed. Audio embedding models have the same conflation, so it has been hard to test which performance features belong to the work and which express an interpretation.",
+        "The authors introduce the dual-contrastive sparse autoencoder (DC-SAE), a two-branch SAE that uses coarse work-level metadata to factor the residual stream of a frozen music transformer into a work-identity subspace and a performance-variation subspace. They evaluate it on jazz-standard, classical-work, and pop-cover corpora, using MusicGen and Magenta RealTime 2, with probes and a feature gallery.",
+        "The decomposition is supported by probes, and the gallery surfaces musically interpretable concepts. Without performer supervision, the variation branch predicts performer labels, although those labels are entangled with instrumentation, venue, and production. Steering generation along single variation-branch features moves outputs toward the features' descriptions, and listeners rate those outputs as a better fit than alternatives. Takeaway: splitting an SAE into contrastive subspaces is a reusable way to separate identity from variation before interpreting or steering features, including in medical encoders where anatomy and acquisition style can be mixed. The caveat is that performer labels on these corpora are not a clean measure of musicianship, and the study covers Western art and popular music and two generative music transformers."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40730",
+      "title": "How Visual Encoder Features Shape Interpretations of Ambiguous Figures",
+      "authors": [
+        "Junfei Lin",
+        "Jiehui Qian"
+      ],
+      "affiliations": [
+        "Sun Yat-sen University"
+      ],
+      "url": "https://arxiv.org/abs/2612.40730",
+      "pdf_url": "https://arxiv.org/pdf/2612.40730",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-24",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "Layerwise sparse autoencoders show that competing interpretations of ambiguous figures coexist in vision-transformer encoders before readout, and features ranked below the top feature often contribute more to steering and ablation effects than the top-ranked feature alone.",
+      "summary": [
+        "Ambiguous figures can support more than one interpretation, which makes them a controlled way to ask how visual-encoder features contribute to competing readings in vision-language models. It is unclear whether those interpretation-linked features appear before the visual readout, and whether the single highest-ranked feature is the one that matters.",
+        "The authors analyze nine VLM configurations across 13 stimulus families with layerwise sparse autoencoders. Unambiguous control images identify feature pools for each interpretation. They trace those pools across visual layers, rank features by standardized activation on an anchor image, and compare steering and ablation of the top feature, ranks 2 and 3, and the top three together. The fixed top-three features are then tested on 20 within-family variants.",
+        "Across 117 model-family pairs, responses were detected in 114 pairs for one interpretation and 116 for the other. First coactivation occurred in the middle third of layers in 68 of 114 pairs, while joint activity peaked in the deep third in 96 of 114. Top-three steering and ablation moved responses in the expected direction in 93 of 116 and 98 of 116 anchor pairs. Ranks 2 and 3 exceeded the top feature in 75 of 116 steering comparisons and 80 of 116 ablation comparisons, and after averaging over variants both interventions stayed positive in 104 of 116 pairs. Takeaway: SAE feature interventions should not stop at the single highest-ranked latent, because lower-ranked features can carry more of the causal effect. The study is limited to ambiguous-figure stimuli and the nine VLM configurations tested."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36859",
+      "title": "Language Models Weigh Reasons: Mechanistic Evidence of Moral Competence",
+      "authors": [
+        "Pierre Beckmann",
+        "Matthieu Queloz",
+        "André Freitas"
+      ],
+      "affiliations": [
+        "EPFL",
+        "IDIAP Research Institute",
+        "MATS"
+      ],
+      "url": "https://arxiv.org/abs/2612.36859",
+      "pdf_url": "https://arxiv.org/pdf/2612.36859",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Linear directions for more than a thousand normative concepts show that three open-weight models weigh relevant considerations on moral dilemmas, and turning off or steering the strongest concept can reverse or change the model's choice.",
+      "summary": [
+        "When language models choose, as advisors or agents, it is unclear whether the choice responds to what matters in the situation or only to surface associations. A mechanistic account needs concepts that can be read out, causally tested, and used to monitor or steer the decision.",
+        "The authors build a bank of over a thousand normative concepts covering values, duties, virtues, emotions, and decision procedures, and extract them as linear directions in three open-weight models. They trace how those concepts are used on moral dilemmas both when the model answers immediately and when it reasons first. They also test the same concepts in an agentic-misalignment scenario.",
+        "In both intuitive and deliberative settings, the models bring a variety of relevant concepts to bear and weigh them as reasons for and against each option. Turning off the strongest concept often reverses the answer, which the authors treat as causal evidence that the weighing drives the choice. In the misalignment scenario, self-preservation is the strongest push toward blackmail in all three models, and steering that direction changes how often the models blackmail. Takeaway: linear concept directions can be used both to check whether a decision is driven by a named consideration and to steer it, which is close to activation-steering geometry. The abstract does not give effect sizes for the reversals or the blackmail change, and the evidence is from three open-weight models."
+      ]
+    },
+    {
+      "id": "arxiv:2612.39943",
+      "title": "Inference-Time Attention Manipulation",
+      "authors": [
+        "Saleh Zare Zade",
+        "Xiangyu Zhou",
+        "Hui Zhu",
+        "Mohammad Amin Roshani",
+        "Prashant Khanduri",
+        "Dongxiao Zhu"
+      ],
+      "affiliations": [
+        "Wayne State University"
+      ],
+      "url": "https://arxiv.org/abs/2612.39943",
+      "pdf_url": "https://arxiv.org/pdf/2612.39943",
+      "source": "arXiv cs.AI, accepted at ICLR 2027",
+      "published": "2026-12-23",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Region-level attention cutting or steering at inference time can bypass refusal in several open-weight models without changing the prompt or the parameters, and refusal can still be maintained dynamically during continuation.",
+      "summary": [
+        "Open-weight models expose internal computation at inference time, so prompt-only robustness tests miss interventions on the computation itself. Refusal may depend not only on the text in context but on where and when attention is allocated during generation.",
+        "The authors define a white-box threat model based on region-level attention manipulation. The intervention steers or cuts attention between semantic regions of a conversation while holding parameters fixed, with no training and no adversarial prompt optimization. They test refusal both at the decision region and during continuation, and they test attention steering toward a supplied harmful prefill. Code is released at https://github.com/Salehzz/inference-time-attention-manipulation.",
+        "Cutting attention from the decision region to the harmful request bypasses refusal in several models without modifying the prompt or forcing a prefill, while some models resist that manipulation. For resistant models, attention manipulation during continuation can still bypass refusal, which suggests refusal is maintained beyond the opening of the response. Steering attention toward a supplied harmful prefill increases attack success across most evaluated model families, but stronger interventions do not consistently produce larger effects. Takeaway: internal interventions can change behavior in a location- and time-dependent way, so steering evaluations should check both the decision point and later generation steps. The abstract does not report attack-success numbers, and the setting is refusal bypass rather than a general steering benchmark."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40643",
+      "title": "Attribution Vergence: A Mechanistic Indicator across Grokking and Adversarial Transfer",
+      "authors": [
+        "Jin Hu",
+        "Jiakai Wang",
+        "Ke Xu",
+        "Xianglong Liu"
+      ],
+      "affiliations": [
+        "Zhongguancun Laboratory",
+        "Beihang University"
+      ],
+      "url": "https://arxiv.org/abs/2612.40643",
+      "pdf_url": "https://arxiv.org/pdf/2612.40643",
+      "source": "arXiv cs.LG, accepted at ICLR 2027",
+      "published": "2026-12-24",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Attribution Vergence measures how the structure of attributed contributions reorganizes across feature aggregation, using the change in Rényi-2 effective dimensionality, and its profiles track grokking and adversarial transfer more strongly than prior analysis tools.",
+      "summary": [
+        "Mechanistic interpretability aims to connect internal computation to macroscopic behaviors such as grokking and adversarial transfer. Existing methods often inspect isolated components or global representations, and it has been open whether the organization of attributed contributions that support a decision has a general macroscopic observable.",
+        "The authors introduce Attribution Vergence, which quantifies structural reorganization across feature aggregation by measuring the change in Rényi-2 effective dimensionality. They place attention and convolution under a shared Aggregation Node formulation and ground the measure with attribution preservation, axiomatic compatibility conditions, an information-theoretic interpretation, and analyses of invariance, bounds, stability, and computation. Experiments cover grokking and generative adversarial transfer.",
+        "The paper reports stronger behavioral responses than prior analysis tools, plus additional gains from the formulation. The profiles reveal source-model indicators shared across transfer targets and help formulate intervention-validated hypotheses about computational mechanisms in grokking. Takeaway: a scalar summary of how attributions reorganize across aggregation is a candidate diagnostic for when a model's decision structure changes, including during training phenomena that prototype or attribution analyses might otherwise inspect only locally. The abstract does not give the numerical margins over prior tools, and the empirical support is grokking and generative adversarial transfer rather than medical imaging."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40833",
+      "title": "A Spectral Theory of Explanations: Connecting SHAP Values with Formal Explanations",
+      "authors": [
+        "Marcelo Arenas",
+        "Ricardo Rodriguez-Reveco",
+        "María Alejandra Schild"
+      ],
+      "affiliations": [
+        "Pontificia Universidad Católica de Chile",
+        "IMFD Chile",
+        "Ruhr University Bochum"
+      ],
+      "url": "https://arxiv.org/abs/2612.40833",
+      "pdf_url": "https://arxiv.org/pdf/2612.40833",
+      "source": "arXiv cs.AI, extended version of the paper accepted at AAAI-27",
+      "published": "2026-12-24",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "A Fourier view of Boolean classifiers shows that SHAP values and formal notions such as abductive explanations and feature irrelevance combine the same spectral terms differently, and no linear attribution index can vanish exactly on every irrelevant feature.",
+      "summary": [
+        "Explanation methods used in practice, including SHAP, can disagree with formal notions such as abductive explanations and feature irrelevance. Without a common language, it is hard to say why they disagree or whether an attribution score can be trusted to mark a feature as irrelevant.",
+        "Building on a closed-form expression for SHAP in terms of the Walsh-Hadamard representation of Boolean functions, the authors represent Boolean classifiers as sign functions and express SHAP values, abductive explanations, and formal feature irrelevance through Fourier expansions. SHAP here means interventional SHAP under a uniform background distribution. They analyze linear attribution indices and then construct a polynomial index.",
+        "The disagreement comes from different combinations of the same spectral terms: SHAP reweights interactions by their order, while irrelevance is governed by exact cancellations. The framework gives bounds on the SHAP value of an irrelevant feature, with dimension-free guarantees for decision trees and majority-vote tree ensembles. Several practical attribution indices are linear functionals of the Fourier coefficients, but the authors prove that no linear index vanishes exactly for irrelevant features in general. A polynomial index does vanish exactly for irrelevant features. Takeaway: for attribution-based interpretability, a nonzero SHAP value is not the same as formal relevance, and a linear score cannot be expected to be zero exactly when a feature is irrelevant. The results are theoretical and restricted to Boolean classifiers, with guarantees highlighted for decision trees and majority-vote ensembles."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40043",
+      "title": "Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning",
+      "authors": [
+        "Renat Sergazinov",
+        "Georgii Bulgakov",
+        "Artem Babenko"
+      ],
+      "affiliations": [
+        "Yandex Research",
+        "BRAInLab",
+        "HSE University"
+      ],
+      "url": "https://arxiv.org/abs/2612.40043",
+      "pdf_url": "https://arxiv.org/pdf/2612.40043",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-23",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "MMView avoids cross-fitting fine-tuned multimodal embeddings by giving ensemble members, including tabular foundation model heads, embeddings from frozen encoder layers or jointly trained LoRA adapters, and it reports a new state of the art on MulTaBench.",
+      "summary": [
+        "Multimodal tables often encode image and text columns with pretrained encoders before a tabular head. Fine-tuning those encoders on the target task can help, but fitting the encoder on the same rows as the downstream head lets the encoder overfit labels, so the head trains on embeddings that are more predictive than the ones it sees at test time.",
+        "Out-of-fold cross-fitting is the usual fix for that leakage, but the authors argue it does not carry over to embeddings because separately tuned encoders map rows into different spaces. They propose MMView for ensemble-based tabular heads, including tabular foundation models. Each ensemble member receives embeddings either from a layer of the frozen encoder or from one of several LoRA adapters fine-tuned jointly in a single run. Evaluation is on the MulTaBench benchmark of image-text-table datasets. Code is at https://github.com/yandex-research/mmview.",
+        "The abstract reports that MMView sets a new state of the art on MulTaBench and expands the cost-accuracy frontier, but it does not give the metric values or the baselines' scores. Takeaway: when a tabular foundation model is used as the head on image or text embeddings, mixing frozen layers and jointly trained adapters can be an alternative to cross-fitting, which can misalign embedding spaces. The missing numbers in the abstract mean the size of the gain cannot be judged from the abstract alone, and the claim is tied to MulTaBench."
+      ]
+    }
+  ]
+}
