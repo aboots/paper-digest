@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T06:06:47-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.36208",
+      "title": "DepthGate: Depth-Aware Gated Steering for Instruction-Data Separation in LLMs",
+      "authors": [
+        "Guiyi Zeng",
+        "Wei Liu",
+        "Junqing Yu",
+        "Wei Yang",
+        "Zikai Song"
+      ],
+      "affiliations": [
+        "Huazhong University of Science and Technology",
+        "National University of Singapore"
+      ],
+      "url": "https://arxiv.org/abs/2612.36208",
+      "pdf_url": "https://arxiv.org/pdf/2612.36208",
+      "source": "arXiv cs.CR, accepted to ICLR 2027",
+      "published": "2026-12-22",
+      "topics": [
+        "steering"
+      ],
+      "score": 5,
+      "tldr": "DepthGate carries the trusted instruction-versus-data boundary into hidden states with role-conditioned steering gates placed by a depth-aware schedule, raising a separation score on Qwen2.5 7B from 51.0% to 92.1% and cutting StruQ-ID attack success from 72.4% to 11.9%.",
+      "summary": [
+        "Prompt injection happens when instructions hidden in untrusted data override the trusted task. Existing instruction-data separation methods act at the system or input-formatting level, and they leave open how that role boundary should be enforced as activations pass through the layers of the model.",
+        "DepthGate extends the role boundary into hidden-state computation. Role-conditioned steering uses continuous gates to redirect data representations while leaving instruction representations unchanged and preserving the geometry of the data. Depth-aware paths place those gates across layers, and schedule discovery chooses a model-specific steering schedule on held-out data before the final post-training. The evaluation covers five Llama and Qwen models.",
+        "Across those five models, DepthGate improves instruction-data separation, with the most consistent reductions in marked-data attack success, and schedule variants trade robustness against utility. On Qwen2.5 7B, the high-separation configuration raises the separation score from 51.0% to 92.1% and reduces StruQ-ID attack success from 72.4% to 11.9%. Takeaway: steering can enforce a role boundary inside the forward pass, and where the gates sit across depth matters as much as the steering direction itself. The abstract reports these headline numbers for one 7B model and does not say whether code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36839",
+      "title": "When Geographic Priors Become Bias: Causal Steering in Remote-Sensing VLMs",
+      "authors": [
+        "Roie Kazoom",
+        "George Leifman",
+        "Genady Beryozkin"
+      ],
+      "affiliations": [
+        "Google Research"
+      ],
+      "url": "https://arxiv.org/abs/2612.36839",
+      "pdf_url": "https://arxiv.org/pdf/2612.36839",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Pixel-identical geographic counterfactuals show that a stated location can shift remote-sensing VLM predictions without any change in the image, and bias-weighted steering directions built from activation patching reduce those counterfactual gaps on unseen images while preserving task utility.",
+      "summary": [
+        "Geographic context can be a useful prior in remote sensing, but it becomes bias when it overrides visual evidence that has not changed. Auditing that shift is hard unless the image is held fixed and only the stated location changes.",
+        "The authors build pixel-identical geographic counterfactuals and study socioeconomic assessment and disaster-damage estimation. External relative wealth index and damage annotations mark when a prediction shift is unsupported. Activation patching locates transformer representations that causally mediate the geographic effect, and those traces are turned into bias-weighted steering directions applied at inference.",
+        "Geographic cues substantially shift predictions even when the imagery is identical, and steering consistently reduces the geographic counterfactual gaps on unseen images while preserving task-relevant utility. The abstract does not give the size of those gaps or of the reduction. Takeaway: a controlled counterfactual plus activation patching is a reusable way to find a shortcut direction and steer it down, including when a clinical cue such as site or scanner overrides image evidence. The caveat is that the study is specific to remote-sensing VLMs, and the abstract does not report code or external model coverage."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40478",
+      "title": "Does the Denoising Trajectory Reveal the Source of Uncertainty in Diffusion Language Models?",
+      "authors": [
+        "Simeon Allmendinger",
+        "Lars Böcking",
+        "Benedikt Hahn",
+        "Céline Marquet",
+        "Niklas Kühl"
+      ],
+      "affiliations": [
+        "University of Bayreuth",
+        "Fraunhofer FIT",
+        "Technical University of Munich"
+      ],
+      "url": "https://arxiv.org/abs/2612.40478",
+      "pdf_url": "https://arxiv.org/pdf/2612.40478",
+      "source": "arXiv cs.AI, accepted at ICLR 2027",
+      "published": "2026-12-24",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Diffusion language models expose a distribution over every position at each denoising step, and simple statistics of that trajectory identify the source of a prompt's uncertainty, beating matched autoregressive signals by 0.08 to 0.22 F1 on task underspecification.",
+      "summary": [
+        "The right response to uncertainty depends on its source: an ambiguous prompt calls for a clarifying question, while missing knowledge calls for retrieval or abstention. Autoregressive models reveal only the next-token distribution in one generation, so the source often shows up only across repeated samples.",
+        "The authors build SOUL, a benchmark of 16,224 prompts from seven corpora plus an authored set, labeled with four sources of uncertainty. They test whether the denoising trajectory of four diffusion language models carries source-specific information, using statistical summaries of the trajectory and a convolutional probe on the full position-by-time trajectory, and they compare against tokenizer-matched autoregressive models.",
+        "Trajectory signals identify the source well above chance and beat the same signals from matched autoregressive models by 0.08 to 0.22 F1 on task underspecification. The signal remains after controlling for corpus and answer length, and it transfers to held-out corpora. The convolutional probe is within 0.03 F1 of the statistical signals, so simple properties of the denoising process already capture most of the source information. Takeaway: an interpretable summary of a generation trajectory can separate uncertainty sources without a heavy probe, which is useful when deciding whether a model should ask, abstain, or answer. The labels follow established definitions, and the comparison is limited to four diffusion models and tokenizer-matched autoregressive baselines."
+      ]
+    },
+    {
+      "id": "arxiv:2612.38452",
+      "title": "What the logit lens shows about continuous thoughts, and what it misses",
+      "authors": [
+        "Mohamed Amine Merzouk",
+        "Adam Oberman"
+      ],
+      "affiliations": [
+        "Mila",
+        "McGill University"
+      ],
+      "url": "https://arxiv.org/abs/2612.38452",
+      "pdf_url": "https://arxiv.org/pdf/2612.38452",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-23",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Transplanting continuous thoughts shows that the logit lens can locate the intermediate value a latent-reasoning model computes with, but editing along the directions the lens reads can change the readout without moving the answer.",
+      "summary": [
+        "Latent reasoning models work in continuous hidden states rather than text, so oversight depends on decoders such as the logit lens. A readable intermediate result is not the same as evidence that the model uses that value.",
+        "On arithmetic problems, the authors copy the thought in which the lens reads an intermediate result from one problem into another and check whether the answer computes with the copied number. They test checkpoints from GPT-2 through Llama 3.1 8B, and they separately remove or exchange the directions that the lens reads in CODI GPT-2 checkpoints.",
+        "The lens finds the thought that carries the number, including on unseen problems. When the lens and the annotated solution name different numbers, a transplant passes on the lens-read number more often than the annotated one. Removing the lens-read directions costs the answer little, and exchanging those directions alone makes the lens read the other problem's number far more often than it moves the answer. In one checkpoint, a thought whose top lens token is a separator still carries the next operation. Takeaway: a lens readout should be confirmed by a transplant before it is treated as the value the model uses, and a readable direction is not necessarily the causal one. The causal direction tests are reported for CODI GPT-2 checkpoints, so they may not cover the larger models in the transplant study."
+      ]
+    },
+    {
+      "id": "arxiv:2612.39959",
+      "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
+      "authors": [
+        "Sabrina Henry",
+        "Matthew J. Brookes",
+        "Jonathan Leach"
+      ],
+      "affiliations": [
+        "Heriot-Watt University",
+        "University of Nottingham"
+      ],
+      "url": "https://arxiv.org/abs/2612.39959",
+      "pdf_url": "https://arxiv.org/pdf/2612.39959",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-23",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "A Jacobian lens adapted to the Universal Brain Model reads each layer in terms of the recorded brain signal with correlation 0.93 to 0.99, and it finds directions partly shared by EEG with MEG and intracranial EEG, but not with fNIRS.",
+      "summary": [
+        "Brain recordings from EEG, MEG, intracranial EEG, fMRI, and fNIRS can view the same neural processes, but analysis methods are usually built for one device. Foundation models trained across devices raise the question of whether they learn shared structure or keep each device separate.",
+        "The authors study the Universal Brain Model, pretrained on all five devices with each example coming from a single device. They adapt the Jacobian lens, developed for language models, so that each layer can be read in terms of the recorded brain signal, and they inspect the small set of directions on which that decoded signal depends.",
+        "The lens predicts the signal decoded from the model output at every layer with a correlation of 0.93 to 0.99. The identified directions are partly shared between EEG and both MEG and intracranial EEG, with no evidence of sharing for fNIRS, and matched directions tend to represent the same frequency band. Sharing largely disappears when the weights are randomized, but it extends to EEG from other datasets. Takeaway: a lens that reads intermediate layers in the units of the input signal can test whether a medical foundation model shares structure across acquisition types. The analysis is of one multi-device brain model, and the abstract does not report code."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40022",
+      "title": "Close Enough to Be Dangerous: Structural Shortcuts Behind Large Language Models' Knowledge of ICD Codes",
+      "authors": [
+        "Kevin H. Guo",
+        "Chao Yan",
+        "Zhijun Yin",
+        "Bradley Malin"
+      ],
+      "affiliations": [
+        "Vanderbilt University",
+        "Vanderbilt University Medical Center"
+      ],
+      "url": "https://arxiv.org/abs/2612.40022",
+      "pdf_url": "https://arxiv.org/pdf/2612.40022",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-23",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Look-alike ICD codes with fictitious subdivisions are accepted almost as often as real codes, and activation patching indicates that models rely on category-level representations rather than the clinical subdivisions, while activation steering does not reliably remove the shortcut.",
+      "summary": [
+        "Language models are used to assign and interpret medical codes behind documentation, billing, and research, but inaccurate coding can propagate through records and claims. Apparent familiarity with a code may reflect a coarse structural shortcut rather than knowledge of the subdivision that carries the clinical detail.",
+        "The authors pair real ICD codes with look-alike variants that replace characters with fictitious ones at the subdivision, category, and chapter levels. They use activation patching to see which level of the hierarchy the models rely on, and they test open-ended generation, chain-of-thought reasoning, uncertainty monitoring, and activation steering as settings that might worsen or catch the shortcut. They also examine bias toward country-specific code sets.",
+        "Models accept codes with fictitious subdivisions almost as often as real codes. Activation patching gives mechanistic evidence that they rely mainly on category-level representations rather than subdivisions. Open-ended generation and chain-of-thought can exacerbate the shortcut, and uncertainty monitoring and activation steering may fail to reliably detect or mitigate it. Takeaway: a plausible clinical code is not evidence of fine-grained knowledge, and steering or uncertainty checks should not be assumed to fix a hierarchical shortcut. The abstract does not give acceptance rates, model names, or code availability."
+      ]
+    },
+    {
+      "id": "arxiv:2612.37870",
+      "title": "Order or Not: TabPFN in Mixed-Variable Bayesian Optimization for Engineering Design",
+      "authors": [
+        "Christophe Hatterer",
+        "Rosen Ting-Ying Yu",
+        "Faez Ahmed"
+      ],
+      "affiliations": [
+        "ETH Zürich",
+        "MIT"
+      ],
+      "url": "https://arxiv.org/abs/2612.37870",
+      "pdf_url": "https://arxiv.org/pdf/2612.37870",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "As a frozen Bayesian-optimization surrogate, TabPFN reaches an ordinal engineering target more often than a Gaussian process under plain search, 43 of 80 runs versus 25, but the advantage depends on the search configuration and is unresolved on categorical engineering problems.",
+      "summary": [
+        "Engineering design problems mix continuous geometry with ordered catalog levels or unordered material choices, and it is unclear whether a pretrained tabular surrogate helps in those mixed spaces. Surrogate quality also depends on the search procedure wrapped around it.",
+        "The authors compare frozen TabPFN and Gaussian process surrogates across 13 configurations on 33 analytical benchmarks: 8 ordinal engineering problems, 4 new categorical engineering problems, and 21 synthetic problems. Each configuration uses 10 seeds and 200 sequential evaluations after initialization, with plain, trust-region, or HEBO search. Code and data are released.",
+        "Under plain search, TabPFN reaches the ordinal engineering target in 43 of 80 runs, compared with 25 for the Gaussian process, and finishes with a lower response in 50 paired runs, versus 6 Gaussian-process wins and 24 ties. Within HEBO, the target counts are 62 and 50, but the advantage depends on how the target is built and on the problem mix. On categorical engineering problems, each HEBO configuration improves the final response over plain search in 38 of 40 runs, while which surrogate is better remains unresolved. Takeaway: TabPFN can be a stronger frozen surrogate for ordered mixed variables, but the gain has to be judged together with the optimizer, and it does not clearly carry over to unordered categorical choices. The benchmarks are analytical engineering problems rather than clinical tables."
+      ]
+    }
+  ]
+}
