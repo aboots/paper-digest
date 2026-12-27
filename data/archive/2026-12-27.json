@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T06:02:10-07:00",
+  "papers": [
+    {
+      "id": "pmid:43243053",
+      "title": "Deep learning-assisted detection of clinically significant prostate cancer using conventional transrectal ultrasound",
+      "authors": [
+        "Jia-Qian Yao",
+        "Xin-Yu Qi",
+        "Jin-Hua Lin",
+        "Fei Ren",
+        "Tong-Yi Huang",
+        "Rui Zhang",
+        "Xiao-Yan Xie",
+        "Ze Zhao",
+        "Ming Xu"
+      ],
+      "affiliations": [
+        "Sun Yat-sen University",
+        "Institute of Computing Technology, Chinese Academy of Sciences"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43243053/",
+      "source": "European Journal of Radiology",
+      "published": "2026-12-23",
+      "topics": [
+        "prostate_us"
+      ],
+      "score": 4,
+      "tldr": "A cascaded deep-learning model on routine greyscale TRUS reached patient-level AUCs of 0.77 internally and 0.70 on an external cohort for clinically significant prostate cancer, and adding PSA helped only in a small internal subgroup compared with mpMRI.",
+      "summary": [
+        "Conventional transrectal ultrasound is widely available but is not accurate enough on its own for clinically significant prostate cancer. A model that works on routine greyscale TRUS, and that holds up outside the development site, would be useful for pre-biopsy risk assessment.",
+        "The authors built a cascaded deep-learning pipeline that first segments the prostate and then classifies clinically significant cancer from greyscale TRUS. They studied 418 biopsy patients, 276 internal and 142 external, evaluated image-level and patient-level performance, and also trained a combined model that adds PSA. Grad-CAM was used to inspect which image regions drove predictions, and decision-curve analysis was used to judge potential clinical utility.",
+        "Patient-level deep-learning AUCs were 0.77 (95% CI 0.66-0.88) internally and 0.70 (95% CI 0.63-0.77) externally. In an exploratory internal subgroup of 43 patients, the PSA-combined model had a higher AUC than multiparametric MRI, 0.86 versus 0.63 (P = 0.003), but externally the AUCs were 0.73 and 0.77 (P = 0.44). Takeaway: greyscale TRUS can support patient-level csPCa risk estimates with external validation, but the apparent MRI advantage did not replicate externally and the subgroup is small, so this is an adjunct rather than a replacement for mpMRI. The authors say further validation and better patient-level predictions are needed before clinical use."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36056",
+      "title": "Image Keys and Values are Asymmetric in MLLM Text-to-Image Attention",
+      "authors": [
+        "Yiyang Liu",
+        "Qifan Wang",
+        "Dongfang Liu",
+        "James Chenhao Liang",
+        "Tianyang Wang",
+        "Ying Nian Wu",
+        "Heng Fan",
+        "Cheng Han"
+      ],
+      "affiliations": [
+        "University of Missouri-Kansas City",
+        "Meta",
+        "UCLA"
+      ],
+      "url": "https://arxiv.org/abs/2612.36056",
+      "pdf_url": "https://arxiv.org/pdf/2612.36056",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Image keys in multimodal LLM attention are dominated by an input-agnostic visual prior while values carry instance-specific content, and training-free Image Key Steering that amplifies the instance-aware part of deep-layer image keys improves four MLLMs across ten benchmarks.",
+      "summary": [
+        "Multimodal LLMs bring visual tokens into the decoder through text-to-image attention, but the representations that decide where attention goes are not well separated from the content that attention reads out. If routing is driven by a generic prior rather than the current image, visual grounding can fail even when useful content is present.",
+        "The authors split image key and value representations into a visual prior and an instance-aware residual, then compare those parts across layers and under large distribution shifts. They find that keys are mostly prior-dominated and values mostly residual-dominated, and that the residual grows in values while fading in deep-layer keys. Image Key Steering is a training-free intervention that amplifies the instance-aware component of deep-layer image keys. Code is released.",
+        "The key prior stays highly similar under extreme distribution shifts, which the authors describe as a routing-content gap: deep layers store instance-aware content in values but route attention with keys dominated by an input-agnostic prior. Within one model family, the larger model has a larger instance-aware component in its image keys. Across four MLLMs and ten benchmarks, Image Key Steering consistently improves the base model, with the largest gains on tasks that need precise visual grounding. Takeaway: a steering edit can target the routing side of attention separately from the content side, which is a useful distinction when diagnosing why a direction fails to change grounded predictions. The abstract does not give the numerical size of the benchmark gains."
+      ]
+    },
+    {
+      "id": "arxiv:2612.35018",
+      "title": "Observing and Steering Affordance in VLA Hidden States for Spatial Robustness",
+      "authors": [
+        "Shen Lyu",
+        "Zijian Wang",
+        "Yunke Wang"
+      ],
+      "affiliations": [
+        "University of Sydney"
+      ],
+      "url": "https://arxiv.org/abs/2612.35018",
+      "pdf_url": "https://arxiv.org/pdf/2612.35018",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "A linear probe can read an affordance cost from vision-language-action hidden states, and probe-derived activation steering raises out-of-distribution success from 16.6% to 29.5% on OpenVLA and from 34.5% to 41.1% on pi0.5 without changing policy weights.",
+      "summary": [
+        "Vision-language-action policies do well on manipulation benchmarks but lose success quickly when object positions move outside the training distribution. If a task-progress signal is already present in hidden states, it might be read and adjusted at inference time instead of retraining the policy.",
+        "The authors train a linear probe on VLA hidden states to decode an affordance cost taken from a 3D affordance cost field, then perturb activations along the probe direction so that the decoded cost moves toward a target. A layer-wise causal analysis selects layers where the perturbation both lowers the predicted cost and changes the action. They test this on OpenVLA and pi0.5 in a simulated closed-loop out-of-distribution benchmark built on LIBERO-Pro, where the target object is displaced by increasing distances from its training position.",
+        "Without changing policy weights, steering raises out-of-distribution task success from 16.6% to 29.5% on OpenVLA and from 34.5% to 41.1% on pi0.5, an average absolute gain of nearly 10 percentage points. Takeaway: a probe can supply both a readout and a steering direction for a semantic control variable, and causal layer selection matters before intervening. The evaluation is a simulated displacement benchmark on two open backbones, and the abstract does not say whether code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.32205",
+      "title": "Decodable but Not Routed: How Text-Derived Refusal Sees Harmful Images in Vision-Language Models",
+      "authors": [
+        "Arnav Bendre"
+      ],
+      "affiliations": [
+        "Indian Institute of Technology Roorkee"
+      ],
+      "url": "https://arxiv.org/abs/2612.32205",
+      "pdf_url": "https://arxiv.org/pdf/2612.32205",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-19",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Harm in images can be linearly decodable without lying on the text refusal direction: in Qwen2.5-VL the directions nearly coincide and ablating the text direction removes image refusal, while in LLaVA-1.5 they stay apart and the model does not genuinely refuse harmful typographic images.",
+      "summary": [
+        "Safety-tuned vision-language models inherit refusal from a text-trained backbone, but a harmful request can arrive as an image. A high probe score for harm does not show that the text refusal direction is the one that controls refusal of images.",
+        "The paper separates three properties: whether harm is decodable from the final-token state, whether it is expressed along the text refusal direction, and whether that direction causally controls refusal of images. It compares LLaVA-1.5-7B and Qwen2.5-VL-7B on typographic images and on natural images from VLSU, and checks routing against a random-direction null. Code and results are released.",
+        "On typographic images, image and text harm directions converge in Qwen2.5-VL (cosine 0.95), steering transfers both ways, and ablating the text direction drops refusal of harmful images from 0.98 to 0.00. In LLaVA-1.5 the directions stay apart (cosine at most 0.45) and the model never genuinely refuses a harmful typographic image. A linear probe still separates harmful from harmless images at AUROC of at least 0.99 in both models, and so does a bag-of-words baseline. Against the random-direction null, LLaVA-1.5 shows no routing onto an in-format text harm direction, and Qwen2.5-VL routes at most 28% of the text harm gap, only in layers 16-21. Takeaway: decodability, alignment with a known direction, and causal control should be tested separately before treating a refusal direction as shared across modalities. The study uses two 7B models and one author, and the natural-image analysis is about decoding rather than refusal behavior."
+      ]
+    },
+    {
+      "id": "arxiv:2612.35721",
+      "title": "Not All Safety Failures Are Alike: Dissecting Cross-Lingual Refusal Behavior",
+      "authors": [
+        "Mayank Saxena"
+      ],
+      "affiliations": [
+        "Independent researcher"
+      ],
+      "url": "https://arxiv.org/abs/2612.35721",
+      "pdf_url": "https://arxiv.org/pdf/2612.35721",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-21",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "English-to-Hindi drops in explicit refusal hide different failures, hedging in Qwen3-8B and compliance in Llama-3.1-8B, and activation steering raises Hindi refusal but also English refusal, so it diagnoses the gap without closing it.",
+      "summary": [
+        "Language models refuse harmful requests less often in lower-resource languages, but a single refusal rate does not say whether the model complied, hedged, or produced a broken reply. Those outcomes matter differently for safety, and they may come from different internal mechanisms.",
+        "The same 404 harmful requests are posed in English and Hindi to Qwen3-8B and Llama-3.1-8B-Instruct. Each reply is graded as compliance, explicit refusal, soft refusal, or broken. The analysis then compares the strength of the internal refusal signal, tests an English-fitted direction in Qwen that separates firm from soft refusal, and tries activation steering and a safety line in the system prompt. Code, pre-registrations, and labels are released.",
+        "Explicit refusal falls by 32.2 percentage points in Qwen and 42.3 in Llama. Qwen mostly hedges, while Llama complies 1.9 times as often as Qwen, or 1.4 times if broken replies count as unrefused. Both models' internal refusal signal is about a third as strong for harmful Hindi requests as for English ones, so that shared drop does not explain the different failure modes. Adding Qwen's firm-versus-soft direction converts hedges into firm refusals, but more so in English, so the gap grows. Steering raises refusal in Hindi and also in English; a safety line in the system prompt raises Hindi refusal about as much in Qwen and twice as much in Llama, while over-refusing more harmless requests. Takeaway: steering can reveal a refusal direction without being a selective fix, and refusal geometry should be checked separately from the behavioral failure type. The study covers two 8B models and one language pair."
+      ]
+    },
+    {
+      "id": "arxiv:2612.36120",
+      "title": "Do Neurons Stay Clean When a Language Model Becomes a Retriever?",
+      "authors": [
+        "Benyu Zhang",
+        "Jianpeng Cheng",
+        "Qiang Zhang",
+        "Huiying Li",
+        "Yanli Liu",
+        "Jun Xiao"
+      ],
+      "affiliations": [
+        "Meta"
+      ],
+      "url": "https://arxiv.org/abs/2612.36120",
+      "pdf_url": "https://arxiv.org/pdf/2612.36120",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-22",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "After a language model is fine-tuned into a retriever, most sampled neurons still pass a cleanliness test, but retrieval gains are spread across many neurons, while ten sparse-autoencoder features recover 90% of the category-level gain at the retriever output.",
+      "summary": [
+        "Retrievers built from language models turn a request or item into one vector. If individual neurons stayed readable after that change, one could inspect why an item was retrieved without fitting a sparse dictionary.",
+        "The authors reuse a neuron-explanation test previously applied to Qwen3-32B, where an explanation passes if generated examples activate the neuron more strongly than near misses. They apply it to three 30B models from one lineage: a language model, a text encoder fine-tuned from it, and a retriever they fine-tuned on public short-video histories, optionally steered by an instruction. They then ask how many neurons, or sparse-autoencoder features, are needed to recover retrieval precision gains.",
+        "On English web text, 88%, 84%, and 83% of explanations pass in the three models; for 100 control neurons, 88.5% pass when trained but 25-31% in untrained copies. Recovering 80% of the history-driven precision gain takes 50 neurons chosen on each user's own data, but thousands when all users share one ranking, and about 200 neurons for an instruction shift. At the retriever output, ten sparse-autoencoder features recover 90% of the per-category gain, and other users' average shift recovers 93%. Takeaway: readable neurons do not mean the decision is low-dimensional in neuron space, and SAE features at the output can be much more compact than shared neurons. The comparison is one model lineage of 30B models, and the abstract does not mention released code."
+      ]
+    },
+    {
+      "id": "arxiv:2612.32445",
+      "title": "Decision-TabPFN: Ordering Perishables under Unknown Demand Cycles",
+      "authors": [
+        "Xinyu Qiao",
+        "Yichen Lin",
+        "Xue Wang",
+        "Mike Mingcheng Wei",
+        "Tao Yao"
+      ],
+      "affiliations": [
+        "Shanghai Jiao Tong University",
+        "SUNY Buffalo"
+      ],
+      "url": "https://arxiv.org/abs/2612.32445",
+      "pdf_url": "https://arxiv.org/pdf/2612.32445",
+      "source": "arXiv cs.LG, accepted at ICLR 2027",
+      "published": "2026-12-19",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "Decision-TabPFN uses a frozen tabular predictor to score candidate perishable orders from inventory, order, and profit records, beating Thompson sampling, XGBoost forecasting, and Meta-HQL on mean daily profit across eight settings, though a one-day controller with known costs earns more.",
+      "summary": [
+        "A retailer ordering perishable goods has to anticipate demand before stock expires, even when stockouts censor sales and the demand cycle is unknown. A tabular foundation model can score actions from historical records without fitting a separate demand model, but it is unclear whether that direct scoring is competitive with policies that plan over the horizon.",
+        "Decision-TabPFN scores candidate orders from the retailer's own inventory, order, and profit records using a frozen tabular predictor. The evaluation uses eight settings with a three-day shelf life and mean daily profit over 10,000 days, compared with Thompson sampling, XGBoost forecasting, a noncyclic stock rule, and Meta-HQL. The authors also compare against a one-day controller that uses known costs and a model of possible demand recurrence, and they run simulations driven by held-out store sales.",
+        "Decision-TabPFN's mean daily profit exceeds Thompson sampling, XGBoost forecasting, and the noncyclic stock rule in each of the eight settings, and exceeds Meta-HQL in all eight, with significant gains in the four lost-sales settings after Holm correction. When known costs and a recurrence model are available, the one-day controller earns more in all eight. On held-out store sales, safety-stock forecasting leads under the conditions used to select both policies, while direct scoring leads after both configurations transfer to backlogging, newest-first issuance, and a fixed order fee. The paper also bounds how starting inventory affects future value under lost sales. Takeaway: a frozen tabular foundation model can be used as a decision scorer, but it is not uniformly better once costs and demand structure are known, and transfer across inventory regimes changes which policy wins. The abstract does not report code release."
+      ]
+    },
+    {
+      "id": "arxiv:2612.34598",
+      "title": "The deepest stage of masked-autoencoder 3D U-Nets is dead or bypassed: implications for medical image foundation models",
+      "authors": [
+        "Ricky Walsh",
+        "Aditya Rastogi",
+        "Constantin Ulrich Harsy",
+        "Philipp Vollmuth"
+      ],
+      "affiliations": [
+        "University Hospital Bonn",
+        "DKFZ"
+      ],
+      "url": "https://arxiv.org/abs/2612.34598",
+      "pdf_url": "https://arxiv.org/pdf/2612.34598",
+      "source": "arXiv eess.IV preprint, submitted to MIDL 2027",
+      "published": "2026-12-21",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Six of 50 public 3D medical foundation models have a dead deepest encoder stage, and linear probes on that stage of the nnFoundation CNN match a random encoder (AUROC 0.59 vs 0.60), while probes on earlier stages reach AUROC 0.75.",
+      "summary": [
+        "Masked-autoencoder pretraining is common in medical image foundation models, and downstream users often probe or fine-tune the deepest encoder features. If that stage never received a useful gradient, those features can look pretrained while carrying little learned structure.",
+        "The authors survey 50 public 3D foundation models for a dead deepest encoder stage, meaning weights that received no effective gradient during pretraining and only shrank under weight decay. They run controlled pretraining on brain MRI to see which combinations of optimizer and skip connections cause the failure, then test three segmentation and three classification tasks, including linear probes on the dead stage and on earlier stages.",
+        "Six of the 50 models have a dead deepest stage. All six are CNNs pretrained with plain U-Net skip connections and an SGD recipe, and five are masked autoencoders. In the controlled runs, the stage died only with both SGD and plain skips; AdamW, mask-token skips, or no skips kept it trainable. Dead deep stages did not show an effect on downstream performance after full fine-tuning, but pretrained weight scale changed how much weights moved: AdamW fine-tuning overwrote small SGD-pretrained weights, while SGD fine-tuning left large AdamW-pretrained deep weights almost unchanged. Linear probes on the dead deepest stage of the nnFoundation CNN were no better than a randomly initialised encoder (mean AUROC 0.59 vs 0.60), while probes on earlier stages were among the best tested models (AUROC 0.75). Takeaway: for medical encoders, check whether the deepest stage is dead before interpreting or probing it, and prefer earlier stages when it is. The survey is of public models, and the controlled experiments are on brain MRI."
+      ]
+    }
+  ]
+}
