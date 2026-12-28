@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T06:16:15-07:00",
+  "papers": [
+    {
+      "id": "doi:10.64898/2026.12.25.26371459",
+      "title": "Integrative prediction of ALS survival through tabular foundation model adaptation",
+      "authors": [
+        "Yurui Chen",
+        "Marcel Weinreich",
+        "Andrew Strange",
+        "Hadar Klimovski",
+        "Iddo Magen",
+        "Yining Wang",
+        "Aoxing Liu",
+        "Peng Gao",
+        "Eran Hornstein",
+        "Pamela J. Shaw",
+        "Johnathan Cooper-Knock",
+        "Sai Zhang"
+      ],
+      "affiliations": [
+        "Yale University",
+        "University of Sheffield",
+        "Weizmann Institute of Science"
+      ],
+      "url": "https://www.medrxiv.org/content/10.64898/2026.12.25.26371459v1",
+      "pdf_url": "https://www.medrxiv.org/content/10.64898/2026.12.25.26371459v1.full.pdf",
+      "source": "medRxiv preprint",
+      "published": "2026-12-27",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "PORTALS adapts a tabular foundation model to ALS survival prediction from clinical features and plasma proteomics, improving the C-index by 4.6-9.6% and reducing the integrated Brier score by up to 10.6% against conventional prognostic models across external cohorts totaling 714 patients.",
+      "summary": [
+        "Survival prediction in amyotrophic lateral sclerosis is hard because disease progression is heterogeneous and existing prognostic models often do not generalize. Patients with similar risk estimates from clinical features and neurofilament light chain can still have very different survival, which leaves room for additional proteomic information if a model can use it across cohorts.",
+        "The authors introduce PORTALS, a survival-adapted tabular foundation model that combines clinical features with plasma proteomics for individualized ALS survival prediction. The model was developed in a newly established ALS cohort and externally validated in three independent cohorts comprising 714 patients in total. They also test whether the model transfers across Olink, SomaScan and mass spectrometry proteomic platforms, and whether combining cohorts improves prognostic performance.",
+        "PORTALS outperformed conventional prognostic models, improving the concordance index by 4.6-9.6% and reducing the integrated Brier score by up to 10.6%. Among patients with similar clinical and NfL risk estimates but different survival, adding proteins increased the odds of correctly ranking survival risk by 1.3- to 1.9-fold. Cross-platform translation supported generalization across Olink, SomaScan and mass spectrometry, and integrating cohorts showed a positive scaling relationship between training sample size and prognostic performance. Takeaway: a tabular foundation model can be adapted to a survival endpoint and carry proteomic features across assay platforms, which is a useful pattern for clinical tabular prediction, but this is an ALS prognosis study rather than a general tabular benchmark. The abstract does not name the underlying foundation model or say whether code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40854",
+      "title": "Handling Numeric Attribute Noise in Tables with a Corruption Prior",
+      "authors": [
+        "Julián Luengo"
+      ],
+      "affiliations": [
+        "University of Granada"
+      ],
+      "url": "https://arxiv.org/abs/2612.40854",
+      "pdf_url": "https://arxiv.org/pdf/2612.40854",
+      "source": "arXiv cs.LG preprint, submitted to IEEE Transactions on Knowledge and Data Engineering",
+      "published": "2026-12-24",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "CellPFN is trained only on synthetic tables from a prior over clean data and corruption processes, then flags corrupted numeric cells in a new table in context without fitting, and it beats fourteen reference methods on average across 53 test tables.",
+      "summary": [
+        "In real tables, a corrupted numeric cell is not always an obvious outlier: an erroneous value can be plausible on its own while contradicting the rest of its row. Detecting that kind of attribute noise is difficult when the corruption process is unknown in advance.",
+        "The paper presents CellPFN, which learns to detect noise in numeric cells from an explicit prior over clean tables and corruption processes. A network trained only on synthetic tables approximates the posterior probability that each cell is corrupted, and it is applied to a new table in context, without fitting on that table. The evaluation uses 53 test tables, three groups of injected corruption mechanisms, and fourteen reference methods that do not use such a prior. Code and trained weights are released.",
+        "CellPFN outperforms all fourteen reference methods on average. Ablations that remove each family of mechanisms from training show that isolated extreme values largely transfer from the rest of the prior, whereas small perturbations, shifts, saturated values and values copied from other rows need to be represented in the prior. A predictor of each attribute from the others is better when the corrupted value is plausible within its attribute, and repairing flagged cells barely helps robust learners. Takeaway: an in-context tabular model can be specialized to cell-level corruption detection by designing the synthetic prior, and the prior has to include the corruption types that do not look like extremes. The paper is under review and not yet accepted, and the reported comparison is on injected noise rather than naturally corrupted clinical tables."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40214",
+      "title": "What Really Changes When a Language Model Unlearns a Skill?",
+      "authors": [
+        "Sihang Zhao",
+        "Shaoyi Zheng",
+        "Jiahan Li",
+        "Zixuan Dong",
+        "Haoming Liu",
+        "Yuanhe Guo",
+        "Hongyi Wen"
+      ],
+      "affiliations": [
+        "New York University",
+        "New York University Shanghai"
+      ],
+      "url": "https://arxiv.org/abs/2612.40214",
+      "pdf_url": "https://arxiv.org/pdf/2612.40214",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-24",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Unlearning can hide a skill without erasing it: gradient ascent suppresses both an operator's name and its computation, while IdkDPO, PDU and RMU mostly suppress the rule's name, and retained table values can later be recovered from a shared cue.",
+      "summary": [
+        "When a language model unlearns a skill, a wrong answer can mean that the skill's computation was not activated, that the computation itself was suppressed, or that retained information was blocked at the output. Behavioral tests alone do not say which of these happened, so an apparently forgotten skill may still be stored.",
+        "The authors teach OpenMath-Nemotron 1.5B and 7B eight synthetic arithmetic and lookup-table operators with known dependencies, then compare unlearned models with oracle models trained without selected information. They separate suppression of an operator's name, suppression of its computation, and inhibition of retained outputs, and they test recovery by training on a shared cue after unlearning.",
+        "Gradient-ascent methods suppress an operator's name and computation and damage other skills, whereas IdkDPO, PDU and RMU mostly suppress only a rule's name. A skill that shares a suppressed computation falls with it, while a lookup that uses only part of its prerequisite's output can survive. Under forced decoding, IdkDPO and NPO models still strongly favor the suppressed values. In several runs that start near chance, training on shared tens digits recovers each model's own units digits, which must come from what it kept, while training on an unrelated table does not. Takeaway: output-level unlearning checks can miss stored information, so claims that a concept or skill was removed should be tested against recovery and against which internal computation changed. The study uses synthetic operators in two OpenMath-Nemotron models, and the abstract does not say whether code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40172",
+      "title": "Recorded scores allow activation-based safety monitors to be maintained across language model updates",
+      "authors": [
+        "Woo Seob Sim",
+        "Yu Rang Park"
+      ],
+      "affiliations": [
+        "Yonsei University College of Medicine"
+      ],
+      "url": "https://arxiv.org/abs/2612.40172",
+      "pdf_url": "https://arxiv.org/pdf/2612.40172",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-24",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Archive Porting retrains an activation-based safety monitor from logged prompts and their scores, without the original model or its activations, matching realignment and label retraining after fine-tuning and beating both after refusal-direction editing (mean AUROC 0.858 versus 0.809).",
+      "summary": [
+        "Activation-based safety monitors score prompt harmfulness from a language model's hidden states. Fine-tuning and editing can change those representations, so a deployed monitor may need to be adapted, but keeping the original model, its activations, or fresh labels is often impractical.",
+        "The authors introduce Archive Porting (ArcPort), which uses logged prompts and the scores previously assigned to them to select a layer and train a monitor on the updated model. The method does not need the original model or its stored activations. They evaluate it on six benchmarks across 39 updates of eight models, comparing it with final-layer activation realignment and with retraining from labels.",
+        "After fine-tuning, mean AUROC was similar for ArcPort (0.870), final-layer activation realignment (0.871) and label retraining (0.868). After refusal-direction editing, ArcPort reached a mean AUROC of 0.858, compared with 0.809 for each comparator, because the archived scores identified a better readout layer. Takeaway: scores logged during routine monitoring can be enough to move an activation monitor to an updated model, and layer choice matters after edits that change refusal directions. The abstract does not say whether code is released, and the comparison is limited to the reported fine-tuning and refusal-direction edits."
+      ]
+    },
+    {
+      "id": "arxiv:2612.40841",
+      "title": "When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging",
+      "authors": [
+        "Elodie Germani",
+        "Fatima Zeineddine",
+        "Charbel Mourad",
+        "Shadi Albarqouni"
+      ],
+      "affiliations": [
+        "University of Bonn",
+        "Lebanese Hospital Geitaoui"
+      ],
+      "url": "https://arxiv.org/abs/2612.40841",
+      "pdf_url": "https://arxiv.org/pdf/2612.40841",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-24",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "On mammography features from pretrained encoders, dataset identity is easier to recover than the clinical label, and much of the linearly recoverable task signal lies in dataset-aligned subspaces, so aggregating heterogeneous datasets can hide shortcut-like behavior.",
+      "summary": [
+        "Medical imaging foundation models are often evaluated after features from several institutions are pooled, but heterogeneous acquisition pipelines and populations can make dataset identity easier to read out than the clinical target. If that happens, aggregate performance can hide failures that appear only on particular datasets.",
+        "The authors study pretrained image encoders as feature extractors for mammography classification across ten datasets that differ in acquisition pipelines, populations and geographic regions. They compare error rates, confidence and calibration across datasets, test whether dataset identity and clinical labels are recoverable from the embeddings, and use sequential vector decomposition to see how task signal aligns with dataset-related directions. They also try dataset-adversarial training, worst-group optimization and balanced fine-tuning.",
+        "Classifiers trained on aggregated heterogeneous data show dataset-dependent failure modes, with substantial disparities in error rates, confidence and calibration. Dataset identity is readily recoverable from the embeddings, while clinical labels are less separable. Sequential vector decomposition shows that much of the linearly recoverable task signal lies in dataset-aligned subspaces, so suppressing dataset-related directions leaves limited task information. An exploratory metadata analysis finds age-associated, label-dependent shifts in predicted probabilities. The mitigation methods reduce some dataset-level disparities, but robustness gains often come at the expense of aggregate performance. Takeaway: for medical foundation-model features, including prostate imaging pipelines that pool sites, dataset identity should be probed separately from the clinical label before treating pooled performance as transferable. The abstract does not report the numerical size of the disparities or say whether code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.41059",
+      "title": "Signal or Spurious? The Diagnostic Trade-off of Debiasing Medical Vision Foundation Models",
+      "authors": [
+        "Ritvij Sharma"
+      ],
+      "affiliations": [
+        "Starspark.ai"
+      ],
+      "url": "https://arxiv.org/abs/2612.41059",
+      "pdf_url": "https://arxiv.org/pdf/2612.41059",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-24",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "A matched-pair test separates demographic shortcuts from disease signal that shares directions with age or sex: across six medical vision foundation models, erasing age and sex costs up to 0.09 AUC, but after matching no cost exceeds the test's 0.005 AUC resolution.",
+      "summary": [
+        "Removing age and sex from a medical foundation model's features is a common fairness step, and any drop in accuracy is often treated as a fairness-accuracy trade-off. That drop can instead come from erasing a shortcut, or from erasing disease information that changes the image along the same directions as aging, as glaucoma and aging both change the optic disc.",
+        "The paper proposes a test that pairs diseased and healthy patients of the same age and sex, erases the demographic directions again, and subtracts the cost of erasing randomly reassigned demographics. Known-answer experiments check whether the test ignores added age confounding and detects disease signal planted along the age direction. The authors then apply it to six foundation models on retinal photographs and chest radiographs.",
+        "In the known-answer experiments, the test ignores added age confounding and detects planted disease signal along the age direction. Across the six foundation models, erasure costs up to 0.09 AUC, yet after age and sex matching no cost exceeds the test's resolution of 0.005 AUC. Matching on age alone would misread four sex shortcuts as biology, and fine-tuning on a small confounded dataset nearly doubles age dependence at unchanged AUC. Takeaway: before treating a drop after concept or demographic erasure as lost clinical signal, match the demographic factors and compare against a random-direction baseline. The study covers retinal photographs and chest radiographs rather than ultrasound, and it is a single-author preprint whose abstract does not say whether code is released."
+      ]
+    }
+  ]
+}
