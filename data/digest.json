@@ -1,174 +1,382 @@
 {
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T06:16:15-07:00",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T06:05:00-07:00",
   "papers": [
     {
-      "id": "doi:10.64898/2026.12.25.26371459",
-      "title": "Integrative prediction of ALS survival through tabular foundation model adaptation",
+      "id": "arxiv:2612.43431",
+      "title": "Exploring Shared Emotion Geometry and Cross-Lingual Control through Language Calibration",
       "authors": [
-        "Yurui Chen",
-        "Marcel Weinreich",
-        "Andrew Strange",
-        "Hadar Klimovski",
-        "Iddo Magen",
-        "Yining Wang",
-        "Aoxing Liu",
-        "Peng Gao",
-        "Eran Hornstein",
-        "Pamela J. Shaw",
-        "Johnathan Cooper-Knock",
-        "Sai Zhang"
+        "Yu-Ling Liao",
+        "Sheng-Lun Wei",
+        "Hen-Hsen Huang",
+        "Hsin-Hsi Chen"
       ],
       "affiliations": [
-        "Yale University",
-        "University of Sheffield",
-        "Weizmann Institute of Science"
+        "National Taiwan University",
+        "Academia Sinica"
       ],
-      "url": "https://www.medrxiv.org/content/10.64898/2026.12.25.26371459v1",
-      "pdf_url": "https://www.medrxiv.org/content/10.64898/2026.12.25.26371459v1.full.pdf",
-      "source": "medRxiv preprint",
+      "url": "https://arxiv.org/abs/2612.43431",
+      "pdf_url": "https://arxiv.org/pdf/2612.43431",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-27",
+      "topics": [
+        "steering"
+      ],
+      "score": 5,
+      "tldr": "Emotion directions in multilingual models share a relational geometry but are dominated by a per-language offset; subtracting each language's mean closes 23% to 37% of the cross-lingual probing gap and strengthens steering with one English direction more than rotating that direction into the target language.",
+      "summary": [
+        "Cross-lingual control depends on whether a multilingual model stores one emotion space or a separate one for each language. If language identity reshapes emotion directions, a steering direction found in English may not transfer, and the usual fix of aligning directions across languages may be the wrong correction.",
+        "The authors compare emotion directions across 14 languages and 20 emotions in ten models. They separate shared relational structure from language-specific variance, and they treat subtraction of each language's mean, a label-free mean-centering step they call Language Calibration (LangCal), as a way to remove a per-language offset. They then test cross-lingual probing and steering with one English direction, and compare that with rotating the English direction into the target language's own frame.",
+        "Languages agree on how emotions relate to one another, yet language identity explains most of the variance among emotion directions, mostly as a per-language offset. Removing that offset makes emotion the largest remaining factor in nine of ten models, and LangCal closes 23% to 37% of the cross-lingual probing gap in all ten. Applied to the direction inventory, it raises the causal effect of steering with one English direction in all four steered models, substantially in two, while rotating that direction into the target language raises cosine similarity to 0.97 and barely changes behavior. Takeaway: for steering geometry, a shared offset can matter more than angular alignment, so mean-centering language-specific directions is worth testing before rotating a steering vector into another language's frame. The steering comparison covers four models, and the abstract does not report effect sizes for the steering gains."
+      ]
+    },
+    {
+      "id": "arxiv:2612.43553",
+      "title": "Beyond Oracle Headroom: Evaluating Context Selection in Tabular Foundation Models",
+      "authors": [
+        "Hongyi Wu"
+      ],
+      "url": "https://arxiv.org/abs/2612.43553",
+      "pdf_url": "https://arxiv.org/pdf/2612.43553",
+      "source": "arXiv cs.LG; comment says an earlier version was accepted at ICLR 2027",
       "published": "2026-12-27",
       "topics": [
         "tabular_fm"
       ],
-      "score": 4,
-      "tldr": "PORTALS adapts a tabular foundation model to ALS survival prediction from clinical features and plasma proteomics, improving the C-index by 4.6-9.6% and reducing the integrated Brier score by up to 10.6% against conventional prognostic models across external cohorts totaling 714 patients.",
+      "score": 5,
+      "tldr": "An oracle that sees query labels can cut tabular foundation model log loss by choosing a context per query, but practical selectors recover little of that headroom, and averaging contexts is about as good as selecting the most central prediction.",
       "summary": [
-        "Survival prediction in amyotrophic lateral sclerosis is hard because disease progression is heterogeneous and existing prognostic models often do not generalize. Patients with similar risk estimates from clinical features and neurofilament light chain can still have very different survival, which leaves room for additional proteomic information if a model can use it across cohorts.",
-        "The authors introduce PORTALS, a survival-adapted tabular foundation model that combines clinical features with plasma proteomics for individualized ALS survival prediction. The model was developed in a newly established ALS cohort and externally validated in three independent cohorts comprising 714 patients in total. They also test whether the model transfers across Olink, SomaScan and mass spectrometry proteomic platforms, and whether combining cohorts improves prognostic performance.",
-        "PORTALS outperformed conventional prognostic models, improving the concordance index by 4.6-9.6% and reducing the integrated Brier score by up to 10.6%. Among patients with similar clinical and NfL risk estimates but different survival, adding proteins increased the odds of correctly ranking survival risk by 1.3- to 1.9-fold. Cross-platform translation supported generalization across Olink, SomaScan and mass spectrometry, and integrating cohorts showed a positive scaling relationship between training sample size and prognostic performance. Takeaway: a tabular foundation model can be adapted to a survival endpoint and carry proteomic features across assay platforms, which is a useful pattern for clinical tabular prediction, but this is an ALS prognosis study rather than a general tabular benchmark. The abstract does not name the underlying foundation model or say whether code is released."
+        "Tabular foundation models predict from a context of labeled rows, so the choice of context can change the answer for each query. It is unclear how much of the gain an oracle could get by picking a different context per query is actually recoverable without seeing the query label.",
+        "The study measures oracle headroom on five development datasets by choosing among sixteen contexts, then tests label-free selectors across four TabPFN and TabICL backbones. It compares a geometric selector before inference, a learned router, post-inference selection of the most central prediction, and averaging the same predictions, and it also studies incomplete queries where only observed features are kept in the support.",
+        "The oracle reduced log loss by 0.318 nats on average relative to the mean loss of three reference candidates. A geometric selector improved on a fixed reference more often than random choice on ten held-out datasets, but chose the same rule for 99.22% of queries, with no clear gain over applying that rule everywhere. A learned router's apparent gain did not replicate on twelve further datasets. Selecting the most central prediction reduced mean loss relative to a single-context baseline, yet increased loss on 54.71% of queries in a supplementary analysis, and centrality selection was equivalent to averaging within prespecified margins. Takeaway: query-specific context selection for TabPFN-style models can look useful against an oracle and still fail to beat a fixed rule or a simple average, so averaging is a strong baseline to beat. The comment says an earlier version was accepted at ICLR 2027, and this arXiv version is an extended manuscript. No affiliation is given on the first page."
       ]
     },
     {
-      "id": "arxiv:2612.40854",
-      "title": "Handling Numeric Attribute Noise in Tables with a Corruption Prior",
+      "id": "arxiv:2612.44462",
+      "title": "Diagnosing and Mitigating Cross-Entity Binding Errors through Attention Head Interventions",
       "authors": [
-        "Julián Luengo"
+        "Yibo Liu",
+        "Guolong Zheng",
+        "Huizhen Huang",
+        "Xu Yang",
+        "Chen Hou",
+        "Tao Huang"
       ],
       "affiliations": [
-        "University of Granada"
+        "Minjiang University"
       ],
-      "url": "https://arxiv.org/abs/2612.40854",
-      "pdf_url": "https://arxiv.org/pdf/2612.40854",
-      "source": "arXiv cs.LG preprint, submitted to IEEE Transactions on Knowledge and Data Engineering",
-      "published": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.44462",
+      "pdf_url": "https://arxiv.org/pdf/2612.44462",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-28",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "A sparse set of Binding Heads predicts when a language model attaches retrieved facts to the wrong entity, and Binding Conflict-Aware Steering of those heads cuts the average entity swap rate from 15.0% to 0.9% across 13 models.",
+      "summary": [
+        "Language models can repeat information from a context and still assign it to the wrong entity. Understanding how retrieved content is bound to the entity it describes matters for both diagnosis and for interventions that correct attribution errors.",
+        "The authors measure attention competition between the queried entity and other entities in the context, and identify a sparse subset of attention heads, called Binding Heads, whose attention patterns predict cross-entity attribution errors. They compare these heads with retrieval heads, test them with counterfactual activation patching, and introduce Binding Conflict-Aware Steering (BCAS), an inference-time intervention that redirects attention toward the queried entity.",
+        "Across seven models, Binding Heads partially overlap with retrieval heads but differ in layer depth and functional behavior. In five models, counterfactual activation patching of the top 15% of heads changes 64.7% of initially correct answers to the exact counterfactual answer, compared with 17.1% for layer-matched random heads. Across 13 models, BCAS reduces the average entity swap rate from 15.0% to 0.9% on controlled extraction tasks. Heads identified from only 30 short English documents transfer across context lengths, input formats, and languages, and at 32K tokens steering these heads improves average extraction accuracy from 74.4% to 97.6% across six models. Takeaway: a small, transferable set of heads can both diagnose binding failures and serve as a steering target, which is a concrete pattern for head-level interventions. The abstract does not say whether code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.43636",
+      "title": "CalIF: Semantic Steering for Prompt Injection Security with Probabilistic Guarantees",
+      "authors": [
+        "Zedian Shao",
+        "Jehad Hussein",
+        "Teodora Baluta"
+      ],
+      "affiliations": [
+        "Georgia Institute of Technology"
+      ],
+      "url": "https://arxiv.org/abs/2612.43636",
+      "pdf_url": "https://arxiv.org/pdf/2612.43636",
+      "source": "arXiv cs.CR preprint",
+      "published": "2026-12-27",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "CalIF reconstructs the instruction an LLM is following from its internal states, flags prompt injection when that reconstruction drifts from the user's instruction, and steers the states back, reducing attack success by 95% under a strong heuristic attack.",
+      "summary": [
+        "Indirect prompt injection can make a language model follow instructions hidden in untrusted data instead of the user's instruction. Defenses that try to separate injected text from benign data often fail on unseen attacks or become so restrictive that clean prompts lose utility.",
+        "CalIF instead estimates, at each generation step, how far the model has moved from the user's instruction. It learns a mapping from internal states to a low-dimensional semantic space of instructions, measures the distance between the reconstructed instruction and the user's instruction, and flags injection when that distance exceeds a threshold calibrated on clean generations. On detection, the same mapping steers internal states toward the user's instruction before the next token is sampled. Under a semantic model of instruction following, the authors derive probabilistic bounds on attack success and on utility loss for clean inputs.",
+        "Across six benchmarks and four model families, CalIF reduces attack success by 95% and recovers 38.4% utility on average under the state-of-the-art heuristic-based attack. Compared with 7 existing defenses across 4 attack methods, it keeps attack success low, 0.03 on average, while largely preserving utility on clean prompts. Takeaway: steering can be driven by a decoded semantic distance rather than by a fixed direction, and calibrating the detection threshold on clean generations is part of controlling false positives. The guarantees depend on the paper's semantic model of instruction following, and the abstract does not report code release."
+      ]
+    },
+    {
+      "id": "arxiv:2612.44641",
+      "title": "Where Does the Video Go? Tracing and Steering Visual Evidence Flow for Hallucination Mitigation in VideoLLMs",
+      "authors": [
+        "Yukun He",
+        "Ke Liang",
+        "Tianrui Liu",
+        "Xiaoli Liang",
+        "Jun-Jie Huang"
+      ],
+      "affiliations": [
+        "National University of Defense Technology"
+      ],
+      "url": "https://arxiv.org/abs/2612.44641",
+      "pdf_url": "https://arxiv.org/pdf/2612.44641",
+      "source": "arXiv cs.CV, accepted to AAAI 2027",
+      "published": "2026-12-28",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "VideoLLMs route visual evidence through a coarse-to-fine pathway, and Retrieval-Head Contrastive Decoding suppresses the visual readout of query-relevant retrieval heads in a counterfactual branch to reduce hallucinations without training.",
+      "summary": [
+        "Video large language models still hallucinate spatial and temporal details. Methods that treat those two hallucination types separately, by perturbing spatial or temporal inputs during decoding, can miss that both kinds of understanding arise from one causal path along which visual evidence moves through the language model.",
+        "The authors analyze that path and describe a coarse-to-fine visual evidence pathway: the model first organizes and integrates video information within and across frames, then retrieves query-relevant evidence, and finally consolidates it into answer representations. They propose Retrieval-Head Contrastive Decoding (RHCD), a training-free method that identifies query-relevant retrieval heads from changes in visual attention caused by query conditioning. RHCD contrasts normal decoding with a counterfactual branch that suppresses the visual readout of those heads, which strengthens predictions supported by visual evidence.",
+        "Experiments on video hallucination and general video understanding benchmarks show that RHCD improves visual faithfulness without additional training or perturbing the input video. The abstract does not give numeric gains, so the size of the improvement cannot be judged from it. Takeaway: retrieval heads can be located by how visual attention changes under the query, and contrasting against a branch that removes their visual readout is a decoding-time steering strategy for multimodal hallucination. The comment says the paper is accepted to AAAI 2027 and lists code at https://github.com/yu-kun-he/RHCD, while the PDF says code will be available there."
+      ]
+    },
+    {
+      "id": "arxiv:2612.42631",
+      "title": "CS-JEPA: Cross-Sweep Latent Predictive Self-Supervision for Label-Efficient and Domain-Robust Blind Sweep Obstetric Ultrasound",
+      "authors": [
+        "Bishram Acharya",
+        "Prasiddha Bhandari",
+        "Nishant Luitel",
+        "Bishesh Khanal"
+      ],
+      "affiliations": [
+        "NAAMII",
+        "IIIT Hyderabad"
+      ],
+      "url": "https://arxiv.org/abs/2612.42631",
+      "pdf_url": "https://arxiv.org/pdf/2612.42631",
+      "source": "arXiv cs.CV, accepted to AAAI-27",
+      "published": "2026-12-26",
+      "topics": [
+        "prostate_us"
+      ],
+      "score": 4,
+      "tldr": "CS-JEPA pretrains on 42,290 blind-sweep obstetric ultrasound videos by predicting a shared patient-level representation from one sweep, and it improves label efficiency and cross-cohort transfer over baselines that treat each video independently.",
+      "summary": [
+        "Blind sweep obstetric ultrasound with AI could widen access to obstetric imaging where expert scanning is scarce, but new devices, protocols, tasks, and populations create distribution shifts that usually demand new labels. Self-supervised learning can use unlabeled video, yet existing video JEPA adaptations treat each sweep independently and ignore that several sweeps from one patient image the same fetus from different probe paths.",
+        "CS-JEPA adapts V-JEPA so that a single sweep is trained to predict a shared patient-level representation. The intended effect is to keep consistent fetal anatomy while suppressing sweep-specific variation. The model is pretrained on 42,290 blind-sweep obstetric ultrasound videos from 7,705 studies, described as the first large-scale V-JEPA pretraining on this setting, and evaluated on four downstream tasks under several annotation budgets and under zero-shot and few-shot transfer across cohorts from different continents and acquisition protocols.",
+        "Across the four downstream tasks, CS-JEPA consistently outperforms competitive baselines under multiple annotation budgets, and it shows stronger zero-shot and few-shot transfer across cohorts collected on different continents with different acquisition protocols. The abstract does not report the metric values for those comparisons. Takeaway: when one patient contributes several ultrasound sweeps, a cross-sweep predictive objective is a reusable self-supervision signal for label-efficient and domain-robust ultrasound models, including prostate ultrasound settings with repeated views. The comment says the paper is accepted to AAAI-27 and gives code at https://github.com/naamiinepal/cs-jepa. The study is obstetric, not prostate, ultrasound."
+      ]
+    },
+    {
+      "id": "arxiv:2612.44874",
+      "title": "DUST: A Discrete Ultrasound Tokenizer Inspired by Speckle Physics",
+      "authors": [
+        "Tal Grutman",
+        "Tali Ilovitsh"
+      ],
+      "affiliations": [
+        "Tel Aviv University"
+      ],
+      "url": "https://arxiv.org/abs/2612.44874",
+      "pdf_url": "https://arxiv.org/pdf/2612.44874",
+      "source": "arXiv eess.IV preprint",
+      "published": "2026-12-28",
+      "topics": [
+        "prostate_us"
+      ],
+      "score": 4,
+      "tldr": "DUST builds a discrete ultrasound tokenizer around speckle statistics rather than individual speckle realizations, and its tokens correlate with acoustic physics while matching or improving generative realism at the same codebook size.",
+      "summary": [
+        "Generative models for ultrasound often represent image patches with discrete tokens, but standard image tokenizers may spend codebook capacity on individual speckle realizations instead of the acoustic statistics that produce them. That mismatch is one reason generative ultrasound models can underperform.",
+        "The authors formulate a speckle model and embed speckle physics in the tokenizer codebook, training a discrete ultrasound tokenizer called DUST that draws random speckle from predicted local statistics. They evaluate the tokens with numerical simulations and train generative models on these tokenizers under controlled conditions, comparing against standard tokenizers at matched codebook size and training recipes.",
+        "DUST tokens are highly correlated with basic acoustic physics, with correlations of r=0.82-0.91 for speckle variability and r=0.61-0.96 for grain size at codebooks of 10 bits or above. Generative models built on DUST produce equally or more realistic images and videos than standard tokenizers under the matched setup. Takeaway: a tokenizer for ultrasound can be designed around speckle statistics, which is relevant when building discrete representations or generative pretraining for ultrasound, including prostate imaging. The abstract says code and weights will be available at https://github.com/talg2324/dust, so release is prospective, and it does not report a clinical detection task."
+      ]
+    },
+    {
+      "id": "arxiv:2612.44279",
+      "title": "Understanding Tabular Foundation Model via Operator Learning",
+      "authors": [
+        "Yuwen Wang",
+        "Junhui Wang"
+      ],
+      "affiliations": [
+        "Chinese University of Hong Kong"
+      ],
+      "url": "https://arxiv.org/abs/2612.44279",
+      "pdf_url": "https://arxiv.org/pdf/2612.44279",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-28",
       "topics": [
         "tabular_fm"
       ],
       "score": 4,
-      "tldr": "CellPFN is trained only on synthetic tables from a prior over clean data and corruption processes, then flags corrupted numeric cells in a new table in context without fitting, and it beats fourteen reference methods on average across 53 test tables.",
+      "tldr": "TabPFN pretraining is framed as learning a regularized operator from the joint distribution of features and labels to the conditional label density, with convergence and minimax rates that say when pretraining improves on learning from the target table alone.",
       "summary": [
-        "In real tables, a corrupted numeric cell is not always an obvious outlier: an erroneous value can be plausible on its own while contradicting the rest of its row. Detecting that kind of attribute noise is difficult when the corruption process is unknown in advance.",
-        "The paper presents CellPFN, which learns to detect noise in numeric cells from an explicit prior over clean tables and corruption processes. A network trained only on synthetic tables approximates the posterior probability that each cell is corrupted, and it is applied to a new table in context, without fitting on that table. The evaluation uses 53 test tables, three groups of injected corruption mechanisms, and fourteen reference methods that do not use such a prior. Code and trained weights are released.",
-        "CellPFN outperforms all fourteen reference methods on average. Ablations that remove each family of mechanisms from training show that isolated extreme values largely transfer from the rest of the prior, whereas small perturbations, shifts, saturated values and values copied from other rows need to be represented in the prior. A predictor of each attribute from the others is better when the corrupted value is plausible within its attribute, and repairing flagged cells barely helps robust learners. Takeaway: an in-context tabular model can be specialized to cell-level corruption detection by designing the synthetic prior, and the prior has to include the corruption types that do not look like extremes. The paper is under review and not yet accepted, and the reported comparison is on injected noise rather than naturally corrupted clinical tables."
+        "Tabular foundation models handle regression and classification tasks whose covariate dimensions, class counts, and sample sizes differ, but a statistical account of why pretraining helps across those tasks is still incomplete. Operator learning offers a way to describe the map that a pretrained tabular model is approximating.",
+        "The paper develops a statistical framework that treats tabular foundation models as operator learners. TabPFN pretraining is interpreted as learning a regularization of a generally discontinuous operator that maps the joint distribution of features and labels to the conditional density of the label given the features. The authors construct Transformers that keep the TabPFN-v2 architecture, induce continuous operators on probability measures, and approximate that target operator under a shared spectral structure across tasks.",
+        "They establish convergence rates for the conditional Kullback-Leibler risk of the pretrained Transformer, including dependence on the number of pretraining tasks, the pretraining context length, and the target sample size. They also give the joint minimax prediction rate, characterize when pretraining strictly improves the minimax rate over learning from target data alone, and show that with sufficient pretraining one Transformer can attain the oracle minimax rate over a range of target sample sizes. The minimum sample size per source task needed for rate optimality can first increase and then decrease with the pretraining budget. Takeaway: this gives a rate-based way to reason about when TabPFN-style pretraining helps, and about how source-task size interacts with the pretraining budget. It is a theoretical analysis of the TabPFN-v2 architecture, and the abstract does not report empirical benchmarks."
       ]
     },
     {
-      "id": "arxiv:2612.40214",
-      "title": "What Really Changes When a Language Model Unlearns a Skill?",
+      "id": "arxiv:2612.44248",
+      "title": "RefineICL-2: Thinking in Two Spaces",
       "authors": [
-        "Sihang Zhao",
-        "Shaoyi Zheng",
-        "Jiahan Li",
-        "Zixuan Dong",
-        "Haoming Liu",
-        "Yuanhe Guo",
-        "Hongyi Wen"
+        "Tian Zhou",
+        "Beverly Jin",
+        "Linxiao Yang",
+        "Xue Wang",
+        "Wenwei Wang",
+        "Bingqing Peng",
+        "Mengni Ye",
+        "Jinjie Gu",
+        "Liang Sun"
       ],
       "affiliations": [
-        "New York University",
-        "New York University Shanghai"
+        "Ant Group"
       ],
-      "url": "https://arxiv.org/abs/2612.40214",
-      "pdf_url": "https://arxiv.org/pdf/2612.40214",
+      "url": "https://arxiv.org/abs/2612.44248",
+      "pdf_url": "https://arxiv.org/pdf/2612.44248",
+      "source": "arXiv cs.LG technical report",
+      "published": "2026-12-28",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "RefineICL-2 adapts a frozen tabular foundation model by learning from its errors in both prediction space and representation space, and it outperforms all open-source baselines on three of four TabArena and BeyondArena tasks.",
+      "summary": [
+        "A tabular foundation model can see the same feature in its original units or as a percentile, and those views can disagree or fail together. A useful adaptation method needs to decide which view to trust and how to correct errors that both views share.",
+        "RefineICL-2 is presented as a general-purpose tabular foundation model for classification and regression. Its Thinking policy learns from the frozen model's errors on held-out training examples through recursive Fourier feature generation in two spaces. In prediction space it learns how much to trust each view; in representation space it changes how the model attends to labeled examples, so it can correct errors shared across views. Paired transfer extends this adaptation to large ensembles.",
+        "Across TabArena and BeyondArena, RefineICL-2-Thinking outperforms all open-source baselines on three of four tasks. The abstract does not give the metric values or name the task where it does not lead. Takeaway: error-driven adaptation of a frozen tabular model can operate both on how predictions are combined and on how labeled context is attended to, and the released policy and weights make that setup inspectable. The paper is labeled a technical report, and the comparison is against open-source baselines rather than every available tabular foundation model."
+      ]
+    },
+    {
+      "id": "arxiv:2612.42556",
+      "title": "Folding Pretrained Tabular Foundation Models",
+      "authors": [
+        "Abdoul Majid Ousseini Thiombiano",
+        "Abdelhak Bentaleb"
+      ],
+      "affiliations": [
+        "Concordia University"
+      ],
+      "url": "https://arxiv.org/abs/2612.42556",
+      "pdf_url": "https://arxiv.org/pdf/2612.42556",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-26",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "Rondo folds pretrained tabular foundation models into a recurrent layout with a norm bridge, keeping 97.6%-98.6% of teacher binary ROC-AUC at 4x unique-block compression while cutting weight memory by over 70%.",
+      "summary": [
+        "Tabular foundation models now exceed a billion parameters, with most weights in deep stacks of non-shared in-context learning blocks. Compressing a pretrained model after training would be cheaper than training a smaller architecture from scratch, but naive pruning or looping of a pretrained stack can collapse probability calibration.",
+        "The authors audit five pretrained backbones and attribute the failure to a scale mismatch in pre-norm in-context blocks: the final layers develop a steep unnormalized norm ramp that scale-invariant similarity metrics miss, so a low-norm looped state fed into the readout overwhelms its residual branch. Rondo is an adapter-free post-training folding method that uses a Prelude-Loop-Coda layout, a learned pre-coda norm bridge, and shared sinusoidal step gating, distilled from a frozen teacher with synthetic-only student updates.",
+        "Across four pretrained backbones from 27M to 1.64B parameters on TabArena-v0.1 (38 datasets, 5 folds), 4x unique-block compression transfers to TabICLv2, TabPFN-v3, and TabFM. Rondo retains 97.6%-98.6% of teacher binary ROC-AUC, stays within 0.03-0.08 nats of teacher multiclass log-loss, cuts weight memory by over 70%, and speeds in-context inference by more than 2.5x, while beating default XGBoost on 28-30 of 38 datasets. Recurrence helps most under tight capacity budgets, for billion-scale models, and with extended distillation, but interleaved post-norm TabPFN-2.5 improves over its K=1 control and still stays below default XGBoost. Takeaway: compressing tabular foundation models by weight tying needs an explicit fix for the readout norm mismatch, and the fix does not carry equally to every backbone. The abstract does not say whether code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.44217",
+      "title": "Knowing Without Expecting: V-JEPA 2 Encodes What Agents Believe but Does Not Predict With It",
+      "authors": [
+        "Yigui Feng",
+        "Junhan Sun",
+        "Mingzhe Liu",
+        "Yaojie Shen",
+        "Zhengxian Chen"
+      ],
+      "affiliations": [
+        "National University of Defense Technology",
+        "RoboParty Lab",
+        "Tsinghua University"
+      ],
+      "url": "https://arxiv.org/abs/2612.44217",
+      "pdf_url": "https://arxiv.org/pdf/2612.44217",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-28",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Belief is linearly decodable from frozen V-JEPA 2, but its surprise ignores goals and beliefs; fine-tuning the predictor restores belief-based prediction, yet the tuned model still updates beliefs asymmetrically on deconfounded data.",
+      "summary": [
+        "Video world models that predict in latent space can be surprised by physically impossible events, and frozen encoders often support strong semantic probes. That makes it tempting to treat probe decodability as evidence that the model expects agents to act on goals and beliefs.",
+        "The authors test V-JEPA 2 on mirror-symmetric violation-of-expectation stimuli modeled on infant tasks, using ViT-L, ViT-H, and ViT-g in 2D and 3D, and they also test AGENT and V-JEPA 1. They compare surprise with linear probes of belief, use minimal pairs that differ only in whether the agent saw an object move, fine-tune the predictor on its own objective, and use activation patching to locate the tokens it reads.",
+        "V-JEPA 2's surprise ignores goals and beliefs, favoring familiar locations over goals (side-controlled AUC 0.09-0.37) and showing no false-belief effect (0.35-0.46); the same pattern holds on AGENT and for V-JEPA 1. Belief is nevertheless linearly decodable from the frozen encoder and from the predictor's output tokens. On the minimal pairs, predicted search shifts by 0.4% as much as a belief-trained predictor's, tracking visible motion instead. Fine-tuning the predictor alone restores belief-based prediction, and activation patching locates the event-period tokens it reads, but across three deconfounded distributions the tuned model keeps old beliefs after missed events and fails to update under unfamiliar timing. Takeaway: a linear probe can show that information is present without showing that a model uses it for prediction, so probing should be checked against causal or behavioral tests. All 32 experiments were preregistered and reported in full."
+      ]
+    },
+    {
+      "id": "arxiv:2612.43057",
+      "title": "Do RWKV Models Pivot Through English? A Calibrated and Causal Study",
+      "authors": [
+        "Vrishab Anurag Venkataraghavan",
+        "Ali Sakour",
+        "Yong Kang Lim"
+      ],
+      "affiliations": [
+        "IIT Madras",
+        "Latakia University",
+        "Nanyang Technological University"
+      ],
+      "url": "https://arxiv.org/abs/2612.43057",
+      "pdf_url": "https://arxiv.org/pdf/2612.43057",
       "source": "arXiv cs.CL preprint",
-      "published": "2026-12-24",
+      "published": "2026-12-26",
       "topics": [
         "interpretability"
       ],
       "score": 4,
-      "tldr": "Unlearning can hide a skill without erasing it: gradient ascent suppresses both an operator's name and its computation, while IdkDPO, PDU and RMU mostly suppress the rule's name, and retained table values can later be recovered from a shared cue.",
+      "tldr": "An apparent English pivot in RWKV factual recall is attributed to poor readout calibration and subword vocabulary effects; calibrated lenses and residual-stream ablations find that an English-specific representation is not necessary to retrieve facts in the prompt language.",
       "summary": [
-        "When a language model unlearns a skill, a wrong answer can mean that the skill's computation was not activated, that the computation itself was suppressed, or that retained information was blocked at the output. Behavioral tests alone do not say which of these happened, so an apparently forgotten skill may still be stored.",
-        "The authors teach OpenMath-Nemotron 1.5B and 7B eight synthetic arithmetic and lookup-table operators with known dependencies, then compare unlearned models with oracle models trained without selected information. They separate suppression of an operator's name, suppression of its computation, and inhibition of retained outputs, and they test recovery by training on a shared cue after unlearning.",
-        "Gradient-ascent methods suppress an operator's name and computation and damage other skills, whereas IdkDPO, PDU and RMU mostly suppress only a rule's name. A skill that shares a suppressed computation falls with it, while a lookup that uses only part of its prerequisite's output can survive. Under forced decoding, IdkDPO and NPO models still strongly favor the suppressed values. In several runs that start near chance, training on shared tens digits recovers each model's own units digits, which must come from what it kept, while training on an unrelated table does not. Takeaway: output-level unlearning checks can miss stored information, so claims that a concept or skill was removed should be tested against recovery and against which internal computation changed. The study uses synthetic operators in two OpenMath-Nemotron models, and the abstract does not say whether code is released."
+        "Transformer language models have been reported to process non-English inputs through an intermediate English representation, which matters for multilingual interpretability and bias. It is unclear whether linear RNNs such as RWKV show the same pivot, or whether the observation depends on how internal states are read out.",
+        "The study tests RWKV-6 (1.6B and 3B), RWKV-7 (1.5B and 2.9B), and Gemma-2-2B on factual recall for 4,000 facts from mLAMA across five languages. It uses bias-adjusted latent representation analysis with Calibrated Boundary Pointwise Mutual Information applied to Raw Logit Lens, Jacobian Lens, and Tuned Lens, and it uses residual stream ablations with Gram-Schmidt orthogonalization for causal analysis.",
+        "An English-specific representation is not necessary to retrieve facts in the prompt language. The apparent English pivot can be attributed to poor readout calibration and properties of the subword vocabulary. As model size increases, RWKV representations become unresponsive to English interventions, unlike the transformer control. Takeaway: lens readouts and interventions used to study internal representations need calibration, because an uncalibrated readout can manufacture a pivot that causal tests do not support. The comparison is limited to these RWKV sizes and one transformer control, and the abstract does not report code release."
       ]
     },
     {
-      "id": "arxiv:2612.40172",
-      "title": "Recorded scores allow activation-based safety monitors to be maintained across language model updates",
+      "id": "arxiv:2612.42833",
+      "title": "Diagnosing and Repairing Virtual Adapters in Encoder-Free MLLMs",
       "authors": [
-        "Woo Seob Sim",
-        "Yu Rang Park"
+        "Katsuya Ogata",
+        "Yuta Nakashima"
       ],
       "affiliations": [
-        "Yonsei University College of Medicine"
+        "University of Osaka"
       ],
-      "url": "https://arxiv.org/abs/2612.40172",
-      "pdf_url": "https://arxiv.org/pdf/2612.40172",
-      "source": "arXiv cs.AI preprint",
-      "published": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.42833",
+      "pdf_url": "https://arxiv.org/pdf/2612.42833",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-26",
       "topics": [
         "interpretability"
       ],
       "score": 4,
-      "tldr": "Archive Porting retrains an activation-based safety monitor from logged prompts and their scores, without the original model or its activations, matching realignment and label retraining after fine-tuning and beating both after refusal-direction editing (mean AUROC 0.858 versus 0.809).",
+      "tldr": "Linear probes and causal knockouts separate encoding, transfer, and utilization failures in encoder-free multimodal models, and a repair using under 0.003% of backbone parameters more than doubles average sound recognition on Gemma-4.",
       "summary": [
-        "Activation-based safety monitors score prompt harmfulness from a language model's hidden states. Fine-tuning and editing can change those representations, so a deployed monitor may need to be adapted, but keeping the original model, its activations, or fresh labels is often impractical.",
-        "The authors introduce Archive Porting (ArcPort), which uses logged prompts and the scores previously assigned to them to select a layer and train a monitor on the updated model. The method does not need the original model or its stored activations. They evaluate it on six benchmarks across 39 updates of eight models, comparing it with final-layer activation realignment and with retraining from labels.",
-        "After fine-tuning, mean AUROC was similar for ArcPort (0.870), final-layer activation realignment (0.871) and label retraining (0.868). After refusal-direction editing, ArcPort reached a mean AUROC of 0.858, compared with 0.809 for each comparator, because the archived scores identified a better readout layer. Takeaway: scores logged during routine monitoring can be enough to move an activation monitor to an updated model, and layer choice matters after edits that change refusal directions. The abstract does not say whether code is released, and the comparison is limited to the reported fine-tuning and refusal-direction edits."
+        "Encoder-free multimodal language models process perceptual and language tokens in one backbone, so the interface from perception to language is spread across layers. When a modality underperforms, accuracy alone cannot tell whether the cue was never encoded, failed to transfer across modalities, or was transferred but not used.",
+        "The authors formalize that handoff as a virtual adapter. They use linear probes to see which perceptual cues are decodable from hidden states, and causal knockouts to test whether those cues influence predictions. Guided by the diagnosis, virtual adapter repair adds a small number of trainable parameters while aiming to preserve non-target outputs.",
+        "The analysis suggests distinct bottlenecks in Gemma-4: a utilization bottleneck for vision and a transfer bottleneck for non-speech audio. The repair uses trainable parameters totaling less than 0.003% of the backbone, preserves non-target outputs bit-for-bit, more than doubles average sound recognition on Gemma-4, and consistently improves zero-shot visual reasoning across backbones. Post-repair analyses are consistent with better transfer of acoustic cues and more effective use of visual cues. Takeaway: combining a probe of decodability with a causal knockout can separate \"present but unused\" from \"not transferred,\" which is the same distinction that matters when interpreting medical imaging models. The diagnosis is centered on Gemma-4, and the abstract does not give the visual-reasoning gains as numbers."
       ]
     },
     {
-      "id": "arxiv:2612.40841",
-      "title": "When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging",
+      "id": "arxiv:2612.44570",
+      "title": "Show, Don't Just Attribute: Grounding Interpretability Scores in Human Edits",
       "authors": [
-        "Elodie Germani",
-        "Fatima Zeineddine",
-        "Charbel Mourad",
-        "Shadi Albarqouni"
+        "Kenji Hilasaca",
+        "Nouran Khallaf",
+        "Serge Sharoff"
       ],
       "affiliations": [
-        "University of Bonn",
-        "Lebanese Hospital Geitaoui"
+        "University of Leeds",
+        "Lancaster University"
       ],
-      "url": "https://arxiv.org/abs/2612.40841",
-      "pdf_url": "https://arxiv.org/pdf/2612.40841",
-      "source": "arXiv cs.AI preprint",
-      "published": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.44570",
+      "pdf_url": "https://arxiv.org/pdf/2612.44570",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-28",
       "topics": [
         "interpretability"
       ],
       "score": 4,
-      "tldr": "On mammography features from pretrained encoders, dataset identity is easier to recover than the clinical label, and much of the linearly recoverable task signal lies in dataset-aligned subspaces, so aggregating heterogeneous datasets can hide shortcut-like behavior.",
+      "tldr": "Against words humans actually simplify, SHAP and AttnLRP beat edit-frequency baselines by 5.1-9.7 average-precision points, while Integrated Gradients depends on the baseline and can fall below that simple reference.",
       "summary": [
-        "Medical imaging foundation models are often evaluated after features from several institutions are pooled, but heterogeneous acquisition pipelines and populations can make dataset identity easier to read out than the clinical target. If that happens, aggregate performance can hide failures that appear only on particular datasets.",
-        "The authors study pretrained image encoders as feature extractors for mammography classification across ten datasets that differ in acquisition pipelines, populations and geographic regions. They compare error rates, confidence and calibration across datasets, test whether dataset identity and clinical labels are recoverable from the embeddings, and use sequential vector decomposition to see how task signal aligns with dataset-related directions. They also try dataset-adversarial training, worst-group optimization and balanced fine-tuning.",
-        "Classifiers trained on aggregated heterogeneous data show dataset-dependent failure modes, with substantial disparities in error rates, confidence and calibration. Dataset identity is readily recoverable from the embeddings, while clinical labels are less separable. Sequential vector decomposition shows that much of the linearly recoverable task signal lies in dataset-aligned subspaces, so suppressing dataset-related directions leaves limited task information. An exploratory metadata analysis finds age-associated, label-dependent shifts in predicted probabilities. The mitigation methods reduce some dataset-level disparities, but robustness gains often come at the expense of aggregate performance. Takeaway: for medical foundation-model features, including prostate imaging pipelines that pool sites, dataset identity should be probed separately from the clinical label before treating pooled performance as transferable. The abstract does not report the numerical size of the disparities or say whether code is released."
-      ]
-    },
-    {
-      "id": "arxiv:2612.41059",
-      "title": "Signal or Spurious? The Diagnostic Trade-off of Debiasing Medical Vision Foundation Models",
-      "authors": [
-        "Ritvij Sharma"
-      ],
-      "affiliations": [
-        "Starspark.ai"
-      ],
-      "url": "https://arxiv.org/abs/2612.41059",
-      "pdf_url": "https://arxiv.org/pdf/2612.41059",
-      "source": "arXiv cs.AI preprint",
-      "published": "2026-12-24",
-      "topics": [
-        "interpretability"
-      ],
-      "score": 4,
-      "tldr": "A matched-pair test separates demographic shortcuts from disease signal that shares directions with age or sex: across six medical vision foundation models, erasing age and sex costs up to 0.09 AUC, but after matching no cost exceeds the test's 0.005 AUC resolution.",
-      "summary": [
-        "Removing age and sex from a medical foundation model's features is a common fairness step, and any drop in accuracy is often treated as a fairness-accuracy trade-off. That drop can instead come from erasing a shortcut, or from erasing disease information that changes the image along the same directions as aging, as glaucoma and aging both change the optic disc.",
-        "The paper proposes a test that pairs diseased and healthy patients of the same age and sex, erases the demographic directions again, and subtracts the cost of erasing randomly reassigned demographics. Known-answer experiments check whether the test ignores added age confounding and detects disease signal planted along the age direction. The authors then apply it to six foundation models on retinal photographs and chest radiographs.",
-        "In the known-answer experiments, the test ignores added age confounding and detects planted disease signal along the age direction. Across the six foundation models, erasure costs up to 0.09 AUC, yet after age and sex matching no cost exceeds the test's resolution of 0.005 AUC. Matching on age alone would misread four sex shortcuts as biology, and fine-tuning on a small confounded dataset nearly doubles age dependence at unchanged AUC. Takeaway: before treating a drop after concept or demographic erasure as lost clinical signal, match the demographic factors and compare against a random-direction baseline. The study covers retinal photographs and chest radiographs rather than ultrasound, and it is a single-author preprint whose abstract does not say whether code is released."
+        "Token attribution methods assign importance scores to words, and their heatmaps are used to guide decisions, but those scores are rarely checked against what people actually change. An explanation can pass internal sanity checks and still highlight words that do not match human edits.",
+        "For complexity prediction, the authors build a behavioral benchmark from observed edits between human-written Wikipedia and Vikidia sentence pairs in four languages, using those edits as binary reference labels instead of subjective rationales. They compare Integrated Gradients, SHAP, and Attention-aware LRP, and they diagnose performance by part of speech.",
+        "By Average Precision across four languages, SHAP (AP 0.664-0.712) and AttnLRP (AP 0.667-0.737) outperform language-specific edit-frequency baselines by 5.1-9.7 percentage points. Integrated Gradients depends on the baseline: a padding baseline is 3.3-3.5 points below edit frequencies, while MASK or zero baselines are only 0.3-2.1 points above them and still 3.4-5.8 points behind SHAP. SHAP and AttnLRP gain more than Integrated Gradients on content words and on almost every other word class. Takeaway: attribution scores should be checked against an external behavioral reference, because the choice of Integrated Gradients baseline can reverse whether the method beats a simple frequency baseline. The benchmark is specific to complexity prediction and Wikipedia-to-Vikidia edits."
       ]
     }
   ]
