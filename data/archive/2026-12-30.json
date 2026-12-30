@@ -1,0 +1,384 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T06:09:28-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.42149",
+      "title": "Prompt-Adapted Transport Control: Contextual Tokenwise LLM Behaviour Steering via Flow Matching",
+      "authors": [
+        "Stefan Sylvius Wagner",
+        "John Hartley",
+        "Greig A. Cowan",
+        "Raad Khraishi"
+      ],
+      "affiliations": [
+        "NatWest AI Research"
+      ],
+      "url": "https://arxiv.org/abs/2612.42149",
+      "pdf_url": "https://arxiv.org/pdf/2612.42149",
+      "source": "arXiv cs.LG, accepted as a conference paper at ICLR 2027",
+      "published": "2026-12-25",
+      "topics": [
+        "steering"
+      ],
+      "score": 5,
+      "tldr": "PATC builds a steering direction from token-level flows that depend on context and sets its size from a separate response-level flow, then caches the result; at matched affect strength it keeps more lexical diversity and task compliance than fixed-direction baselines.",
+      "summary": [
+        "Many activation-steering methods compress a behavioral contrast into one global direction, which ignores how the desired change differs across token states in context. A direction that works on average can therefore distort wording or break the task even when it shifts the target behavior.",
+        "Prompt-Adapted Transport Control (PATC) learns flows at two resolutions. A token-level flow moves contextual prompt states toward the target-behavior distribution; PATC selects, orients, and aggregates the resulting displacements, keeps the components that best characterize the behavior change, and removes overlap with the source-activation subspace. Because local transports vary in size with context, a second flow trained on mean-pooled response activations supplies one shared magnitude. Their product is cached once and applied to every token during generation, with no further flow evaluation. The evaluation steers anger and anxiety at approximately matched achieved strength and compares against contrastive activation addition, TruthFlow, and ODESteer, including held-out COVID-Worry human reference profiles.",
+        "At approximately matched affect, PATC gives higher lexical diversity, lower trigram repetition, and higher full-pass rates on strict tasks than CAA, TruthFlow, and ODESteer, averaged over three models and both targets, although on Gemma, ODESteer leads on lexical diversity and full-pass rate. PATC also moves anger-steered outputs toward the full held-out human affect profile on all three models. Takeaway: a steering direction can be made context-dependent at construction time while inference stays a single cached addition, which is a useful design to compare against fixed steering vectors. The authors limit the controlled evaluation to three models, two affective targets, and selected tasks; PATC depends on layer, token count, flow endpoint, and projection rank; the fixed cache cannot correct oversteering during generation; and anger steering may increase toxicity."
+      ]
+    },
+    {
+      "id": "arxiv:2612.46727",
+      "title": "Read Where the Model Reads: Causal Anatomy of ViT Classification and Its Instruments",
+      "authors": [
+        "Junhyeok Kim",
+        "Jinyeong Kim",
+        "Seil Kang",
+        "Seong Jae Hwang"
+      ],
+      "affiliations": [
+        "Yonsei University"
+      ],
+      "url": "https://arxiv.org/abs/2612.46727",
+      "pdf_url": "https://arxiv.org/pdf/2612.46727",
+      "source": "arXiv cs.CV, accepted at ICLR 2027",
+      "published": "2026-12-29",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "In Vision Transformers, class evidence forms in the patch tokens and reaches the CLS token only in a few final layers, so a logit lens applied directly to intermediate states is misleading; passing patch states through that final read window tracks the model's causal behavior better.",
+      "summary": [
+        "The logit lens reads intermediate states by applying the final unembedding, which fits language models because the token stream itself reaches that unembedding. In Vision Transformers the classifier reads only the CLS stream, while image information sits in the patch tokens, yet direct projection of intermediate ViT states through the final classifier is still commonly used.",
+        "Across five ViT backbones, the authors trace the causal anatomy of classification with interventions on the patch and CLS streams. They find that class evidence develops in the patch stream and is written into CLS only through a few terminal layers, which they call the read window; before that, CLS behaves as a content-light placeholder. They introduce the read-through lens (RTLens), which passes intermediate patch states through this read window before the final classifier, and an anatomy-based attention map that decomposes each patch's contribution to the prediction through the same window.",
+        "Across all five backbones, RTLens predictions match the model's causal behavior far better than direct projection, and the new map localizes the evidence the model actually uses more accurately. Takeaway: an interpretability readout should follow the causal path to the model's own readout, which matters for prototype or attribution analyses of vision encoders as well as for ViTs. The authors note that the anatomy depends on a CLS readout: under a mean-pool readout on DINOv2, blocking patch-to-patch flow costs 73.8 percentage points while blocking CLS-to-patch flow costs only 0.1, so the construction does not transfer unchanged to pooled readouts. Their window-matched replacement test separates the map from an all-layer attribution map in three of five models, with ties in the other two, and gradient-based attribution can still win on deletion faithfulness."
+      ]
+    },
+    {
+      "id": "arxiv:2612.47085",
+      "title": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+      "authors": [
+        "Xianquan Yan",
+        "Kehan Liu",
+        "Hakan Akgün",
+        "Kenji Kawaguchi",
+        "Ching Hua Lee"
+      ],
+      "affiliations": [
+        "National University of Singapore"
+      ],
+      "url": "https://arxiv.org/abs/2612.47085",
+      "pdf_url": "https://arxiv.org/pdf/2612.47085",
+      "source": "arXiv cs.LG, accepted at ICLR 2027",
+      "published": "2026-12-29",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "A true fact about the wrong entity can pull a transformer toward an incorrect suggestion: in small trained transformers it raises the rate of following that suggestion from 20.1% to 41.3%, and activation patching traces the effect to query-key matching on the irrelevant entity.",
+      "summary": [
+        "A model can be misled not only by false information but by a true fact attached to the wrong entity. Understanding when irrelevant context changes an answer, and which attention computation carries that influence, matters for diagnosing failures in multi-step reasoning.",
+        "The authors study a controlled two-step task that composes two independent random functions, with an optional suggestion in the prompt for the intermediate value. A false witness is a true first-step relation about another entity that matches an incorrect suggestion; their equal-function test adds or removes this relation while keeping every entity's correct final answer fixed. They train two-layer transformers from different seeds, use activation patching to locate the mechanism, and check whether the effect appears in pretrained language models.",
+        "Across 16 two-layer transformers tested halfway through training, adding a false witness raises the mean rate of following the incorrect suggestion from 20.1% to 41.3%. Patching shows that query-key matching favors the irrelevant entity and its value vector supplies the answer, and replacing the query alone can recover the correct answer. The effect also appears in 12 pretrained language models: in Qwen3-14B, one irrelevant record raises the rate of following an incorrect suggestion from 57.1% to 91.3%, despite 99.5% accuracy without suggestions. In matched training experiments, giving each entity access to its own final answer in the first attention layer raises accuracy under incorrect suggestions from 38.3% to 98.9%. Takeaway: activation patching can separate which entity is matched from which value is copied, a useful template for causal analysis of attribution errors, and the controlled task shows that accuracy on clean inputs does not imply resistance to irrelevant true facts. The mechanistic analysis is centered on small two-layer transformers, with the pretrained-model interventions reported for two language models."
+      ]
+    },
+    {
+      "id": "arxiv:2612.45557",
+      "title": "Steering with a Single Token Can Change a Language Model's Choice of Strategy",
+      "authors": [
+        "Hongnian Huang",
+        "Tung-Ling Li",
+        "Hongliang Liu"
+      ],
+      "affiliations": [
+        "University of New Mexico",
+        "Crusoe AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.45557",
+      "pdf_url": "https://arxiv.org/pdf/2612.45557",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-28",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Offsetting 30 feed-forward channels chosen by alignment with one token's output vector, only while the model thinks, raised valid proof-by-contradiction rates in Qwen3-4B-Thinking from 28.0% to 38.5%, but the shift only partly replicated in Ministral 3 8B.",
+      "summary": [
+        "Steering is usually judged by whether it changes what a model says, but it is less clear whether a small internal edit can change which strategy a model chooses without telling it which method to use. Proof strategy is a useful test case because the same theorem can be proved in more than one way.",
+        "The authors pick 30 feed-forward channels by how well they align with a single token's output vector and apply fixed offsets to those channels only during the thinking phase. They evaluate theorem proving in Qwen3-4B-Thinking-2507 on 100 theorems sampled twice, check replication in Ministral 3 8B on 200 additional theorems, replay steered drafts without edits, and test whether the same scoring rule can suppress breadth-first search in favor of depth-first search on 25 C++ graph problems.",
+        "Qwen produced 152 valid proofs in 200 attempts per condition, and steering toward contradiction raised valid contradiction proofs from 28.0% to 38.5% while using 31% more tokens. Among 131 jointly valid pairs, 11 switched to using contradiction for the main claim and none switched the other way, and replaying steered drafts preserved most of the shift. Ministral replicated only partly: across all 200 theorems, valid contradiction proofs rose from 24 to 26 while total valid proofs fell from 95 to 67. On the coding problems, each edit switched five passing solutions from BFS to DFS. Takeaway: channels aligned with one token's output vector can bias strategy choice, but the effect and its cost depend on the model, so a steering result from one model should be checked in another. The authors note that the proof experiments used one target word on theorems selected for two plausible routes, that the post hoc Ministral comparison keeps only the 149 theorems with all four proofs available, and that the two models used different graders and decoding settings."
+      ]
+    },
+    {
+      "id": "arxiv:2612.41736",
+      "title": "Narrow Neurons Mediate Broad Misalignments",
+      "authors": [
+        "Yuejia Li",
+        "Hao Wu",
+        "Ke He",
+        "Xiyuan Yang",
+        "Chenhao Yang",
+        "Yan Lu",
+        "Jiachen Luo",
+        "Björn W. Schuller",
+        "Shuicheng Yan",
+        "Mang Ye",
+        "Fangzhao Wu"
+      ],
+      "affiliations": [
+        "Wuhan University",
+        "Microsoft Research Asia",
+        "UC Berkeley"
+      ],
+      "url": "https://arxiv.org/abs/2612.41736",
+      "pdf_url": "https://arxiv.org/pdf/2612.41736",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-25",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "A sparse set of existing feed-forward neurons, fewer than 0.05% of the units searched, causally controls the broad misalignment that narrow fine-tuning can induce; shifting 100 of them toward their fine-tuned state induces misalignment without weight updates, and anchoring them suppresses it.",
+      "summary": [
+        "Fine-tuning a language model on narrowly undesirable data can produce emergent misalignment: fluent but broadly deceptive or harmful answers to unrelated benign prompts. It is unclear whether this narrow-to-broad change is spread across the network or passes through a small set of pre-existing units.",
+        "The authors locate native feed-forward neurons from activation shifts and likelihood gradients, then test them causally across nine dense and mixture-of-experts models from five families, ranging from 4B to 70B parameters, and three inducing domains. They shift selected neurons toward their fine-tuned state without changing weights, reverse or silence them, track their activity during fine-tuning, and softly anchor them during training.",
+        "The selected population is fewer than 0.05% of candidate units. Shifting 100 selected neurons toward their fine-tuned state induces coherent misalignment without weight updates, while reversing that shift or zeroing their output columns suppresses misalignment and preserves general subject comprehension. Their activity correlates with and precedes emerging misalignment during fine-tuning, and softly anchoring them suppresses broad misalignment across domains while sparing narrow-task learning. Takeaway: a small neuron set can act as a steering handle for a broad behavior, which is relevant to neuron-level and direction-level interventions. The discussion notes that substantial misalignment remains when these 100 output columns are permanently silenced, so the units are high-leverage gateways rather than a single switch, and the abstract does not say whether code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.42127",
+      "title": "Sparse Autoencoders Reveal Temporally Stable Medical Semantics During Diffusion Recovery",
+      "authors": [
+        "Ji Rao",
+        "Ye Luo",
+        "Tai Ning",
+        "Lu Wang"
+      ],
+      "affiliations": [
+        "Tongji University",
+        "A*STAR"
+      ],
+      "url": "https://arxiv.org/abs/2612.42127",
+      "pdf_url": "https://arxiv.org/pdf/2612.42127",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-25",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "Training a sparse autoencoder on scale-normalized residuals between neighboring diffusion states, instead of raw activations, makes its medical latents more stable across denoising timesteps on three liver MRI benchmarks, without changing the SAE architecture.",
+      "summary": [
+        "Sparse autoencoders split activations into sparse directions, but diffusion activations change sharply across denoising timesteps. An SAE trained on raw activations from many timesteps can mix medical structure with noise-stage variation, so the same latent is not stable over time.",
+        "The authors propose Piecewise DoD-SAE (P-DoD-SAE) for interpreting how a diffusion model recovers an observed clean scan. Instead of reconstructing raw hidden states, it reconstructs scale-normalized local direction-of-deviation residuals between neighboring trajectory states, leaving the SAE architecture unchanged and adding no trainable parameters. Temporal stability is measured with top-K latent intersection over union, an image-space semantic steering consistency score, and downstream classifier scoring, on three liver MRI benchmarks, with transfer checks on MVTec AD and ImageNet-64.",
+        "On the three liver MRI benchmarks, P-DoD-SAE improves cross-timestep IoU, steering consistency, and average downstream class-signal retention over diffusion SAE baselines, and the IoU and perceptual gains transfer to latent diffusion and transformer denoisers on MVTec AD and ImageNet-64. Takeaway: instability in diffusion SAE features can come from the reconstruction target rather than SAE capacity, so changing what the dictionary reconstructs is worth testing before adding temporal modules. The authors state that the method explains recovery of an observed scan and does not apply to unconditional generation from noise, that caching the reference state adds about 1.9 times wall-clock time and 0.73-0.83 GiB peak memory, and that the medical evaluation covers three liver MRI benchmarks with clinical cases reviewed qualitatively by two physicians rather than in a blinded multi-reader study."
+      ]
+    },
+    {
+      "id": "arxiv:2612.46917",
+      "title": "TabVeto: Overruling Missing Values That Switch Sides in TabPFN",
+      "authors": [
+        "Quanrui Feng"
+      ],
+      "affiliations": [
+        "Tongji University"
+      ],
+      "url": "https://arxiv.org/abs/2612.46917",
+      "pdf_url": "https://arxiv.org/pdf/2612.46917",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-29",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "TabPFN treats blank cells as a label signal and can fall below chance when that relationship reverses; TabVeto uses a second TabPFN on the filled columns to decide whether to override the missingness signal, averaging 86.8 AUROC across shift levels versus 70.0 for TabPFN.",
+      "summary": [
+        "Tabular foundation models such as TabPFN can use blank cells as information, because missingness often relates to the label. That relationship comes from how data were recorded, and it can change across hospitals, years, or forms, while a model that learned the old pattern may keep trusting it.",
+        "The author studies 14 public tables with controlled blanks and proposes TabVeto, which decides whether to override the missingness signal. A second TabPFN that sees only the filled columns acts as a referee. For two classes, the paper proves that the slope of one regression line fitted without labels equals the AUROC that the blanks alone reach on the test batch, minus one half, if the referee is calibrated and blanks depend only on the label. TabVeto acts when this slope contradicts the old signal or when missingness is new, equalizes blank rates across classes, and relearns them if two checks pass.",
+        "When the relation between blanks and labels reverses, TabPFN's AUROC falls from 95.6 to 41.1, below chance; common imputation leaves much of the old signal, and removing the signal is costly when the pattern has not changed. On the 14 tables, fixed before the data were seen, TabVeto averages 86.8 AUROC over five degrees of shift, compared with 82.2 for the strongest baseline and 70.0 for TabPFN. On real blanks from six sources, corrections that are always on lose 1.0 to 1.5 points on average, while TabVeto loses 0.1 points on average and more than 2 points on one pair. Takeaway: missingness patterns learned in context are a deployment risk for tabular foundation models, and a referee model on observed columns can decide when to distrust them. The decision relies on filled columns that say something about the label, and the conclusion leaves tables without such columns as future work."
+      ]
+    },
+    {
+      "id": "arxiv:2612.46040",
+      "title": "OrbitTune: Input-Output Task-Orbit Symmetrization for Reliable Fine-Tuning of Tabular Foundation Models",
+      "authors": [
+        "Jiansheng Li",
+        "Xingxuan Zhang",
+        "Peng Cui"
+      ],
+      "affiliations": [
+        "Tsinghua University",
+        "Stable-ai"
+      ],
+      "url": "https://arxiv.org/abs/2612.46040",
+      "pdf_url": "https://arxiv.org/pdf/2612.46040",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-29",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "OrbitTune fine-tunes tabular foundation models across equivalent reparameterizations of the same table, such as rescaled features or relabeled classes, and improves accuracy and calibration over standard fine-tuning on TabZilla and TabArena.",
+      "summary": [
+        "Fine-tuning a tabular foundation model usually optimizes one representation of a downstream table, even though feature scales, category codes, class-label IDs, and target units are arbitrary coordinates of the same prediction task. Optimizing a single view can encourage confident predictions that do not carry over to equivalent views.",
+        "OrbitTune is an input-output task-orbit objective that fine-tunes across equivalent task views. It consistently reparameterizes query features, context features, context labels, and query targets, then evaluates predictions after decoding them back to the original output coordinates, so the supervision keeps its meaning while predictions are encouraged to agree across representations. The authors prove fixed-task semantic preservation and characterize Bayes equivariance under a task-orbit symmetric prior, study training dynamics on controlled structural causal model classification tasks, and evaluate LimiX-16M and TabPFN-2.5 on TabZilla and TabArena.",
+        "On the controlled tasks, standard fine-tuning shows confidence saturation and loss concentration, while OrbitTune changes sample-level training dynamics and improves negative log-likelihood and calibration error. On TabZilla, OrbitTune improves mean accuracy, AUC, and macro-F1 over full-parameter fine-tuning and the evaluated augmentation baselines for both backbones, and on TabArena its two backbone variants attain the highest classification Elo point estimates among the compared methods. Takeaway: enforcing consistency across equivalent encodings of a table is a practical regularizer when adapting tabular foundation models. The abstract does not give the numeric margins, and the authors note that OrbitTune needs longer training, especially with early stopping, and that its strength depends on the dataset and learning rate, which makes tuning resource-intensive."
+      ]
+    },
+    {
+      "id": "arxiv:2612.46070",
+      "title": "TFM-Rank: Efficient In-Context Learning to Rank with Tabular Foundation Models",
+      "authors": [
+        "Maojun Sun",
+        "Yancheng Yuan",
+        "Binyan Jiang",
+        "Ruijian Han",
+        "Jian Huang"
+      ],
+      "affiliations": [
+        "The Hong Kong Polytechnic University"
+      ],
+      "url": "https://arxiv.org/abs/2612.46070",
+      "pdf_url": "https://arxiv.org/pdf/2612.46070",
+      "source": "arXiv cs.IR preprint",
+      "published": "2026-12-29",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "TFM-Rank reuses compact contexts built from clustered historical queries so tabular foundation models can rank at scale, reaching a mean NDCG@10 of 0.7167 and ranking 160 queries 7.3 times faster than per-query retrieval with TabPFN-3.5.",
+      "summary": [
+        "Tabular foundation models can rank by in-context learning, but their limited context windows make large search and recommendation settings difficult. Retrieving a context for each query keeps local relevance but repeatedly encodes overlapping history, while one shared context loses query specificity.",
+        "TFM-Rank combines three parts: adaptive query clustering, which groups historical queries with similar candidate features; anchored compression, which builds compact reusable contexts that keep relevance contrasts within a query; and a shared ranking adapter trained on pairwise preferences to refine the frozen model's predictions. TFM-Rank Lite drops the adapter and needs no training. The evaluation covers eight search and recommendation benchmarks and seven context budgets.",
+        "TFM-Rank ranks first among 28 configurations with a mean NDCG@10 of 0.7167, and TFM-Rank Lite reaches 0.7082 at much higher efficiency, with both on the accuracy-time Pareto frontier. With TabPFN-3.5, TFM-Rank and TFM-Rank Lite rank 160 queries 7.3 times and 48.7 times faster than per-query retrieval, respectively. Takeaway: how the context is compressed and shared is a practical bottleneck when tabular foundation models are applied beyond small tables. The paper is an application to ranking rather than a study of the models themselves, and the abstract does not discuss limitations."
+      ]
+    },
+    {
+      "id": "arxiv:2612.46775",
+      "title": "Tabular Foundation Models for Regression: A Statistical Analysis of Comparative Prediction Risk",
+      "authors": [
+        "Jin Su",
+        "Jian Huang"
+      ],
+      "affiliations": [
+        "The Hong Kong Polytechnic University"
+      ],
+      "url": "https://arxiv.org/abs/2612.46775",
+      "pdf_url": "https://arxiv.org/pdf/2612.46775",
+      "source": "arXiv stat.ML preprint",
+      "published": "2026-12-29",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "A risk analysis of prior-data fitted networks for regression shows that pretrained in-context predictors and conventional estimators each carry different error terms, and neither has uniformly smaller prediction risk across regression settings and context sizes.",
+      "summary": [
+        "Tabular foundation models are pretrained across tasks and predict from a context sample without updating parameters, and their benchmark results raise the question of when they have lower prediction risk than conventional regression estimators. A statistical account of that comparison is still limited.",
+        "Focusing on prior-data fitted networks, the authors compare mean squared prediction error, averaged over deployment tasks, with both specific estimators and entire competing function classes. The comparison is centered on the deployment posterior predictive mean: a competitor's approximation and estimation errors are set against the pretrained predictor's implementation error and prior-mismatch error. They analyze Gaussian linear, Gaussian process, and smooth nonparametric regression, and run numerical studies including matched and misspecified priors.",
+        "In the three regression settings, the paper characterizes when pretrained predictors outperform specific estimators, gives approximation lower bounds for restricted function classes, and derives finite-pretraining conditions for uniformly smaller risk. Numerical studies show that the relative performance of pretrained models and conventional estimators varies with context size, and neither dominates uniformly. Takeaway: the advantage of a tabular foundation model depends on context size and on how well its pretraining prior matches the deployment task, so benchmark wins should not be read as uniform superiority. The authors note that some bounds and finite-pretraining conditions are conservative, that the guarantees use squared-error loss and matched context sizes, and that some comparisons rely on specific covariate distributions, homoscedastic Gaussian errors, and fixed dimension."
+      ]
+    },
+    {
+      "id": "arxiv:2612.44082",
+      "title": "TabJEPA: Learning Whom to Match for Synthetic Tabular Generation",
+      "authors": [
+        "Hesam Fallahian"
+      ],
+      "affiliations": [
+        "Insurance Institute for Business and Home Safety"
+      ],
+      "url": "https://arxiv.org/abs/2612.44082",
+      "pdf_url": "https://arxiv.org/pdf/2612.44082",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-28",
+      "topics": [
+        "tabular_ssl"
+      ],
+      "score": 4,
+      "tldr": "TabJEPA learns field-specific similarity by masked prediction and uses it to match partially generated rows to training records, ranking first on seven of ten synthetic tabular generation benchmarks and cutting association error by 18.8% relative to generic row embeddings.",
+      "summary": [
+        "Synthetic tables are only useful if they keep the relationships between columns, which are lost if each column is shuffled while its histogram stays the same. Whether two records should be treated as similar can depend on which field is being generated, so a single row-level similarity may be the wrong guide.",
+        "TabJEPA is a joint-embedding predictive architecture for synthetic tabular generation that learns field-specific similarity through masked prediction. At each generation step, partially generated rows are matched to training records using predicted representations of the hidden field, and a balanced assignment preserves the empirical distribution of each field block before perturbation and filtering. It is compared with CTGAN, TabularARGN, and TabSyn on ten benchmarks, and with linear predictive matching and generic row embeddings from the same encoder.",
+        "Under a composite of marginal fidelity, association fidelity, detectability, and validity, TabJEPA ranks first on seven datasets and second on three. A gradient-boosted detector has a mean absolute AUC gap from chance of 0.074 for TabJEPA, compared with 0.126 for TabSyn and 0.174 for linear predictive matching. In controlled assignment experiments, field-specific predictions reduce mean pairwise association error by 18.8% relative to generic row embeddings from the same encoder. Takeaway: masked predictive pretraining can learn which fields make records comparable, a representation idea that carries over to self-supervised tabular learning beyond generation. The conclusion says the next test is whether the drop in nonlinear distinguishability persists across independent training splits and full-size retraining runs, and notes that synthesis needs access to training records and that exact-copy screening gives no formal privacy guarantee."
+      ]
+    },
+    {
+      "id": "arxiv:2612.46668",
+      "title": "ViT Attention Weight as a Hierarchical Tree",
+      "authors": [
+        "Junhyeok Kim",
+        "Minseo Kim",
+        "Seil Kang",
+        "Youngmin Kim",
+        "Seong Jae Hwang"
+      ],
+      "affiliations": [
+        "Yonsei University"
+      ],
+      "url": "https://arxiv.org/abs/2612.46668",
+      "pdf_url": "https://arxiv.org/pdf/2612.46668",
+      "source": "arXiv cs.CV, accepted at ICLR 2027",
+      "published": "2026-12-29",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Clustering concatenated query-key vectors inside each Vision Transformer attention head produces a tree whose nodes have consistent semantic roles, and selecting one object-centric node gives a simple object localization method.",
+      "summary": [
+        "Attention weights in Vision Transformers are widely used for localization, segmentation, and attribution, but they are noisy and hard to interpret. Aggregated attention maps hide structure that may exist at the level of individual query-key pairs.",
+        "The authors define a QK feature as the concatenation of a query vector and a key vector, and show that these features form structured patterns rather than one homogeneous cluster. They organize the QK features of each attention head into a hierarchical tree by recursive clustering, and introduce a role card that visualizes the functional behavior of each node. They then use the decomposition to look for nodes that indicate position and to select object-centric nodes for localization.",
+        "Each node in the QK tree encodes a consistent semantic role, so distinct QK feature patterns capture distinct semantics. Position-indicator nodes show that spatial selectivity is localized in specific nodes rather than spread across the whole head, and selecting a single object-centric node yields a simple and effective object localization method. Takeaway: an attention head can be decomposed into smaller units with stable roles, which is a useful level of analysis when interpreting vision encoders. The abstract gives no numeric results. The authors list three limitations: node selection requires labeled masks, not every head decomposes into clusters, and the cluster-consistency metric depends on the probe representation."
+      ]
+    },
+    {
+      "id": "arxiv:2612.46372",
+      "title": "Steering or Storing? Hijacking Latent Thoughts to Test How We Interpret Them",
+      "authors": [
+        "Matan Ashuach",
+        "Stefano Recanatesi"
+      ],
+      "affiliations": [
+        "Technion"
+      ],
+      "url": "https://arxiv.org/abs/2612.46372",
+      "pdf_url": "https://arxiv.org/pdf/2612.46372",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-29",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Subspaces found by distributed alignment search really do control the answer, but in two of three small latent-reasoning models their content rarely carries the intermediate value they are read as storing, so passing an interchange test does not show that a subspace stores that value.",
+      "summary": [
+        "Interpretability methods find hidden-state subspaces that are then used to explain, monitor, and edit models. Distributed alignment search (DAS) finds and tests a subspace with the same operation, swapping its content between inputs and checking that the answer changes as expected, but a subspace that only steers the answer could pass this test as easily as one that stores the intermediate value.",
+        "The authors separate control from value. For control, they use adversarial attacks that seek a small edit producing a chosen answer and never see the subspace. For value, they move the subspace's content into unrelated problems and ask whether the model computes with it. They study three small models, from 124M to 1.2B parameters, that reason in hidden states, on GSM8K arithmetic.",
+        "Attacks put 1.8-3.6 times as much of their edit in the DAS subspace as in equally sensitive subspaces and need smaller edits there, so the subspace's control over the answer is real. The value often carries over in GPT-2 Coconut but rarely in the other two models, where the attacks' preference largely survives retraining DAS on wrong answers. Takeaway: an interchange intervention can confirm that a subspace controls behavior without showing that it stores the variable assigned to it, so claims about stored concepts need a separate value test. The authors limit the study to three small checkpoints, GSM8K, and one thought position per model, and note that larger models, other tasks, and depth-recurrent reasoners remain open. Code is released."
+      ]
+    },
+    {
+      "id": "arxiv:2612.47083",
+      "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+      "authors": [
+        "Darpan Aswal"
+      ],
+      "affiliations": [
+        "Université Grenoble Alpes"
+      ],
+      "url": "https://arxiv.org/abs/2612.47083",
+      "pdf_url": "https://arxiv.org/pdf/2612.47083",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-29",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Directions taken from evaluation-awareness benchmarks behave much like directions from register controls that copy the benchmarks' surface contrasts without evaluation wording, so current benchmarks may measure their own contrasts rather than a shared evaluation-awareness representation.",
+      "summary": [
+        "Language models can sometimes recognize that they are being evaluated and hide capabilities, which undermines oversight. Recent work monitors and steers this evaluation awareness with standard interpretability tools, but those tools help only if the benchmarks isolate a representation that is separate from input confounds, concentrated, shared across benchmarks, and causally used.",
+        "The author tests these requirements with register controls that mimic the surface contrasts of evaluation-awareness benchmarks without using evaluation vocabulary. Across two reasoning-model families, the controls are compared with the benchmarks on monitoring, geometry, and steering, and the alignment between benchmarks is compared with their alignment to the controls.",
+        "The controls rival the benchmarks in monitoring, geometry and, partly, steering, and the benchmarks align more with the controls than with each other. Takeaway: a probe or steering direction built from benchmark contrasts can track surface register rather than the intended concept, so steering and monitoring directions should be checked against controls that share the surface contrast. The abstract gives no numeric results. The author notes that the study covers two mixture-of-experts reasoning models of 20-30B parameters, and that the causal test reads the model's self-report, so a direction that leaves self-report unchanged might still affect behavior."
+      ]
+    }
+  ]
+}
