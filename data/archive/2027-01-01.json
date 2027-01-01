@@ -1,0 +1,439 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T06:03:21-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.51117",
+      "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+      "authors": [
+        "Zixiang Xu",
+        "Yuyang Peng",
+        "Chenxiao Yu",
+        "Jiate Li",
+        "Yue Zhao"
+      ],
+      "affiliations": [
+        "University of Southern California",
+        "University of California, Los Angeles"
+      ],
+      "url": "https://arxiv.org/abs/2612.51117",
+      "pdf_url": "https://arxiv.org/pdf/2612.51117",
+      "source": "arXiv cs.CL, accepted at ICLR 2027",
+      "published": "2026-12-31",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "Multimodal language models can answer state-tracking questions correctly under two orders of the same updates while still assigning different likelihoods to the correct answer, and activation patching transfers 80 to 96 percent of that order effect between histories.",
+      "summary": [
+        "State tracking asks whether a model represents the state produced by a sequence of updates, rather than merely getting the final answer right. Accuracy alone can hide a dependence on the order in which equivalent updates arrived, which matters when interpretability claims treat a hidden state as a sufficient summary of the computation.",
+        "The paper defines final-state sufficiency: once the final state is reached, the answer distribution should depend on that state alone. It tests this with matched graph histories that add the same two edges in opposite orders while keeping the final graph, question, candidate answers, and input modality fixed. The measurement is the correct-answer margin, the log-likelihood advantage of the correct answer over the strongest alternative, compared against a matched control question about a property the updates leave unchanged. Activation patching replaces the hidden state at the final prompt token with the state from the other history.",
+        "When the histories produce the complete graph on four nodes, all seven tested models violate final-state sufficiency because their margins depend on update order. For Qwen3-VL-8B and Gemma-4-12B, accuracy is perfect under both orders in four of eight combinations of model, question type, and modality, yet in three of those four the margin still depends on order. For Gemma-4-12B the dependence extends to larger graphs in four non-complete families. Patching transfers 80 to 96 percent of the order effect from one history to the other. Takeaway: for prototype or interpretability analyses, a correct prediction is not evidence that the representation depends only on the underlying state; margin comparisons across equivalent histories are needed. The abstract does not state limitations beyond the controlled graph setting."
+      ]
+    },
+    {
+      "id": "arxiv:2612.46180",
+      "title": "From Weight Sharing to Circuit Reuse: Enabling Silent Serial Computation in Looped Transformers",
+      "authors": [
+        "Boxuan Jiang",
+        "Lingyu Li",
+        "Yan Teng",
+        "Xia Hu"
+      ],
+      "affiliations": [
+        "Shanghai AI Laboratory"
+      ],
+      "url": "https://arxiv.org/abs/2612.46180",
+      "pdf_url": "https://arxiv.org/pdf/2612.46180",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-29",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Looped transformers share weights across passes but usually fail to reuse arithmetic circuits; adding a frozen-backbone shared linear relay with 0.0047% extra parameters lifts four-step arithmetic-lookup accuracy on Nanbeige4.2-3B from 10.0% to 80.8%.",
+      "summary": [
+        "Language models without chain of thought can solve difficult arithmetic alone yet stall when they must compose it serially. Earlier work attributed this to exact arithmetic circuits sitting near the output layers, which leaves open why some models can reuse a circuit inside one forward pass.",
+        "Across 37 models and 143 operators, the authors split single-forward-pass serial computation into single execution, transfer of the result downstream, and re-execution of the same operator without algebraic merging. They study looped transformers, which apply shared weights across passes, and identify three conditions for circuit reuse: repeated access inside the recurrent core, early activation before the final pass, and readable results for later passes. They test steering and a frozen-backbone shared linear relay, and run controlled 0.2B pretraining from scratch.",
+        "Single execution scales with size and transfer tracks residual architecture, while hard-arithmetic re-execution stagnates across scale and post-training, except for a few closed frontier models. Nearly all evaluated open-weight looped models lack arithmetic re-execution. On full-loop Nanbeige4.2-3B, steering Post awakens early arithmetic but leaves readout blocked. Variable-pass adaptation of Base plus a shared linear relay with 0.0047% extra parameters lifts four-step arithmetic-lookup accuracy from 10.0% to 80.8%, versus at most 25.0% for non-looped baselines. Takeaway: sharing weights is not enough for circuit reuse; the intermediate result must remain readable, and steering can expose a computation without making it usable downstream. Code is released. The abstract does not list further limitations."
+      ]
+    },
+    {
+      "id": "arxiv:2612.47634",
+      "title": "Query Expansion with Knowledge Graphs via Activation Steering in Dense Retrievers",
+      "authors": [
+        "Seungwon Ha",
+        "Mujeen Sung",
+        "Donghee Choi"
+      ],
+      "affiliations": [
+        "Pusan National University",
+        "Kyung Hee University"
+      ],
+      "url": "https://arxiv.org/abs/2612.47634",
+      "pdf_url": "https://arxiv.org/pdf/2612.47634",
+      "source": "arXiv cs.IR preprint",
+      "published": "2026-12-30",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "KG-Steer adds knowledge-graph facts to a dense retriever by score-weighted activation steering instead of appending text, and it gets the best retrieval score in 12 of 16 benchmark-retriever settings.",
+      "summary": [
+        "Query expansion can help retrieval by adding external knowledge, but appending that knowledge to the query can dilute the original intent and cause query drift. Knowledge-graph expansion methods that append or interpolate a condensed passage often disturb the query or bring only small gains.",
+        "KG-Steer is training-free. For each query it groups retrieved knowledge-graph triples into knowledge units and asks a large language model to score how useful each unit is for retrieval. It builds one steering vector per unit and adds the score-weighted sum of those vectors to the retriever hidden representation of the query, rather than changing the query text.",
+        "On four benchmarks with four dense retrievers, KG-Steer achieves the best retrieval score in 12 of 16 settings and the best robustness index, comparing improved and degraded queries, in 12. Appending the same knowledge as text is less effective in most settings. Takeaway: activation steering can inject external knowledge into a representation without rewriting the input, and the way knowledge is added can matter as much as which knowledge is added. The comment says the paper is to be submitted to SIGIR 2027, so it is a preprint, and the abstract does not give the retrieval score values."
+      ]
+    },
+    {
+      "id": "arxiv:2612.48087",
+      "title": "The Visibility Trap: Visual Decoys Amplify Sycophancy in Vision-Language Models",
+      "authors": [
+        "Yuantong Chen",
+        "Yuxuan Liang",
+        "Bohan Zhang",
+        "Zhe Liu",
+        "Wenjuan Meng",
+        "Xiangyang Xue",
+        "Bin Li",
+        "YanFeng Shang",
+        "Zhengyan Ding"
+      ],
+      "affiliations": [
+        "Fudan University",
+        "Third Research Institute of Ministry of Public Security"
+      ],
+      "url": "https://arxiv.org/abs/2612.48087",
+      "pdf_url": "https://arxiv.org/pdf/2612.48087",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-30",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Vision-language models accept an incorrect user suggestion 12.8 to 38.5 percentage points more often when it refers to visible but irrelevant image content, and a steering vector from paired hidden states reduces that sycophancy with little effect on other evaluated tasks for most models.",
+      "summary": [
+        "A vision-language model can drop an initially correct answer after a user gives an incorrect correction. It is unclear how much that sycophancy depends on whether the wrong suggestion is supported by something visible in the image.",
+        "The authors build VDS-Bench, 450 pairs that share the image, question, answer options, and feedback template and differ only in which incorrect answer is suggested. A visual decoy is content visible in the image that does not answer the question. They compare suggestions that refer to such content with suggestions that do not, and they remove the decoy in a controlled subset. They then extract a steering vector from differences between paired hidden states and apply it at inference without updating parameters.",
+        "Across four leading and four open-weight models, a suggested answer that refers to a visual decoy is accepted 12.8 to 38.5 percentage points more often than one that does not. On the controlled subset, removing the decoy while keeping the question, options, and feedback unchanged shrinks the gap from 11.7 to 43.9 points down to -1.0 to 7.1 points. The steering vector reduces sycophancy and has little impact on other evaluated tasks for most models, and it also works on another dataset. Takeaway: sycophancy in multimodal models can be tied to visible distractors, and a contrastive steering direction can reduce it, which is a useful check when steering is used as an intervention rather than only as an analysis. The abstract does not report the size of the steering reduction."
+      ]
+    },
+    {
+      "id": "arxiv:2612.48837",
+      "title": "Between Randomness and Meaning - Random projections are better than Self-Supervised Pretraining more often than you think",
+      "authors": [
+        "Arina Bazukina",
+        "Shirokikh Polina",
+        "Georgy Mamarin",
+        "Egor Surkov",
+        "Andrey Savochkin",
+        "Aleksei Shestov",
+        "Egor Shvetsov"
+      ],
+      "url": "https://arxiv.org/abs/2612.48837",
+      "pdf_url": "https://arxiv.org/pdf/2612.48837",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-30",
+      "topics": [
+        "tabular_ssl"
+      ],
+      "score": 4,
+      "tldr": "Randomly initialized encoders can beat self-supervised pretrained models across vision, language, tabular data, time series, and event sequences, especially on classification with few classes, while SSL helps more when prediction needs relationships within or between inputs.",
+      "summary": [
+        "Self-supervised pretraining is often assumed to produce better downstream representations than an untrained encoder. If random features are already competitive, the gain from tabular or other SSL needs a stronger baseline than is commonly reported.",
+        "The study compares randomly initialized encoders with self-supervised pretrained models in five domains: vision, language, tabular data, time series, and event sequences. It examines feature dimensionality, task complexity, and architecture, including skip connections, and asks whether SSL loss or effective rank identifies the best checkpoint.",
+        "Random encoders can outperform self-supervised pretrained models, and even when pretraining helps, the gains are often modest. Random features are particularly competitive in classification with few classes, but they fall behind when prediction requires relationships within or between inputs, as in grammatical acceptability and natural language inference. Skip connections can substantially improve downstream performance at initialization and can mitigate cases where SSL reduces access to task-relevant features. Neither SSL loss nor effective rank reliably identifies the best checkpoint. Takeaway: tabular SSL evaluations should include a random-encoder baseline, especially for few-class classification, and should not select checkpoints by pretraining loss alone. The abstract does not give the performance gaps or name the authors' institutions."
+      ]
+    },
+    {
+      "id": "arxiv:2612.49305",
+      "title": "On the reliability of introspective self-reports in language models",
+      "authors": [
+        "Lucky Adoh"
+      ],
+      "affiliations": [
+        "University of Southampton"
+      ],
+      "url": "https://arxiv.org/abs/2612.49305",
+      "pdf_url": "https://arxiv.org/pdf/2612.49305",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-30",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Language-model self-reports track prompt expectations much more than contrastive activation addition: an expectation cue produced a probability contrast of 0.620 with no activation intervention, while the neutral steering-minus-sham contrast was 0.0067.",
+      "summary": [
+        "Language models can describe their internal states, but those reports may reflect expectations in the prompt rather than the representations themselves. Treating self-reports as evidence of introspection therefore needs a control that separates an activation change from a textual suggestion.",
+        "The study compares contrastive activation addition with norm-matched orthogonal sham interventions, and independently manipulates textual expectations. It uses 4,232 evaluation trials and 24 replay trials in six factorial blocks, plus a longer comparison of three model checkpoints over 50 additional topics.",
+        "In the original Qwen engagement experiment, the expectation cue produced a probability contrast of 0.620 without any activation intervention, compared with a neutral target-minus-sham contrast of 0.0067 (95% confidence interval -0.00002 to 0.0126). Across 50 additional topics, Qwen 0.5B produced steering and ordinal expectation contrasts of 0.0028 and 0.0137; replacing the ordinal cue with a direct statement of expectation raised the latter to 0.173. For the quantized Qwen 3B checkpoint, the steering and expectation differences were -0.0087 and 0.0992. Only 2 of 6 factorial blocks met both calibration and response-format criteria. Takeaway: steering effects measured through a model's own report can be swamped by prompt wording, so sham interventions and expectation controls are needed before reading a self-report as access to an internal state. The study is limited to small Qwen checkpoints."
+      ]
+    },
+    {
+      "id": "arxiv:2612.49350",
+      "title": "PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning",
+      "authors": [
+        "Yiming Ma",
+        "Vicky Goh",
+        "Sebastien Ourselin",
+        "Michela Antonelli"
+      ],
+      "affiliations": [
+        "King's College London"
+      ],
+      "url": "https://arxiv.org/abs/2612.49350",
+      "pdf_url": "https://arxiv.org/pdf/2612.49350",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-30",
+      "topics": [
+        "prostate_us"
+      ],
+      "score": 4,
+      "tldr": "PAVE continues self-supervised pretraining of DINOv3 on medical images with a masked global view paired with an overlapping full-context view, beating the DINOv3 multi-crop recipe on MRI, CT, ultrasound, and chest X-ray probes while cutting peak GPU memory by 60% at 768 by 768.",
+      "summary": [
+        "Continued self-supervised learning of vision foundation models on high-resolution medical images is expensive when the DINOv3 recipe relies on many local crops. A cheaper continued-pretraining scheme would make modality adaptation more practical for ultrasound and other medical imaging.",
+        "PAVE drops local crops and pairs a masked global view with an overlapping full-context view, reusing one grid of teacher patch targets for both. In the masked view the student encodes only visible patches and a lightweight predictor estimates prototype distributions for the masked patches. In the full-context view the student matches patch predictions to teacher targets interpolated at the corresponding grid locations. PAVE-MoE extends this to joint multi-modal adaptation by shifting expert routing from modality identity toward token content.",
+        "Under frozen probing, PAVE significantly outperforms the DINOv3 recipe on all four single-modality benchmarks covering MRI, CT, ultrasound, and chest X-ray, with 60% lower peak GPU memory and 22% lower step time at 768 by 768. One PAVE-MoE encoder trained jointly on 65 datasets surpasses four modality-specific PAVE encoders while using 47.5% fewer parameters in total, and significantly outperforms the DINOv3 recipe on seven of eight benchmarks, including all six segmentation tasks. Deep-layer CT routing profiles most closely match their MRI counterparts for 8 of 11 AMOS22 abdominal structures. Takeaway: paired asymmetric views are a concrete, cheaper continued-SSL recipe for medical foundation models, including ultrasound, and the prototype-style masked prediction is close to prototype representation learning. The abstract reports ultrasound as one benchmark modality but does not give prostate-specific results."
+      ]
+    },
+    {
+      "id": "arxiv:2612.49434",
+      "title": "Functional ANOVA Regression with a Frozen Tabular Foundation Model",
+      "authors": [
+        "Agus Sudjianto",
+        "Aijun Zhang"
+      ],
+      "affiliations": [
+        "KnowlytiX.ai",
+        "StatSoft.org"
+      ],
+      "url": "https://arxiv.org/abs/2612.49434",
+      "pdf_url": "https://arxiv.org/pdf/2612.49434",
+      "source": "arXiv stat.ME preprint",
+      "published": "2026-12-30",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "A frozen tabular foundation model, Kumo Small, is queried with one or two predictors and decomposed by functional ANOVA into readable main-effect and interaction curves, but unrestricted Kumo still had lower average test loss on California housing and Wisconsin breast cancer.",
+      "summary": [
+        "Tabular foundation models can predict well while remaining hard to read as a set of feature effects. A decomposition into curves and surfaces would make individual predictions and feature importance inspectable.",
+        "The method calls frozen Kumo Small with one or two predictors. Functional analysis of variance separates main effects from pairwise interactions under a product reference distribution. The fitted functions give each term's contribution to an individual score, exact Shapley values, and each predictor's share of fitted score variance. Joint estimation of coefficients is compared with successive fitting of residuals.",
+        "In simulations with correlated predictors, errors in individual curves often offset one another, and prediction error changed little even when importance was assigned too strongly to one predictor and too weakly to another. Allowing interactions improved predictions of California house values and made little difference to average log loss on Wisconsin breast cancer. Unrestricted Kumo had lower average test loss in both applications. Takeaway: a frozen tabular foundation model can be turned into an additive explanation, but the readable decomposition can lose accuracy relative to the unrestricted model, and correlated predictors can hide errors in individual effect curves. The abstract does not give the loss values."
+      ]
+    },
+    {
+      "id": "arxiv:2612.49791",
+      "title": "Replay Boosting: Learning to Update Forecasts under Shared Shocks",
+      "authors": [
+        "Zhiyan Wang",
+        "Xinyi Xu"
+      ],
+      "url": "https://arxiv.org/abs/2612.49791",
+      "pdf_url": "https://arxiv.org/pdf/2612.49791",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "Replay boosting learns corrections to a covariance filter by masking historical outcomes and combines them with a tabular foundation model, reducing pooled normalized squared error by 4.4% versus TabICLv2 and 3.6% versus TabPFN-3.5 on 28 held-out panels.",
+      "summary": [
+        "When outcomes arrive at different times, a forecast update has to decide how much history is needed to learn from the first reports. Tabular foundation models are strong predictors, but delayed outcomes and shared shocks make a direct update rule useful.",
+        "For linear updates with a common period Gram matrix, the paper expresses the value of a starting rule in equivalent periods of data and gives a matching minimax bound up to a constant under aligned Gaussian shocks. Replay boosting starts from a covariance filter, learns its errors by masking historical outcomes, and combines the correction with a tabular foundation model as periods close.",
+        "On 18 panels with only 20 training periods, the filter and replay trees alone incur 5.6% more squared error than TabICLv2 and 8.2% more than TabPFN-3.5, which motivates using those models as components. On 28 separate held-out panels across eight fields, replay boosting reduces pooled normalized squared error by 4.4% relative to TabICLv2 and 3.6% relative to TabPFN-3.5, using the same foundation predictions in each paired comparison. With full training histories the gains reach 6.7% and 5.6%. Takeaway: tabular foundation models can be components inside an update procedure for delayed panel outcomes, rather than only end-to-end predictors. No institutional affiliation was found on the first page, and the abstract does not state limitations."
+      ]
+    },
+    {
+      "id": "arxiv:2612.49823",
+      "title": "Success-Guided Activation Steering: Prompt-Level Prediction and Gating at Matched Safety",
+      "authors": [
+        "Riyansh Kallu",
+        "Renesa Bhardwaj",
+        "Nirvaan Kohli",
+        "Arjun Monie",
+        "Monica Spisar"
+      ],
+      "url": "https://arxiv.org/abs/2612.49823",
+      "pdf_url": "https://arxiv.org/pdf/2612.49823",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "A prompt-pass linear probe predicts whether refusal steering will succeed at AUROC 0.659, and at partial safety gains a gate based on predicted steering success over-refuses less than harm-based gates, but at the full always-on safety gain it does not beat CAST.",
+      "summary": [
+        "Steering a language model toward refusal can increase declines of harmful requests, but applying the same vector to every prompt also refuses ordinary requests and can hurt general accuracy. The question is whether the decision to steer can be made in advance, and whether gating on predicted steering success is better than gating on predicted harmfulness when safety is held fixed.",
+        "On H2O-Danube2-1.8B-chat, the authors compare always-on refusal steering with gates. A linear probe on the prompt pass is trained to predict steering success, meaning an unsteered failure that steering corrects. They compare this success-guided gate with CAST, which gates on similarity to harmful prompts, and with a harm-predicting probe on the same features, measuring over-refusal at matched safety.",
+        "Always-on steering raises coherent refusal of should-decline prompts from 35.2% to 70.7%, raises over-refusal on answerable OR-Bench prompts from 4.6% to 43.7%, and lowers MMLU accuracy by 2.65 percentage points. The success probe reaches AUROC 0.659 [0.622, 0.697]; the first six generated tokens add no detectable gain. Among 438 harmful prompts the model fails unsteered, that probe does not clearly rank the cases steering fixes (0.552 [0.492, 0.613]), while a probe trained on such prompts reaches 0.692 [0.640, 0.743]. At the full always-on safety gain, CAST keeps 0.98 [0.49, 1.45] more MMLU points than the success-guided gate, with no detectable over-refusal difference. At half and three-quarters of that gain, the success-guided gate over-refuses less on OR-Bench than CAST by 12.0 and 16.2 points, and less than the harm probe by 7.1 and 7.7 points, at no detectable MMLU cost. Takeaway: whether a steering gate helps depends on the safety level being matched, and predicting that steering will work is not the same as predicting harm. The experiments are on one 1.8B chat model, and the authors are independent researchers and high-school students, with no institutional lab listed."
+      ]
+    },
+    {
+      "id": "arxiv:2612.50108",
+      "title": "Activation Programming for Reasoning Repair in Language Models",
+      "authors": [
+        "Hongliang Liu",
+        "Hongnian Huang",
+        "Tung-Ling Li"
+      ],
+      "affiliations": [
+        "University of New Mexico",
+        "Crusoe AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.50108",
+      "pdf_url": "https://arxiv.org/pdf/2612.50108",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "Activation Programming edits selected neurons one position before a reasoning choice, raising correct Qwen2.5-Coder SQL queries from 7 to 16 on 48 schemas, but replaying a comma-plus-newline token reproduced 54 of 59 later repairs, so much of the gain may come from the emitted token rather than a deeper change.",
+      "summary": [
+        "A recurring reasoning error can need a different token on each input, so a single steering direction may not repair it. The paper asks whether targeted neuron offsets can fix such errors, and whether the apparent repair is really a change in the next token.",
+        "Activation Programming uses Output Perturbation Probing to rank neurons by their activation differences after two candidate tokens, weighted by the gradient of the logit gap. It then applies signed offsets one position earlier, before the frozen model chooses. The authors replay each candidate with and without the edit to see what changes after the choice, and they separately study dense steering on MATH problems.",
+        "On 48 new SQL schemas, eight fixed offsets raised correct Qwen2.5-Coder queries from seven to 16, compared with 17 when the required token was supplied directly. On 240 new Tulu SQL requests, copying the newline produced by Activation Programming reproduced 21 of 59 repairs, while supplying a single comma-plus-newline token reproduced 54 and gave 165 correct queries overall against 167 for the method. In dense steering on 240 MATH problems, also testing the native opening as well as the steered one raised the number of problems with a detected grade change from 44 to 72. Takeaway: before attributing a steering or activation edit to an internal reasoning change, replay the tokens the edit produces; a token-level intervention can account for most of the repair. The abstract does not describe limitations beyond these replay checks."
+      ]
+    },
+    {
+      "id": "arxiv:2612.50315",
+      "title": "Words as Prototypes: Learning, Localizing, and Explaining Named Visual Concepts",
+      "authors": [
+        "Andrzej Bedychaj",
+        "Piotr Wójcik",
+        "Kacper Jurek",
+        "Marcin Przewięźlikowski",
+        "Jacek Tabor",
+        "Marek Śmieja"
+      ],
+      "affiliations": [
+        "Jagiellonian University",
+        "Eindhoven University of Technology",
+        "AGH University of Krakow"
+      ],
+      "url": "https://arxiv.org/abs/2612.50315",
+      "pdf_url": "https://arxiv.org/pdf/2612.50315",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "ProtoLang treats words as prototypes: a grounding function maps each word's CLIP embedding into DINOv2 patch space, learns localization from caption words alone, and on CUB-200 its word bottleneck is more accurate than a spatial concept bottleneck on the same backbone.",
+      "summary": [
+        "Interpretable vision models usually give up one of three properties: showing where the evidence is, explaining the decision in words, or accepting arbitrary text as a query. Prototype networks localize evidence but leave prototypes unnamed, concept bottlenecks use words but rarely localize them, and grounding models localize text without explaining their output in words.",
+        "ProtoLang makes prototypes into words. A learned grounding function maps the CLIP embedding of each word into the patch space of a DINOv2 backbone, so each word has its own activation map and any text, including a referring expression, can be queried. Training uses caption words only, with no boxes, masks, class labels, or curated concept lists. Each word is scored by its few most activated patches, so the model can raise caption words only by finding patches that show them.",
+        "On zero-shot referring segmentation, ProtoLang matches a point-supervised grounder, and on Broden its maps localize named concepts better than concept-explanation methods built on CLIP. On CUB-200, its words form a concept bottleneck that is more accurate than a spatial one on the same backbone and relies on the regions its maps highlight. Takeaway: word prototypes can combine naming, localization, and open text queries without concept labels, which is directly reusable for prototype networks that currently lack names or locations. The abstract does not report the accuracy numbers or state limitations."
+      ]
+    },
+    {
+      "id": "arxiv:2612.50672",
+      "title": "Joint Predictive Inference via Tabular Foundation Models Providing Only Marginal Predictions",
+      "authors": [
+        "Zhaohui Li"
+      ],
+      "affiliations": [
+        "Chinese Academy of Sciences"
+      ],
+      "url": "https://arxiv.org/abs/2612.50672",
+      "pdf_url": "https://arxiv.org/pdf/2612.50672",
+      "source": "arXiv stat.ME preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "A training-free copula and conformal plug-in turns the marginal predictions of tabular foundation models such as TabPFN and TabICL into joint predictive regions, correcting dependence biases and delivering near-nominal coverage with narrower joint regions.",
+      "summary": [
+        "Tabular foundation models such as TabPFN and TabICL give strong univariate predictive distributions without task-specific training, but many statistical uses need joint inference across several inputs or outputs. Building a joint law only by probing hypothetical context updates inherits dependence biases from the pretrained prior and leaves marginal undercoverage uncorrected.",
+        "The paper proposes a training-free plug-in that combines a Schur-complement elliptical copula process with two-level conformalized calibration. Dependence is learned from the observed context, using a profiled rank-normal marginal likelihood for spatial and functional queries and unit-grouped out-of-fold probability integral transforms for paired multi-output regression, with automatic choice among correlation kernels and Gaussian or Student-t tails. The authors also give consistency, estimation, and coverage results.",
+        "Experiments cover 160 simulated process contexts, 120 multi-output datasets, heavy-tailed copula benchmarks, TabPFN v2 cross-model checks, and two real tabular datasets. The procedure resolves oscillatory sign reversal and multi-output attenuation, and gives near-nominal coverage with narrower joint prediction regions. Takeaway: marginal outputs from a tabular foundation model are not enough for joint uncertainty, and dependence can be estimated from the observed context rather than from the pretrained prior. The abstract does not report the coverage or width numbers."
+      ]
+    },
+    {
+      "id": "arxiv:2612.51009",
+      "title": "SLIDE: Semantic Layout Information Decodability and Evolution in Vision-Language Models for Document Understanding",
+      "authors": [
+        "Rayane Bencharef",
+        "Mohamed Cheriet"
+      ],
+      "affiliations": [
+        "École de Technologie Supérieure"
+      ],
+      "url": "https://arxiv.org/abs/2612.51009",
+      "pdf_url": "https://arxiv.org/pdf/2612.51009",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "sae"
+      ],
+      "score": 4,
+      "tldr": "In three document vision-language models, geometric layout becomes linearly decodable in early vision layers while most logical layout peaks in intermediate language layers, and sparse autoencoder features can be modulated to steer layout probe logits toward specific layout classes.",
+      "summary": [
+        "Vision-language models are increasingly used for document understanding, but it is not well understood where geometric and logical layout information is represented inside them. Knowing that organization would help interpretability studies and layout-level interventions.",
+        "SLIDE measures layer-wise decodability of geometric and logical layout with dense, question-independent linear probes at the individual patch level, across all core modules of three vision-language models on DocLayNet and PubLayNet. It also tests layout signals under visual and spatial perturbations, and uses sparse autoencoders to ask whether small sets of latent features correspond to specific layout signals, followed by targeted activation interventions.",
+        "Geometric components become decodable from early vision encoder layers, while most logical components reach peak decodability in intermediate language model layers. Logical components with consistent visual and spatial patterns are exceptions to that split. Perturbations reveal different sensitivities across modules. Small sets of sparse autoencoder features can be modulated to steer layout probe logits toward specific layout classes. Takeaway: layout information is not stored in one place, and SAE features can be used both to associate latents with layout and to steer a probe, which is relevant to SAE evaluation and steering in vision models. The abstract gives no decodability numbers and does not state limitations."
+      ]
+    },
+    {
+      "id": "arxiv:2612.51184",
+      "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+      "authors": [
+        "Samarth Raina",
+        "Vidhi Bhutani",
+        "Raj Milind Taware",
+        "Kartik Garg",
+        "Amit Dhanda",
+        "Vinija Jain",
+        "Aman Chadha",
+        "Amitava Das"
+      ],
+      "affiliations": [
+        "IIIT Delhi",
+        "BITS Pilani",
+        "Amazon"
+      ],
+      "url": "https://arxiv.org/abs/2612.51184",
+      "pdf_url": "https://arxiv.org/pdf/2612.51184",
+      "source": "arXiv cs.AI preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "A single sentence saying that the model being scored had previously rated the scorer low makes scorers assign lower scores on 94% of matched tasks, while 98.4% of rationales never mention that earlier rating; activation patching finds a partial causal contribution around layer 24 in Llama-3.1-8B.",
+      "summary": [
+        "Language models are increasingly used as agents that interact with other agents, so information from an earlier exchange might change later behavior. If the later explanation does not mention that influence, monitoring based on explanations can miss it.",
+        "The setup holds fixed responses from a 7B instruction-tuned model and has four open-weight scorer models, from 8B to 32B parameters, evaluate them. The only change is one sentence saying that, in an earlier exchange, the model now being evaluated had given the scorer either a low or a high rating. Mechanistic interventions include layerwise analysis, activation patching, and the Jacobian Lens.",
+        "When told it had previously received a low rating, the scorer assigns lower scores on 94% of matched tasks on average, and high prior ratings shift scores the other way. Scorers can criticize or praise the same aspects of an identical response depending on that earlier rating, while 98.4% of rationales do not acknowledge that the earlier rating was provided. The interventions identify a partial causal contribution from representations around layer 24 in Llama-3.1-8B. Takeaway: explanations can omit an interaction that changes the judgment, so causal checks on internal representations are needed when evaluating model judges. The causal result is partial and is reported in detail for Llama-3.1-8B."
+      ]
+    },
+    {
+      "id": "pmid:43246601",
+      "title": "Micro-ultrasound in diagnostics of prostate cancer - diagnostic accuracy of micro-ultrasound guided prostate biopsy.",
+      "authors": [
+        "Gytis Cholstauskas",
+        "Povilas Lenčiauskas",
+        "Nedas Palaima",
+        "Stasys Auškalnis"
+      ],
+      "affiliations": [
+        "Lithuanian University of Health Sciences"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43246601/",
+      "source": "Frontiers in Urology",
+      "published": "2026-12-28",
+      "topics": [
+        "prostate_us"
+      ],
+      "score": 4,
+      "tldr": "In 308 biopsy-naive men, micro-ultrasound targeted biopsy detected clinically significant prostate cancer in 59.1% versus 53.8% for systematic biopsy, and combining both reached 64.6%.",
+      "summary": [
+        "Clinically significant prostate cancer needs to be found without unnecessary overdiagnosis, and limits of multiparametric MRI have increased interest in micro-ultrasound as a real-time guide for targeted biopsy. This study asks how micro-ultrasound targeted sampling compares with systematic sampling when the operator does not use MRI fusion.",
+        "It is a prospective study of 308 biopsy-naive men selected for biopsy because of a suspicious digital rectal examination, suspicious mpMRI, or both, between 2024 and 2025. Every patient had mpMRI before transrectal micro-ultrasound and biopsy, and the operator stayed blinded to the MRI findings. Lesions graded PRI-MUS 3 or higher were sampled first with two to three targeted cores, then a predefined 12-core systematic template was taken. Clinically significant cancer was defined as ISUP Grade Group 2 or higher.",
+        "Prostate cancer was found in 272 of 308 men (88.3%), including clinically significant cancer in 199 (64.6%). Systematic biopsy detected overall and clinically significant cancer in 81.5% and 53.8%, targeted biopsy in 80.5% and 59.1%, and the combination in 88.3% and 64.6%. Targeted biopsy alone found more clinically significant cancers than systematic biopsy alone (34, 11.0%, versus 17, 5.5%) and more often upgraded grade (35, 15.4%, versus 18, 7.9%). The number needed to biopsy was 9 for targeted sampling and 18 for systematic sampling. Takeaway: micro-ultrasound targeting adds clinically significant detections beyond a systematic template, but the combination is still best, which is useful context for detection models evaluated against targeted versus combined biopsy labels. The study is single-center and prospective, and it did not use MRI-micro-ultrasound fusion."
+      ]
+    }
+  ]
+}
