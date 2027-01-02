@@ -1,0 +1,221 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T06:07:48-07:00",
+  "papers": [
+    {
+      "id": "arxiv:2612.49786",
+      "title": "How Transformers Represent Hierarchies: A Local-to-Global Mechanism",
+      "authors": [
+        "Zhiling Zhou",
+        "Tianhao Wang",
+        "Zhuoran Yang"
+      ],
+      "affiliations": [
+        "Yale University",
+        "University of California, San Diego"
+      ],
+      "url": "https://arxiv.org/abs/2612.49786",
+      "pdf_url": "https://arxiv.org/pdf/2612.49786",
+      "source": "arXiv cs.LG, accepted at ICML 2026",
+      "published": "2026-12-31",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 5,
+      "tldr": "Autoregressive transformers trained on probabilistic context-free grammars match the grammar-induced next-token distribution, and their hidden states follow a local-to-global pattern in which early layers collect local structure and later layers compress it for prediction.",
+      "summary": [
+        "Language models predict the next token well, but it is unclear how their internal computation represents the latent hierarchical structure that often underlies language. A controlled grammar makes that question testable, because the process that generated each sequence is known.",
+        "The authors train standard autoregressive transformers on sequences from probabilistic context-free grammars and probe the hidden states for information used by classical parsing algorithms, including Earley prefix chart states and CYK or Inside constituents. They also give an explicit transformer construction that parses binary probabilistic context-free grammars with depth logarithmic in the sequence length, and compare trained models with that construction.",
+        "The trained transformers match the grammar-induced next-token distribution. Probing shows parsing information that emerges layer by layer: early layers accumulate local patterns, and later layers aggregate them into a compact summary for next-token prediction. Trained models closely mirror the construction in both prediction behavior and internal representations. Takeaway: hierarchical structure can appear as a staged computation, which is a useful template when probing whether a model builds local evidence before a global decision. The setting is formal grammars rather than natural or clinical text, and the abstract does not report probe accuracy numbers."
+      ]
+    },
+    {
+      "id": "arxiv:2612.49577",
+      "title": "Activation Probe-Guided Soft-Tokens for CBRNE Safety and Scientific Utility",
+      "authors": [
+        "Shaona Ghosh",
+        "Jatin Nainani",
+        "Neehar Kondapaneni",
+        "Michael Pearce",
+        "Siddharth Boppana",
+        "Archa Jain",
+        "Kunal Rambhia",
+        "Barnaby Simkin",
+        "Iain Cunningham"
+      ],
+      "affiliations": [
+        "NVIDIA",
+        "Goodfire"
+      ],
+      "url": "https://arxiv.org/abs/2612.49577",
+      "pdf_url": "https://arxiv.org/pdf/2612.49577",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "steering"
+      ],
+      "score": 4,
+      "tldr": "On a frozen Nemotron model, per-policy soft tokens raise three-tier safety compliance by 15.3 points to 76.0% and jailbreak refusal from 63.5% to 99.5%, while refusal directions fail to produce qualified assistance for dual-use requests.",
+      "summary": [
+        "Safeguards against chemical, biological, radiological, nuclear, and explosives misuse have to refuse harmful requests, answer benign scientific questions directly, and give qualified assistance on dual-use requests. A single refusal direction may not cover that middle tier, and a prompt-based policy can be overridden.",
+        "The authors monitor and steer a frozen Nemotron 3.5 Super VL model at inference time. They compare a covariance activation probe with linear probes and a rubric-prompted language-model classifier, then compare refusal directions, prompting, and per-policy soft tokens as ways to steer the response. The combined system routes requests with the monitor and applies the matching policy token.",
+        "The covariance probe outperforms the other monitors at about 19.2 times lower cost and 7.3 times lower latency in a simulated cascade. Refusal directions control refusal and direct answering but fail to elicit qualified assistance, while prompting improves dual-use responses but breaks under simple override attacks. Policy tokens reduce conflicting-instruction failures from 70.6% under prompting to 9.8% with adversarial training. The combined system raises policy compliance by 15.3 percentage points, to 76.0% versus 88.2% with oracle routing, and raises jailbreak refusal from 63.5% to 99.5%, with a 0.51 percentage-point drop on GPQA Diamond. It also rescues 70.4% of harmful requests misrouted to the dual-use token. Takeaway: a steering direction can control a binary behavior and still miss a graded middle policy, so an intervention should be checked on behaviors it was not designed to elicit. The evaluation is on one frozen model."
+      ]
+    },
+    {
+      "id": "doi:10.64898/2026.12.31.26371212",
+      "title": "System One Foundation Model for Multimodal Ultrasound Liver Understanding",
+      "authors": [
+        "Yusi Huang",
+        "Shuyi Zhang",
+        "Han Liu",
+        "Liyun Xue",
+        "Dong Jiang",
+        "Jinghao Yang",
+        "Yuli Zhu",
+        "Hongcheng Guo",
+        "Hong Ding"
+      ],
+      "affiliations": [
+        "Fudan University",
+        "Huashan Hospital"
+      ],
+      "url": "https://www.medrxiv.org/content/10.64898/2026.12.31.26371212v1",
+      "source": "medRxiv preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "prostate_us"
+      ],
+      "score": 4,
+      "tldr": "SLUMA-CA estimates liver steatosis, fibrosis, and steatohepatitis from multiview grayscale ultrasound and clinical variables, reaching an external AUROC of 0.924 for significant fibrosis and 0.902 for steatosis.",
+      "summary": [
+        "B-mode ultrasound is widely used to detect hepatic steatosis, but sonographic findings and routine laboratory markers can disagree when deciding who needs further assessment for liver fibrosis. A model that fuses images with clinical variables can be misled when those sources conflict.",
+        "SLUMA-CA is a multimodal model that estimates hepatic steatosis, significant fibrosis of F2 or higher, and metabolic dysfunction-associated steatohepatitis from multiview grayscale ultrasound and routine clinical variables, without generating text. It keeps an independent image-only anchor and calibrates the fused prediction using cross-modal disagreement and how complete the clinical data are, with all parameters fixed before testing. The evaluation covers 921 patients from 17 clinical sources, including two held-out external centers.",
+        "External AUROC is 0.924 for significant fibrosis, above APRI and FIB-4, 0.902 for hepatic steatosis, above the hepatic steatosis index and matching ultrasound-derived fat fraction, and 0.834 for steatohepatitis. Across the three endpoints, the model outperformed five general-purpose and medical multimodal models, with external accuracy of 81.6%, and ran locally in 2.38 seconds per task on a single GPU. Takeaway: an ultrasound model can keep an image-only anchor when clinical variables conflict with the scan, which is a design worth comparing with ultrasound models that fuse imaging and clinical data. The task is liver disease rather than prostate cancer, and the abstract does not report confidence intervals."
+      ]
+    },
+    {
+      "id": "arxiv:2612.50760",
+      "title": "Encoding Is Not Control: Which System-Prompt Rules Do Hybrid LLMs Read from Their Recurrent State?",
+      "authors": [
+        "Ariste Yougbaré",
+        "Eric Kambiré"
+      ],
+      "affiliations": [
+        "University of Padua",
+        "CentraleSupélec",
+        "École Centrale Casablanca"
+      ],
+      "url": "https://arxiv.org/abs/2612.50760",
+      "pdf_url": "https://arxiv.org/pdf/2612.50760",
+      "source": "arXiv cs.CL preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "Hybrid language models can encode a requested language in the recurrent state and still follow that rule only when the attention cache holds it, so a probe that decodes a system-prompt rule does not show that the model uses it.",
+      "summary": [
+        "Hybrid language models keep a key-value cache in only a few attention layers and summarize the rest of the context in a fixed-size recurrent state. That makes it tempting to evict old tokens, including the system prompt, and rely on the state. Swapping states between prompts cannot by itself tell whether the state is sufficient, merely necessary, or useful only together with attention.",
+        "The authors introduce factorial position-aligned cache surgery: the recurrent state and the attention cache each come from a context with the target rule, a neutral rule, or a contrary rule. An interaction contrast separates recurrent-dominant, KV-dominant, cooperative, and redundant regimes. They test seven hybrid models from four developers, localize heads, probe the recurrent state, and evaluate 150 System-IFEval prompts.",
+        "Language rules are recurrent-dominant in Qwen3.5-4B and 9B, cooperative at 2B, in OLMo-Hybrid and in Nemotron, and KV-dominant in Granite. Eight to sixteen heads in the third quarter of the recurrent stack are necessary and sufficient for the language in Qwen3.5-4B while the system prompt is visible. Capitalization, literal prefixes, and instructed personas are read from the attention cache, alone or together with the state. Linear probes decode the requested language through unseen paraphrases and negations at 100% in all four probed models, including Granite, which reads the language from its attention cache. On System-IFEval, the state alone stays within two points of a neutral prompt, while the attention cache alone recovers 44-84% of the prompts the intact model satisfies. Takeaway: decoding a concept from a representation is not evidence that the model uses it to act, which is the same caution for probes of prototypes or steering directions. The authors conclude that system-prompt rules should stay in the attention cache, while the rest of the prompt need not."
+      ]
+    },
+    {
+      "id": "arxiv:2612.50501",
+      "title": "Reading CT Like a Radiologist: Agentic Discovery of Interpretable CT Findings",
+      "authors": [
+        "Shaohui Zhang",
+        "Pedro R. A. S. Bassi",
+        "Wenxuan Li",
+        "Xiaoxi Chen",
+        "Xinze Zhou",
+        "Chuntung Zhuang",
+        "Kang Wang",
+        "Yang Yang",
+        "Jiancheng Yang",
+        "Yaoyao Liu",
+        "Yingying Li",
+        "Jing Huang",
+        "Zongwei Zhou"
+      ],
+      "affiliations": [
+        "Johns Hopkins University",
+        "University of Pennsylvania",
+        "UCSF"
+      ],
+      "url": "https://arxiv.org/abs/2612.50501",
+      "pdf_url": "https://arxiv.org/pdf/2612.50501",
+      "source": "arXiv cs.CV preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "interpretability"
+      ],
+      "score": 4,
+      "tldr": "LLM agents that write verified formulas for radiologist-described CT signs keep 171 measurements, and adding those measurements to the findings written in reports improves disease classification by 8.0 AUC points on average.",
+      "summary": [
+        "Abdominal CT diagnosis rests on visual signs that radiologists judge by eye and describe in words, such as a dilated duct or a nodular liver surface. Those words are not measurements, deep networks return a label or a report, and radiomics uses one generic feature table fixed before the task.",
+        "SignQUEST uses LLM agents in separate roles to write task-specific formulas over a 3D scan and its automatically generated masks. The agents quantify described signs, vary or combine them, or propose signs that no description states, and every formula is verified. The evaluation uses 13 pancreatic and liver tasks from UCSF, Merlin, and CancerVerse.",
+        "The system keeps 171 distinct measurements: 49 rediscover known findings, 118 express known findings with new formulas, and 4 describe 3 new findings. Added to radiomics, they raise mean AUC by 2.5 internally and by 3.1 and 1.8 externally; added to deep-network features, the gains are 3.5, 4.6, and 5.7. Compared with findings in radiology reports, the formulas measure 88% of liver findings and 59% of pancreas findings, averaged over three datasets, and 56 capture something no report states. Adding them to the findings written in reports improves disease classification by 8.0 AUC points on average. Takeaway: an interpretable medical feature can be an explicit, checkable formula rather than a post-hoc attribution, which is close to the role of prototypes when a clinician needs to inspect the evidence. The images are CT rather than ultrasound, and the abstract does not say whether the formulas remain valid when the automatic masks are poor."
+      ]
+    },
+    {
+      "id": "arxiv:2612.47552",
+      "title": "Bayesian Optimization for Full Scaling Analysis of Foundation Models",
+      "authors": [
+        "Nastaran Alipour",
+        "Donat Sinani",
+        "Johannes Hog",
+        "Steven Adriaensen",
+        "Jenia Jitsev",
+        "Frank Hutter",
+        "Danny Stoll"
+      ],
+      "affiliations": [
+        "University of Freiburg",
+        "Prior Labs",
+        "Jülich Supercomputing Centre"
+      ],
+      "url": "https://arxiv.org/abs/2612.47552",
+      "pdf_url": "https://arxiv.org/pdf/2612.47552",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-30",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "ScAn-BO jointly chooses scale parameters and hyperparameters and extrapolates that full configuration to 20 times the compute of the largest observed run, with the best average rank on language, vision-language, and tabular foundation models and up to 5.9 times lower regret than the best baseline.",
+      "summary": [
+        "Large foundation-model training runs are too expensive to tune directly, so scaling choices and hyperparameters have to be extrapolated from smaller runs. Scaling laws and the prescriptions drawn from them cover the loss and the split of compute between model size and data size, not the complete configuration. The authors say the only existing algorithm for that full scaling analysis does not consistently outperform random search.",
+        "ScAn-BO is a Bayesian optimization algorithm that combines a joint probabilistic model of scale parameters and hyperparameters, a prior on how the loss and the optimum change with compute, and an acquisition function that selects the runs most informative about the optimum at the target scale. To evaluate beyond language and vision-language models, the authors introduce ScAn-Bench-TFM, a surrogate benchmark for scaling tabular foundation models.",
+        "Extrapolating to 20 times the compute of the largest observed run, ScAn-BO sets the state of the art across all three model families, with the best average rank at every search budget and up to 5.9 times lower regret than the best baseline. Takeaway: scaling recipes for tabular foundation models can be compared on a surrogate benchmark rather than by repeating full pretraining, which is useful when the training budget is limited. The abstract does not give absolute scores, and the comparison is on surrogate benchmarks rather than newly trained large models."
+      ]
+    },
+    {
+      "id": "arxiv:2612.50454",
+      "title": "Checking Clinical Risk Models for Directional Reversals and Incompatible Nested Outcomes",
+      "authors": [
+        "Zhiyu Liu",
+        "Xinyu Yang"
+      ],
+      "affiliations": [
+        "Tianjin Medical University",
+        "Tianjin Medical University General Hospital"
+      ],
+      "url": "https://arxiv.org/abs/2612.50454",
+      "pdf_url": "https://arxiv.org/pdf/2612.50454",
+      "source": "arXiv cs.LG preprint",
+      "published": "2026-12-31",
+      "topics": [
+        "tabular_fm"
+      ],
+      "score": 4,
+      "tldr": "TabPFN-3.5 and TabICL-v2 produce fewer incompatible nested-outcome probabilities than unconstrained trees, but they still violate the ordering, and passing directional checks does not guarantee that a narrower outcome is no larger than a broader one.",
+      "summary": [
+        "A clinical prediction system can assign a higher 14-day than 6-month mortality risk to the same patient, even when predicted risk never falls as severity worsens. Directional monotonicity and consistency between nested outcomes are different properties, so one check can pass while the other fails.",
+        "The authors evaluate directional reversals and incompatible nested-outcome probabilities across seven model families: linear, sign-constrained, and spline logistic regression, unconstrained and monotone gradient-boosted trees, and two tabular foundation models, TabPFN-3.5 and TabICL-v2. On the International Stroke Trial, with 4,217 training patients and 7,490 evaluation patients across 365 hospitals, separate models predict 14-day death, 6-month death, and 6-month death or dependency. They also use known-truth simulations and an equal-weight isotonic projection.",
+        "A narrower outcome exceeded a broader one by more than 1 percentage point in 82 patients (1.09%) for unconstrained trees, 36 (0.48%) for monotone trees, 14 (0.19%) for TabPFN-3.5, 20 (0.27%) for TabICL-v2, and fewer than 0.07% for regression. Monotone trees passed all 12 directional checks yet still produced 36 incompatible cases, with a maximum gap of 12.37 percentage points. Isotonic projection restored order for every model, and cohort AUROC changed by only -0.000031 to +0.000280, yet in the most discrepant tree case both mortality estimates shifted by 10.10 percentage points. In simulations with strictly monotonic risk, risk dropped by more than 1 percentage point in over 5% of patients after a creatinine increase of 1 mg/dL in 68 of 100 tree fits, 24 of 100 TabPFN-3.5 fits, and 20 of 100 TabICL-v2 fits. Takeaway: a tabular foundation model can look accurate and still break the order of related outcome probabilities, so a clinical comparison should audit that ordering rather than rely on AUROC or a monotonicity constraint alone. The clinical cohort is stroke data from 1991 to 1995, not prostate imaging."
+      ]
+    }
+  ]
+}
